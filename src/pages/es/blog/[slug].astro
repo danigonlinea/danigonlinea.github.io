@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BlogDetailView from '../../../views/BlogDetailView.astro';
+import { stripLangFromId } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'es');
+  return posts.map((post) => ({
+    params: { slug: stripLangFromId(post.id) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BlogDetailView post={post} lang="es" />

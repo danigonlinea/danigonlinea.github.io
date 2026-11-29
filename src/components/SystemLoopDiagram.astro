@@ -1,0 +1,194 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copy =
+  lang === 'es'
+    ? {
+        s1Title: '1. Definir y acotar',
+        s1Detail: 'Problema · Contexto · Criterios de aceptación',
+        s2Title: '2. Orquestar la implementación',
+        s2Detail: 'Personas y agentes · Permisos · Reglas del repositorio',
+        s3Title: '3. Verificar y decidir',
+        s3Detail: 'Pruebas de comportamiento y de accesibilidad · Revisión',
+        s3Loop: 'SI FALLA → revisar el plan, la implementación o las reglas',
+        passLine: 'SI PASA → cambio verificado y listo para entregar',
+        caption: 'CICLO DE ENTREGA CON AGENTES',
+      }
+    : {
+        s1Title: '1. Define and scope',
+        s1Detail: 'Problem · Context · Acceptance criteria',
+        s2Title: '2. Orchestrate implementation',
+        s2Detail: 'People and agents · Permissions · Repository rules',
+        s3Title: '3. Verify and decide',
+        s3Detail: 'Behavior and accessibility checks · Review',
+        s3Loop: 'FAIL → revisit the plan, implementation, or guardrails',
+        passLine: 'PASS → change verified and ready to ship',
+        caption: 'DELIVERY LOOP WITH AGENTS',
+      };
+---
+
+<figure class="diagram-figure" aria-labelledby="sys-loop-caption">
+  <div class="loop-shell">
+    <ol class="loop-stages">
+      <li class="stage stage-define">
+        <span class="stage-title">{copy.s1Title}</span>
+        <span class="stage-detail mono">{copy.s1Detail}</span>
+      </li>
+
+      <li class="connector" aria-hidden="true">
+        <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+          <line x1="7" y1="0" x2="7" y2="16" stroke="var(--border-strong)" stroke-width="1.5" />
+          <polygon points="3,14 11,14 7,21" fill="var(--border-strong)" />
+        </svg>
+      </li>
+
+      <li class="stage stage-orchestrate">
+        <span class="stage-title">{copy.s2Title}</span>
+        <span class="stage-detail mono">{copy.s2Detail}</span>
+      </li>
+
+      <li class="connector" aria-hidden="true">
+        <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+          <line x1="7" y1="0" x2="7" y2="16" stroke="var(--accent)" stroke-width="1.5" />
+          <polygon points="3,14 11,14 7,21" fill="var(--accent)" />
+        </svg>
+      </li>
+
+      <li class="stage stage-verify">
+        <span class="stage-title stage-title-accent">{copy.s3Title}</span>
+        <span class="stage-detail stage-detail-primary mono">{copy.s3Detail}</span>
+        <span class="stage-loop-note mono">{copy.s3Loop}</span>
+      </li>
+    </ol>
+
+    <div class="feedback-rail" aria-hidden="true">
+      <svg viewBox="0 0 22 260" preserveAspectRatio="none" width="22" height="100%" fill="none">
+        <path
+          d="M 0 218 L 16 218 L 16 32 L 4 32"
+          stroke="var(--accent)"
+          stroke-width="1.5"
+          stroke-dasharray="4 3"
+          vector-effect="non-scaling-stroke"
+        />
+        <polygon points="8,27 8,37 0,32" fill="var(--accent)" />
+      </svg>
+    </div>
+  </div>
+
+  <p class="pass-line mono">{copy.passLine}</p>
+
+  <figcaption id="sys-loop-caption" class="schematic-caption mono">
+    {copy.caption}
+  </figcaption>
+</figure>
+
+<style>
+  .diagram-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .loop-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+    align-items: stretch;
+  }
+
+  .loop-stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+  }
+
+  .stage-orchestrate {
+    background: var(--bg-subtle);
+    border-style: dashed;
+  }
+
+  .stage-verify {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    border-width: 1.5px;
+  }
+
+  .stage-title {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+
+  .stage-title-accent {
+    color: var(--accent);
+  }
+
+  .stage-detail {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--fg-muted);
+  }
+
+  .stage-detail-primary {
+    color: var(--fg);
+  }
+
+  .stage-loop-note {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--fg-secondary);
+    padding-top: 0.2rem;
+  }
+
+  .connector {
+    display: flex;
+    justify-content: center;
+    padding: 0.15rem 0;
+  }
+
+  .feedback-rail {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .feedback-rail svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pass-line {
+    font-size: var(--text-xs);
+    color: var(--signal-ok);
+    max-width: none;
+  }
+
+  .schematic-caption {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.85rem;
+  }
+</style>

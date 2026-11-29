@@ -1,0 +1,99 @@
+import { UI, type Lang } from '../i18n/ui';
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  handle: string;
+  external?: boolean;
+}
+
+export const SITE = {
+  name: 'Daniel González',
+  brandLine: 'Engineering beyond code.',
+  supportingLine:
+    'Building systems that enable people, teams, and AI agents to deliver better software.',
+  titleTemplate: '%s — Daniel González',
+  defaultDescription: UI.en.defaultDescription,
+  url: 'https://danigonlinea.github.io',
+  repoUrl: 'https://github.com/danigonlinea/danigonlinea.github.io',
+  handle: 'danigonlinea',
+  role: 'Senior Software Engineer',
+  company: 'Docplanner',
+  location: 'Spain',
+  locale: 'en_US',
+  lang: 'en' as Lang,
+  // Set public email once Daniel confirms his preferred public address in CONTENT.md
+  publicEmail: null as string | null,
+} as const;
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/danigonlinea',
+    handle: '@danigonlinea',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/daniel-gonzalez-jimenez/',
+    handle: 'daniel-gonzalez-jimenez',
+    external: true,
+  },
+  {
+    label: 'Medium',
+    href: 'https://medium.com/@danigonlinea',
+    handle: '@danigonlinea',
+    external: true,
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/danigonlinea',
+    handle: '@danigonlinea',
+    external: true,
+  },
+];
+
+export function getPersonJsonLd(lang: Lang = 'en') {
+  const copy = UI[lang];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE.name,
+    url: lang === 'en' ? SITE.url : `${SITE.url}/es`,
+    jobTitle: SITE.role,
+    worksFor: {
+      '@type': 'Organization',
+      name: SITE.company,
+    },
+    homeLocation: {
+      '@type': 'Country',
+      name: copy.location,
+    },
+    description: copy.defaultDescription,
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
+    knowsLanguage: ['en', 'es'],
+    knowsAbout: [
+      'Software Architecture',
+      'Technical Project Management',
+      'Cross-Team Technical Leadership',
+      'Spec-Driven Development (SDD)',
+      'Model Context Protocol (MCP)',
+      'Claude Code',
+      'AI Harness Engineering',
+      'Context Engineering',
+      'Design Systems',
+      'Design Tokens',
+      'TypeScript',
+      'React',
+      'Web Performance',
+      lang === 'es' ? 'Accesibilidad web' : 'Web accessibility',
+      'Playwright E2E Testing',
+      'GitHub Actions CI/CD',
+    ],
+  };
+}

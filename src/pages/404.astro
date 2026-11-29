@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested route could not be found on danigonlinea.github.io."
+  hasTranslation={false}
+>
+  <section class="not-found">
+    <h1>404 — Route not found.</h1>
+    <p class="muted">The page you requested could not be found.</p>
+    <p class="muted" lang="es">
+      La página solicitada no existe o ha cambiado de dirección.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">
+        Return to homepage (EN)
+      </a>
+      <a class="btn btn-secondary" href="/es" hreflang="es" lang="es">
+        Ir al inicio (ES)
+      </a>
+      <a class="btn btn-secondary" href="/#work">
+        Explore selected work
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: clamp(4rem, 10vw, 8rem) var(--pad-x);
+    max-width: 44rem;
+  }
+
+  .not-found p.muted {
+    margin-top: 1rem;
+    font-size: var(--text-lg);
+  }
+
+  .actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

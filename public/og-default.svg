@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0B0D0E"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#232930" stroke-width="2"/>
+  <line x1="760" y1="48" x2="760" y2="582" stroke="#232930" stroke-width="2"/>
+  <text x="96" y="130" fill="#98A2AC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Daniel González</text>
+  <text x="96" y="260" fill="#EEF1F3" font-family="system-ui, -apple-system, sans-serif" font-size="78" font-weight="700">Engineering</text>
+  <text x="96" y="346" fill="#E5A93B" font-family="system-ui, -apple-system, sans-serif" font-size="78" font-weight="700">beyond code.</text>
+  <text x="96" y="424" fill="#98A2AC" font-family="system-ui, -apple-system, sans-serif" font-size="26">Building systems that enable people, teams,</text>
+  <text x="96" y="460" fill="#98A2AC" font-family="system-ui, -apple-system, sans-serif" font-size="26">and AI agents to deliver better software.</text>
+  <text x="96" y="538" fill="#98A2AC" font-family="ui-monospace, monospace" font-size="18">danigonlinea.github.io</text>
+  <rect x="810" y="138" width="290" height="74" rx="4" fill="#111417" stroke="#3A444F" stroke-width="1.5"/>
+  <text x="832" y="182" fill="#EEF1F3" font-family="ui-monospace, monospace" font-size="18">1. Define &amp; Constrain</text>
+  <line x1="955" y1="212" x2="955" y2="256" stroke="#3A444F" stroke-width="2"/>
+  <rect x="810" y="258" width="290" height="74" rx="4" fill="#161A1E" stroke="#3A444F" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="832" y="302" fill="#C5CDD4" font-family="ui-monospace, monospace" font-size="18">2. Orchestrate</text>
+  <line x1="955" y1="332" x2="955" y2="376" stroke="#E5A93B" stroke-width="2"/>
+  <rect x="810" y="378" width="290" height="92" rx="4" fill="rgba(229,169,59,0.12)" stroke="#E5A93B" stroke-width="2"/>
+  <text x="832" y="420" fill="#E5A93B" font-family="ui-monospace, monospace" font-size="18" font-weight="700">3. Verify &amp; Own</text>
+  <text x="832" y="450" fill="#C5CDD4" font-family="ui-monospace, monospace" font-size="14">Behavior · E2E · WCAG 2.2 AA</text>
+</svg>

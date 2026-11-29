@@ -1,0 +1,169 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { stripLangFromId, type Lang } from '../i18n/ui';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const prefix = lang === 'en' ? '' : '/es';
+const workAnchor = lang === 'en' ? '/#work' : '/es#work';
+const slug = stripLangFromId(post.id);
+const { Content } = await render(post);
+
+const copy =
+  lang === 'es'
+    ? {
+        backLink: '← Volver al Blog',
+        ariaTags: 'Temas del artículo',
+        navAria: 'Navegación del artículo',
+        allPosts: '← Todos los artículos',
+        exploreWork: 'Explorar proyectos →',
+      }
+    : {
+        backLink: '← Back to Blog',
+        ariaTags: 'Article topics',
+        navAria: 'Post navigation',
+        allPosts: '← All blog posts',
+        exploreWork: 'Explore selected work →',
+      };
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishedAt.toISOString(),
+  ...(post.data.updatedAt ? { dateModified: post.data.updatedAt.toISOString() } : {}),
+  author: {
+    '@type': 'Person',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  inLanguage: lang,
+  url: new URL(`${prefix}/blog/${slug}`, SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  structuredData={articleJsonLd}
+  lang={lang}
+>
+  <article>
+    <header class="band post-header">
+      <p class="back-link mono">
+        <a href={`${prefix}/blog`}>{copy.backLink}</a>
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="post-lead">{post.data.description}</p>
+      <div class="post-meta mono muted">
+        <time datetime={post.data.publishedAt.toISOString()}>
+          {post.data.publishedAt.toISOString().slice(0, 10)}
+        </time>
+        <span>·</span>
+        <span>{post.data.readingTime}</span>
+      </div>
+      {post.data.tags.length > 0 && (
+        <ul class="tag-list" aria-label={copy.ariaTags}>
+          {post.data.tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="band-body post-content">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="post-footer" aria-label={copy.navAria}>
+      <a href={`${prefix}/blog`}>{copy.allPosts}</a>
+      <a href={workAnchor}>{copy.exploreWork}</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-header {
+    padding: clamp(2.25rem, 5vw, 4rem) var(--pad-x) 2.25rem;
+  }
+
+  .back-link {
+    font-size: var(--text-xs);
+    margin-bottom: 1rem;
+  }
+
+  .back-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .post-header h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    max-width: 24ch;
+  }
+
+  .post-lead {
+    margin-top: 1.1rem;
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 64ch;
+  }
+
+  .post-meta {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+  }
+
+  .tag-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .post-content {
+    padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .post-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-panel);
+    padding: 1.25rem var(--pad-x);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .post-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

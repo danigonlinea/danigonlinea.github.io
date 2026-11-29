@@ -1,0 +1,311 @@
+---
+import { SITE } from '../data/site';
+import { getAltLang, getLocalizedPath, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  currentPath: string;
+  lang?: Lang;
+}
+
+const { currentPath, lang = 'en' } = Astro.props;
+const t = UI[lang];
+const homeHref = lang === 'en' ? '/' : '/es';
+const altLang = getAltLang(lang);
+const altHref = getLocalizedPath(currentPath, altLang);
+
+function isCurrent(href: string): boolean {
+  if (href.endsWith('#blog')) {
+    return (
+      currentPath === '/blog' ||
+      currentPath.startsWith('/blog/') ||
+      currentPath === '/es/blog' ||
+      currentPath.startsWith('/es/blog/')
+    );
+  }
+  if (href.endsWith('#work')) {
+    return currentPath.startsWith('/work/') || currentPath.startsWith('/es/work/');
+  }
+  if (href.includes('#')) return false;
+  if (href === '/' || href === '/es') return currentPath === href;
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a
+      class="brand"
+      href={homeHref}
+      aria-current={currentPath === homeHref ? 'page' : undefined}
+      data-home-brand={currentPath === homeHref ? '' : undefined}
+    >
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav class="primary-nav" aria-label={t.navAriaLabel}>
+      {t.nav.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-controls">
+      <a
+        class="control-btn lang-switch"
+        href={altHref}
+        hreflang={altLang}
+        lang={altLang}
+        aria-label={t.langSwitch.ariaLabel}
+      >
+        {t.langSwitch.label}
+      </a>
+
+      <button
+        type="button"
+        class="control-btn theme-toggle"
+        id="theme-toggle"
+        aria-label={t.theme.toLightAria}
+        data-label-light={t.theme.lightLabel}
+        data-label-dark={t.theme.darkLabel}
+        data-aria-light={t.theme.toLightAria}
+        data-aria-dark={t.theme.toDarkAria}
+      >
+        <svg
+          class="icon-sun"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg
+          class="icon-moon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label" data-theme-label>
+          {t.theme.lightLabel}
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'brand controls'
+      'nav nav';
+    align-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .header-inner {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'brand nav controls';
+      gap: 1.5rem;
+      padding: 0 var(--pad-x);
+      min-height: 4rem;
+    }
+  }
+
+  .brand {
+    grid-area: brand;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 0.85rem 0.5rem 0.85rem var(--pad-x);
+    min-height: 2.75rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 52rem) {
+    .brand {
+      padding: 0.5rem 0;
+    }
+  }
+
+  .brand:hover {
+    color: var(--fg);
+  }
+
+  .brand[data-home-brand] {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .brand[data-home-brand]:not([data-visible], :focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .brand[data-home-brand]:focus-visible {
+    transition: none;
+  }
+
+  .brand-mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .primary-nav {
+    grid-area: nav;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 0.65rem;
+    border-top: 1px solid var(--border);
+    padding: 0 var(--pad-x);
+  }
+
+  @media (min-width: 52rem) {
+    .primary-nav {
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 1.5rem;
+      border-top: 0;
+      padding: 0;
+    }
+  }
+
+  .primary-nav a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.7rem 0.15rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (min-width: 30rem) {
+    .primary-nav a {
+      font-size: 0.9375rem;
+      padding: 0.7rem 0.25rem;
+    }
+  }
+
+  .primary-nav a:hover {
+    color: var(--fg);
+  }
+
+  .primary-nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+
+  .primary-nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .header-controls {
+    grid-area: controls;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-right: var(--pad-x);
+  }
+
+  @media (min-width: 52rem) {
+    .header-controls {
+      margin-right: 0;
+    }
+  }
+
+  .control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.65rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    background: var(--bg-panel);
+    color: var(--fg-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (min-width: 52rem) {
+    .control-btn {
+      min-height: 2.35rem;
+      min-width: 2.5rem;
+      padding: 0.45rem 0.7rem;
+    }
+  }
+
+  .control-btn:hover {
+    border-color: var(--accent);
+    background: var(--bg-subtle);
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  :global(:root[data-theme='dark']) .icon-moon,
+  :global(:root:not([data-theme='light'])) .icon-moon {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .icon-sun {
+    display: none;
+  }
+
+  @media (max-width: 28rem) {
+    .theme-label {
+      display: none;
+    }
+  }
+</style>

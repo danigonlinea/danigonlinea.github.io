@@ -1,14 +1,41 @@
+# Daniel González — Engineering Beyond Code
 
-# Hi mate! Thanks for coming here!
+Personal engineering platform built with [Astro](https://astro.build/) (strict TypeScript, static output, full bilingual EN/ES routing with `hreflang`, self-hosted variable fonts, dual dark/light theme system, dual high-contrast Shiki code highlighting, and automated WCAG 2.2 AA verification gates).
 
-I'm Daniel and I'm frontend developer. This website is built with Github Personal Website and I will be publishing my work and knowledge that would be interested to share.
+## Project Status
 
+- **Status:** Bilingual Astro site for `https://danigonlinea.github.io/`. See `CONTENT.md` for the route inventory and editorial approvals.
+- **Design System:** Direction B — Systems Thinking (`DESIGN.md` + `.impeccable/design.json`).
+- **Weekly Knowledge Sync:** `.agents/skills/sync-toluria-vault/SKILL.md` handles NDA-scrubbed weekly updates from Daniel's private local vault with a mandatory human approval gate.
 
-### Published website
+## Persistent Context
 
-https://danigonlinea.github.io/
+- `PRODUCT.md` — Product truth, audience, positioning, constraints, and accessibility bar.
+- `DESIGN.md` & `.impeccable/design.json` — Normative design tokens, components, and rules synced from the built system.
+- `RESEARCH.md` — Evidence-backed research synthesis (13 verified primary sources, 2020–2026).
+- `CONTENT.md` — Verified facts, vault sync log, remaining `TODO(daniel)` queue, confidentiality checklist, voice interview log, and editorial backlog.
+- `AGENTS.md` — Repository operating rules, commands, and definition of done.
+- `docs/adr/` — Architecture Decision Records (`0001`–`0005`).
 
+## Commands
 
-### Local Development
+```bash
+npm install            # Install dependencies
+npm run dev            # Start Astro dev server at http://localhost:4321 (/ and /es)
+npm run check          # Astro + strict TypeScript diagnostics
+npm run lint           # ESLint across Astro & TypeScript
+npm run format:check   # Prettier verification
+npm run build          # Production build to dist/ + TODO(daniel) placeholder guard
+npm run check:links    # Internal broken-link verification on dist/
+npm test               # Playwright behavioral, reflow (320-1920px), 200% zoom, and axe WCAG 2.2 AA suite (EN & ES)
+```
 
-    $ yarn start
+## Deployment Config
+
+- GitHub Pages uses GitHub Actions as its source. The workflow in `.github/workflows/ci.yml` runs the verification gates on pull requests and publishes the verified `dist/` artifact on pushes to the default branch.
+
+## Launch verification
+
+- 2026-11-29. Reviewed both homepages in Chromium at 320, 375, 390, 768, 1024, 1440, and 1920px in dark and light themes. Playwright also exercised keyboard focus, navigation, and reflow at 200% text size.
+- VoiceOver in Chrome on macOS 27.2.1 announced the localized skip link and the level-one heading on both homepages. Activating the skip link moved focus to the main landmark in both languages. NVDA on Windows remains unverified.
+- Lighthouse 12.6.1, mobile preset, measured 100 in all four categories on both homepages and both blog indexes in the [launch PR run](https://github.com/danigonlinea/danigonlinea.github.io/actions/runs/46279575702).
