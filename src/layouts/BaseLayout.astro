@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getPersonJsonLd, SITE } from '../data/site';
@@ -39,6 +40,11 @@ const esUrl = new URL(esPath, SITE.url).toString();
 const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
 const personLd = getPersonJsonLd(lang);
 const jsonLdPayload = structuredData ? [personLd, structuredData] : personLd;
+const analyticsId = import.meta.env.PROD ? import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() : '';
+const tagManagerId = import.meta.env.PROD ? 'GTM-NTN4KSWH' : '';
+if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
+  throw new Error('PUBLIC_GA_MEASUREMENT_ID must be a Google Analytics measurement ID (G-…).');
+}
 ---
 
 <!doctype html>
@@ -138,9 +144,16 @@ const jsonLdPayload = structuredData ? [personLd, structuredData] : personLd;
     <div class="site-frame">
       <SiteHeader currentPath={normalizedPath} lang={lang} />
       <main id="main" class="site-main" tabindex="-1">
+        {analyticsId && <AnalyticsConsent {analyticsId} {tagManagerId} {lang} />}
         <slot />
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang}>
+        {analyticsId && (
+          <button type="button" id="cookie-settings" aria-controls="analytics-consent" hidden>
+            {lang === 'es' ? 'Preferencias de cookies' : 'Cookie settings'}
+          </button>
+        )}
+      </SiteFooter>
     </div>
 
     <!-- Theme toggle, homepage back/forward scroll restoration, and anchor focus management -->

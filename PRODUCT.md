@@ -56,8 +56,8 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 - **Local site scope (EN + ES):** `/` and `/es` contain the CV, four areas of depth, selected work, engineering perspective, latest articles, and contact. Each language has five project detail pages, a blog index with three articles, and an RSS feed.
 - **Deferred backlog:** standalone `/philosophy`, `/ai`, and `/engineering-at-scale` pages.
 - **Navigation:** Real routes and shareable URLs, no modals standing in for pages, native back/forward, scroll restoration when returning to `/` or `/es`, working anchor deep links, keyboard focus management, progressive-enhancement view transitions only if reliable and accessible.
-- **Performance:** Lighthouse 95+ across all four categories, minimal JS, self-hosted fonts (zero third-party font requests, no consent banner needed).
-- **Analytics:** None unless Daniel explicitly approves a minimal, privacy-friendly option.
+- **Performance:** Lighthouse 95+ across all four categories, minimal JS, and self-hosted fonts.
+- **Analytics:** Optional Google Analytics 4 for aggregate audience measurement, with explicit visitor consent and advertising features disabled. Production activation requires Daniel's approval and a measurement ID (ADR 0006).
 - **Confidentiality:** No internal Docplanner source code, internal architecture, ticket IDs, colleague names, internal tool names, metrics, customer data, URLs, security details, screenshots, or private discussions. **Watson** and **React** are approved public names; exact component counts and Vue remain omitted until explicitly cleared in `CONTENT.md`.
 - **Title accuracy:** Daniel is Senior Software Engineer at Docplanner, growing toward Staff Engineering. Never call him Staff Engineer or inflate his title or scope.
 - **Remaining follow-ups (tracked in `CONTENT.md`):** Optional public email address, LinkedIn slug confirmation, Precursive employment dates, optional portrait photo, and NVDA verification on Windows.

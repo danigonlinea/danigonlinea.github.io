@@ -66,6 +66,7 @@ const homeHref = lang === 'en' ? '/' : '/es';
   <div class="footer-bottom mono">
     <span>{t.footer.bottomLeft}</span>
     <span>{t.footer.bottomRight}</span>
+    <slot />
   </div>
 </footer>
 
@@ -150,5 +151,16 @@ const homeHref = lang === 'en' ? '/' : '/es';
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
+  }
+
+  .footer-bottom :global(#cookie-settings) {
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--fg-secondary);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
 </style>

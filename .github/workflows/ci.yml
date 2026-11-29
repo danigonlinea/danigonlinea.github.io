@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      PUBLIC_GA_MEASUREMENT_ID: ${{ github.event_name == 'pull_request' && 'G-TEST123456' || vars.PUBLIC_GA_MEASUREMENT_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
