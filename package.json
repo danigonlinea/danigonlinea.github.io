@@ -1,13 +1,38 @@
 {
   "name": "danigonlinea.github.io",
-  "version": "1.0.0",
-  "description": "Personal Website made with Github Personal Website",
-  "repository": "git@github.com:danigonlinea/danigonlinea.github.io",
-  "author": "Daniel <danigonlinea@gmail.com>",
-  "license": "MIT",
-  "private": false,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "start": "bundle exec jekyll serve --livereload",
-    "start:static": "bundle exec jekyll serve"
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-placeholders.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "playwright test",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "^3.7.1",
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.59.1",
+    "@typescript-eslint/parser": "^8.58.1",
+    "eslint": "^10.2.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "prettier": "^3.8.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.1"
   }
 }

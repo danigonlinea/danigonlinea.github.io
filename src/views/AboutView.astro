@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinksList from '../components/SocialLinksList.astro';
+import { SITE } from '../data/site';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Sobre mí',
+        description:
+          'Sobre Daniel González — Ingeniero de software (Senior Frontend Engineer en Docplanner, España) enfocado en arquitectura frontend, sistemas de diseño, harness y context engineering, WCAG 2.2 AA y liderazgo técnico.',
+        heading: 'Sobre mí',
+        lead: 'Soy Daniel González, ingeniero de software residente en España y actualmente Senior Frontend Engineer en Docplanner. Mi trabajo se centra en construir sistemas que permiten a personas, equipos y agentes de IA entregar mejor software.',
+        bgHeading: 'Trayectoria y alcance',
+        p1Before: 'Como miembro core del equipo del sistema de diseño ',
+        p1Strong: 'Watson',
+        p1After:
+          ' en Docplanner, trabajo en arquitectura frontend, librerías de componentes React, accesibilidad WCAG 2.2 AA, experiencia de desarrollo y automatización CI/CD en GitHub Actions.',
+        p2Before:
+          'Un hito formativo fue nuestra decisión en 2022 de desacoplar los estilos de la lógica de componentes mediante una arquitectura de tokens en tres capas —',
+        p2Strong: 'tokens core, semánticos y de componente',
+        p2After:
+          '— que permitió a los equipos iterar y escalar sin mezclar decisiones visuales con comportamiento.',
+        p3Before: 'Mi dirección profesional apunta hacia ',
+        p3Strong: 'Staff Engineering',
+        p3After:
+          '. No me atribuyo el título antes de tiempo; trabajo hacia ese nivel ampliando el impacto más allá de tareas individuales: escribiendo propuestas técnicas claras con líneas base y trade-offs, planificando roadmaps y objetivos, facilitando sesiones de sincronización y brainstorming entre equipos, endureciendo el harness y el context engineering de flujos con IA y auditando con rigor nuestras puertas de verificación.',
+        principlesHeading: 'Principios duraderos de ingeniería',
+        principles: [
+          {
+            strong: 'Entender el problema antes de construir:',
+            text: ' aclarar restricciones, líneas base y compromisos por escrito antes de programar o delegar en agentes.',
+          },
+          {
+            strong: 'Hacer explícitas las decisiones:',
+            text: ' documentar arquitectura, fronteras de tokens, propuestas y alternativas para que los equipos no reconstruyan el contexto desde cero.',
+          },
+          {
+            strong: 'Diseñar el harness y el contexto como sistemas:',
+            text: ' preferir guardarraíles mecánicos (permisos, hooks, esquemas, puertas CI) frente a recordatorios frágiles en prosa.',
+          },
+          {
+            strong: 'Reducir la complejidad:',
+            text: ' eliminar pasos manuales innecesarios y desacoplar responsabilidades antes de añadir más capas de automatización.',
+          },
+          {
+            strong: 'Verificar comportamiento real:',
+            text: ' apoyarse en tests de comportamiento, suites E2E y auditorías adversariales de accesibilidad en lugar de checks frágiles que ocultan regresiones.',
+          },
+          {
+            strong: 'Habilitar a otros y asumir responsabilidad:',
+            text: ' medir el impacto por la fiabilidad con la que entrega todo el equipo y la claridad de la colaboración entre áreas, no por volumen individual de código.',
+          },
+        ],
+        railAria: 'Datos del perfil y contacto',
+        factsHeading: 'DATOS CLAVE',
+        facts: {
+          roleLabel: 'ROL ACTUAL',
+          roleValue: `${SITE.role}, ${SITE.company}`,
+          teamLabel: 'EQUIPO',
+          teamValue: 'Miembro core de Watson Design System',
+          focusLabel: 'ÁREAS DE ENFOQUE',
+          focusValue:
+            'Arquitectura Frontend · Sistemas de Diseño · Harness y Context Engineering · WCAG 2.2 AA · Gestión Técnica de Proyectos · Automatización CI/CD',
+          locationLabel: 'UBICACIÓN',
+          locationValue: t.location,
+        },
+        contactHeading: 'CONTACTO Y PERFILES',
+        contactNote:
+          'La mejor vía de contacto para conversar sobre arquitectura frontend, sistemas de diseño, harness engineering o liderazgo técnico es LinkedIn, GitHub o X.',
+      }
+    : {
+        title: 'About',
+        description:
+          'About Daniel González — Software Engineer (Senior Frontend Engineer at Docplanner, Spain) focused on frontend architecture, design systems, harness and context engineering, WCAG 2.2 AA accessibility, and technical leadership.',
+        heading: 'About',
+        lead: 'I am Daniel González, a Software Engineer based in Spain, currently working as a Senior Frontend Engineer at Docplanner. My work focuses on building systems that enable people, teams, and AI agents to deliver better software.',
+        bgHeading: 'Background & scope',
+        p1Before: "As a core member of Docplanner's ",
+        p1Strong: 'Watson',
+        p1After:
+          ' design system team, I work across frontend architecture, React component libraries, WCAG 2.2 AA accessibility, developer experience, and GitHub Actions CI/CD automation.',
+        p2Before:
+          'A formative milestone was our 2022 decision to decouple component styling from component logic through a three-tier token architecture—',
+        p2Strong: 'core, semantic, and component tokens',
+        p2After:
+          '—allowing teams to iterate and scale without entangling visual styling and behavioral code.',
+        p3Before: 'My career goal is growing toward ',
+        p3Strong: 'Staff Engineering',
+        p3After:
+          '. I do not claim the title ahead of time; I work toward that bar by expanding impact beyond individual tickets: putting technical proposals in writing with explicit baselines and trade-offs, planning roadmaps and quarterly objectives, facilitating cross-team sync meetings and brainstormings, hardening AI harness and context engineering workflows, and auditing verification gates adversarially.',
+        principlesHeading: 'Durable engineering principles',
+        principles: [
+          {
+            strong: 'Understand the problem before building:',
+            text: ' clarify constraints, baselines, and trade-offs in writing before coding or delegating to agents.',
+          },
+          {
+            strong: 'Make decisions explicit:',
+            text: ' document architecture, token boundaries, proposals, and alternatives so teams do not rediscover context from scratch.',
+          },
+          {
+            strong: 'Engineer the harness and context like systems:',
+            text: ' prefer mechanical guardrails (permissions, hooks, schemas, CI gates) over fragile prose reminders.',
+          },
+          {
+            strong: 'Reduce complexity:',
+            text: ' delete unnecessary manual steps and decouple concerns before layering automation on top.',
+          },
+          {
+            strong: 'Verify real behavior:',
+            text: ' rely on behavioral tests, E2E suites, and adversarial accessibility audits rather than brittle checks that mask regressions.',
+          },
+          {
+            strong: 'Enable others and take responsibility:',
+            text: ' measure impact by how reliably teams ship and align across boundaries, not by solo code volume.',
+          },
+        ],
+        railAria: 'Profile facts and contact',
+        factsHeading: 'FACTS AT A GLANCE',
+        facts: {
+          roleLabel: 'CURRENT ROLE',
+          roleValue: `${SITE.role}, ${SITE.company}`,
+          teamLabel: 'TEAM',
+          teamValue: 'Watson Design System core member',
+          focusLabel: 'FOCUS AREAS',
+          focusValue:
+            'Frontend Architecture · Design Systems · Harness & Context Engineering · WCAG 2.2 AA · Technical Project Management · CI/CD Automation',
+          locationLabel: 'LOCATION',
+          locationValue: t.location,
+        },
+        contactHeading: 'CONTACT & PROFILES',
+        contactNote:
+          'Best reached via LinkedIn, GitHub, or X for engineering discussions, architecture conversations, or opportunities.',
+      };
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <section class="band page-head">
+    <h1>{copy.heading}</h1>
+    <p class="page-lead">{copy.lead}</p>
+  </section>
+
+  <section class="band" aria-labelledby="background-heading">
+    <div class="about-split">
+      <div class="prose">
+        <h2 id="background-heading">{copy.bgHeading}</h2>
+        <p>
+          {copy.p1Before}
+          <strong>{copy.p1Strong}</strong>
+          {copy.p1After}
+        </p>
+        <p>
+          {copy.p2Before}
+          <strong>{copy.p2Strong}</strong>
+          {copy.p2After}
+        </p>
+        <p>
+          {copy.p3Before}
+          <strong>{copy.p3Strong}</strong>
+          {copy.p3After}
+        </p>
+
+        <h2>{copy.principlesHeading}</h2>
+        <ul>
+          {copy.principles.map((item) => (
+            <li>
+              <strong>{item.strong}</strong>
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="about-rail" aria-label={copy.railAria}>
+        <section class="rail-box" aria-labelledby="facts-heading">
+          <h2 id="facts-heading" class="rail-title mono">
+            {copy.factsHeading}
+          </h2>
+          <dl class="facts-dl">
+            <div>
+              <dt class="mono">{copy.facts.roleLabel}</dt>
+              <dd>{copy.facts.roleValue}</dd>
+            </div>
+            <div>
+              <dt class="mono">{copy.facts.teamLabel}</dt>
+              <dd>{copy.facts.teamValue}</dd>
+            </div>
+            <div>
+              <dt class="mono">{copy.facts.focusLabel}</dt>
+              <dd>{copy.facts.focusValue}</dd>
+            </div>
+            <div>
+              <dt class="mono">{copy.facts.locationLabel}</dt>
+              <dd>{copy.facts.locationValue}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="rail-box" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" class="rail-title mono">
+            {copy.contactHeading}
+          </h2>
+          <p class="muted rail-note">{copy.contactNote}</p>
+          <SocialLinksList lang={lang} />
+        </section>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: var(--pad-section) var(--pad-x) 2.5rem;
+  }
+
+  .page-lead {
+    margin-top: 1.1rem;
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 64ch;
+  }
+
+  .about-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem 3.5rem;
+    padding: clamp(2rem, 4.5vw, 3.5rem) var(--pad-x);
+  }
+
+  @media (min-width: 60rem) {
+    .about-split {
+      grid-template-columns: 7fr 4.5fr;
+      align-items: start;
+    }
+  }
+
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .about-rail {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .rail-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+  }
+
+  .rail-title {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+
+  .facts-dl {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .facts-dl dt {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .facts-dl dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--fg-secondary);
+  }
+
+  .rail-note {
+    font-size: 0.9375rem;
+    margin-bottom: 1.15rem;
+  }
+</style>

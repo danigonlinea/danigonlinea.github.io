@@ -1,0 +1,81 @@
+/* Direction B — Systems Thinking: Three-tier semantic token architecture
+   Core -> Semantic -> Component tokens. Dark primary, Light first-class. */
+
+:root {
+  /* Typography */
+  --font-display: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-xl: clamp(1.2rem, 1.8vw, 1.45rem);
+  --text-2xl: clamp(1.65rem, 2.8vw, 2.45rem);
+  --text-display: clamp(2.25rem, 5vw, 4.4rem);
+
+  /* Layout & Spacing */
+  --frame-max: 82rem;
+  --pad-x: clamp(1rem, 3.2vw, 2.5rem);
+  --pad-section: clamp(3rem, 6.5vw, 5.25rem);
+  --radius-sm: 3px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+}
+
+/* Dark Theme (Primary Identity — Calibrated Surface Hierarchy) */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #090b0d;
+  --bg-panel: #13171c;
+  --bg-subtle: #1a2027;
+  --bg-hover: #212830;
+
+  --fg: #eef1f3; /* 17.5:1 on #090B0D */
+  --fg-secondary: #cdd5dc; /* 13.0:1 on #090B0D */
+  --fg-muted: #9aa5b0; /* 7.7:1 on #090B0D, 6.7:1 on #13171C */
+
+  --border: #252c34; /* structural hairline divider */
+  --border-strong: #5d6a79; /* ≥ 3.3:1 on #13171C, ≥ 3.7:1 on #090B0D (WCAG 1.4.11) */
+
+  --accent: #e5a93b; /* 9.5:1 on #090B0D */
+  --accent-hover: #f0bc58; /* 11.4:1 on #090B0D */
+  --accent-ink: #120e05; /* 9.2:1 on #E5A93B, 11.1:1 on #F0BC58 */
+  --accent-tint: rgba(229, 169, 59, 0.13);
+
+  --signal-ok: #5bc49f; /* 9.3:1 on #090B0D */
+  --signal-ok-tint: rgba(91, 196, 159, 0.13);
+
+  --focus-ring: #e5a93b;
+}
+
+/* Light Theme (First-Class Architectural Paper — Not a Blind Inversion) */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f6f7;
+  --bg-panel: #ffffff;
+  --bg-subtle: #eceff2;
+  --bg-hover: #e3e8ed;
+
+  --fg: #101418; /* 17.1:1 on #F5F6F7 */
+  --fg-secondary: #2c353f; /* 11.2:1 on #F5F6F7 */
+  --fg-muted: #4b5662; /* 6.9:1 on #F5F6F7, 7.5:1 on #FFFFFF */
+
+  --border: #d4dae0; /* structural hairline divider */
+  --border-strong: #6d7a88; /* ≥ 3.9:1 on #F5F6F7, ≥ 4.3:1 on #FFFFFF (WCAG 1.4.11) */
+
+  --accent: #945600; /* 5.4:1 on #F5F6F7, 5.85:1 on #FFFFFF */
+  --accent-hover: #754300; /* 7.6:1 on #F5F6F7 */
+  --accent-ink: #ffffff;
+  --accent-tint: rgba(148, 86, 0, 0.08);
+
+  --signal-ok: #0f6845; /* 6.3:1 on #F5F6F7, 6.8:1 on #FFFFFF */
+  --signal-ok-tint: rgba(15, 104, 69, 0.09);
+
+  --focus-ring: #945600;
+}

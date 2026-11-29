@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import WorkDetailView from '../../../views/WorkDetailView.astro';
+import { stripLangFromId } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work', ({ data }) => data.published && data.lang === 'es');
+  return entries.map((entry) => ({
+    params: { slug: stripLangFromId(entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<WorkDetailView entry={entry} lang="es" />

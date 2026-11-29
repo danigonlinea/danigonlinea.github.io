@@ -1,0 +1,263 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const prefix = lang === 'en' ? '' : '/es';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Blog',
+        description:
+          'Blog técnico de Daniel González sobre ingeniería de software, arquitectura frontend, sistemas de diseño, harness y context engineering, accesibilidad WCAG 2.2 AA y agentes de código.',
+        heading: 'Blog',
+        lead: 'Notas y artículos nacidos del trabajo real de ingeniería: arquitectura frontend, sistemas de diseño, harness y context engineering, accesibilidad, verificación y trabajo con agentes de código.',
+        ariaPublished: 'Artículos publicados',
+        ariaTags: 'Temas del artículo',
+        upcomingHeading: 'Temas en preparación',
+        upcomingBefore:
+          'Ideas que planeo redactar próximamente con evidencia de primera mano. Suscríbete vía ',
+        upcomingAfter: ' para recibir novedades.',
+        upcomingTopics: [
+          {
+            title:
+              'Harness engineering y context engineering: por qué los guardarraíles mecánicos importan más que los prompts',
+            focus: 'Harness Engineering · Sistemas de IA',
+          },
+          {
+            title:
+              'Tokens de diseño en tres capas (core, semánticos, componente): lecciones al desacoplar Watson',
+            focus: 'Sistemas de Diseño · Arquitectura',
+          },
+          {
+            title: 'Cuando diseño de producto entrega prototipos funcionales con Claude Code',
+            focus: 'Colaboración Diseño e Ingeniería',
+          },
+          {
+            title:
+              'Propuestas técnicas escritas, líneas base y alineación entre equipos en ruta a Staff',
+            focus: 'Liderazgo Técnico · Gestión de Proyectos',
+          },
+          {
+            title:
+              'Auditoría adversarial de WCAG 2.2 AA: lo que los checks automáticos dejan pasar',
+            focus: 'Accesibilidad · CI/CD',
+          },
+        ],
+      }
+    : {
+        title: 'Blog',
+        description:
+          'Technical blog by Daniel González covering software engineering, frontend architecture, design systems, harness and context engineering, WCAG 2.2 AA accessibility, and working with AI coding agents.',
+        heading: 'Blog',
+        lead: 'Notes and articles from real engineering work—covering frontend architecture, design systems, harness and context engineering, accessibility, verification, and how I work with AI coding agents.',
+        ariaPublished: 'Published articles',
+        ariaTags: 'Article topics',
+        upcomingHeading: 'Topics in preparation',
+        upcomingBefore:
+          'Ideas I plan to write up next as time and firsthand evidence allow. Subscribe via ',
+        upcomingAfter: ' for updates.',
+        upcomingTopics: [
+          {
+            title:
+              'Harness engineering & context engineering: why mechanical guardrails beat longer prompts',
+            focus: 'Harness Engineering · AI Systems',
+          },
+          {
+            title:
+              'Three-tier design tokens (core, semantic, component): lessons from decoupling Watson',
+            focus: 'Design Systems · Architecture',
+          },
+          {
+            title: 'When product designers ship working prototypes with Claude Code',
+            focus: 'Design & Engineering Collaboration',
+          },
+          {
+            title:
+              'Written technical proposals, baselines, and cross-team alignment on the Staff track',
+            focus: 'Technical Leadership · Project Management',
+          },
+          {
+            title:
+              'Adversarial WCAG 2.2 AA auditing: what green automated accessibility suites still miss',
+            focus: 'Accessibility · CI/CD',
+          },
+        ],
+      };
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <section class="band page-head">
+    <h1>{copy.heading}</h1>
+    <p class="page-lead">{copy.lead}</p>
+  </section>
+
+  <section class="band" aria-label={copy.ariaPublished}>
+    <ul class="post-list">
+      {posts.map((post) => {
+        const slug = stripLangFromId(post.id);
+        return (
+          <li class="post-row">
+            <div class="post-rail mono muted">
+              <time datetime={post.data.publishedAt.toISOString()}>
+                {post.data.publishedAt.toISOString().slice(0, 10)}
+              </time>
+              <span>{post.data.readingTime}</span>
+            </div>
+
+            <div class="post-body">
+              <h2>
+                <a href={`${prefix}/blog/${slug}`}>{post.data.title}</a>
+              </h2>
+              <p class="post-desc">{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <ul class="tag-list" aria-label={copy.ariaTags}>
+                  {post.data.tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="band-body upcoming" aria-labelledby="upcoming-heading">
+    <h2 id="upcoming-heading">{copy.upcomingHeading}</h2>
+    <p class="muted">
+      {copy.upcomingBefore}
+      <a href={t.rssHref}>RSS</a>
+      {copy.upcomingAfter}
+    </p>
+    <ul class="backlog-items">
+      {copy.upcomingTopics.map((topic) => (
+        <li>
+          <span class="topic-title">{topic.title}</span>
+          <span class="mono muted topic-focus">{topic.focus}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: var(--pad-section) var(--pad-x) 2.5rem;
+  }
+
+  .page-lead {
+    margin-top: 1.1rem;
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 62ch;
+  }
+
+  .post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem 2.5rem;
+    padding: clamp(2rem, 4.5vw, 3rem) var(--pad-x);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-row:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 52rem) {
+    .post-row {
+      grid-template-columns: 14rem 1fr;
+      align-items: start;
+    }
+  }
+
+  .post-rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 52rem) {
+    .post-rail {
+      flex-direction: column;
+    }
+  }
+
+  .post-body h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  }
+
+  .post-body h2 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .post-body h2 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .post-desc {
+    margin-top: 0.7rem;
+    color: var(--fg-secondary);
+  }
+
+  .tag-list {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .upcoming h2 {
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .backlog-items {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    max-width: 68ch;
+    border-top: 1px solid var(--border);
+  }
+
+  .backlog-items li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topic-title {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .topic-focus {
+    font-size: var(--text-xs);
+  }
+</style>

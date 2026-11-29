@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const prefix = lang === 'en' ? '' : '/es';
+
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Ahora',
+        description:
+          'En qué está enfocado actualmente Daniel González: sistema de diseño Watson, harness y context engineering, accesibilidad WCAG 2.2 AA, gestión técnica de proyectos y verificación automatizada.',
+        heading: 'Ahora',
+        lead: 'Una foto concisa de mis prioridades actuales de ingeniería, experimentos activos y líneas de trabajo.',
+        updated: 'Última actualización: noviembre de 2026 · Desde España',
+        col1Heading: 'Ingeniería del día a día y liderazgo técnico',
+        col1Items: [
+          {
+            strong: 'Watson Design System en Docplanner:',
+            text: ' Evolución de componentes React, arquitectura de tokens semánticos, auditoría adversarial de accesibilidad WCAG 2.2 AA y eliminación de pasos manuales mediante automatización determinista en GitHub Actions.',
+          },
+          {
+            strong: 'Propuestas escritas, roadmaps y alineación entre equipos:',
+            text: ' Estructuración del progreso en propuestas técnicas escritas con líneas base, alternativas y criterios de cierre; planificación de objetivos y roadmap; conducción de reuniones de sincronización, sesiones de brainstorming y comunicación proactiva entre equipos.',
+          },
+          {
+            strong: 'Prototipado multidisciplinar:',
+            text: ' Colaboración estrecha con diseño de producto al llevar prototipos funcionales generados con IA hacia primitivas modulares y mantenibles del sistema de diseño.',
+          },
+        ],
+        col2Heading: 'Harness, context engineering y experimentos',
+        col2Items: [
+          {
+            strong: 'Harness engineering y guardarraíles para agentes:',
+            text: ' Auditoría de permisos, hooks, fronteras MCP y separación estricta entre datos e instrucciones para que los agentes operen bajo límites mecánicos y no solo recordatorios en texto.',
+          },
+          {
+            strong: 'Context engineering y base de conocimiento validada:',
+            text: ' Mantenimiento de un repositorio personal de conocimiento en Markdown con esquemas YAML y scripts automáticos de integridad para convertir el trabajo semanal en evidencia consultable.',
+          },
+          {
+            strong: 'Verificación orientada al comportamiento y orquestación CLI:',
+            text: ' Suites de comportamiento y E2E en Playwright, revisión multiagente evaluada entre modelos y publicación continua de ',
+            code: 'danigonlinea.github.io',
+            afterCode: ' con puertas automáticas WCAG 2.2 AA.',
+          },
+        ],
+        footerBefore:
+          '¿Quieres más contexto sobre cómo trabajo con sistemas de diseño, harness engineering o agentes de código? Lee el ',
+        blogLabel: 'Blog',
+        footerMid: ' o explora ',
+        workLabel: 'Proyectos destacados',
+        footerAfter: '.',
+      }
+    : {
+        title: 'Now',
+        description:
+          'What Daniel González is currently focused on: Watson design system engineering, harness and context engineering, WCAG 2.2 AA accessibility, technical project management, and verification-first workflows.',
+        heading: 'Now',
+        lead: 'A concise snapshot of my current engineering priorities, active experiments, and focus areas.',
+        updated: 'Last updated: November 2026 · Based in Spain',
+        col1Heading: 'Day-to-day engineering & technical leadership',
+        col1Items: [
+          {
+            strong: 'Watson design system at Docplanner:',
+            text: ' Evolving React components, semantic token architecture, adversarial WCAG 2.2 AA accessibility auditing, and removing manual steps through deterministic GitHub Actions CI/CD automation.',
+          },
+          {
+            strong: 'Written proposals, roadmaps & cross-team alignment:',
+            text: ' Putting technical proposals and progress in writing with baselines, trade-offs, and measurable done criteria; driving roadmap and quarterly objective planning; facilitating sync meetings, brainstormings, and proactive rollout communication across teams.',
+          },
+          {
+            strong: 'Cross-disciplinary prototyping:',
+            text: ' Collaborating closely with product designers who bring working AI-generated prototypes—translating strong interaction concepts into modular, maintainable design-system primitives.',
+          },
+        ],
+        col2Heading: 'Harness, context engineering & experiments',
+        col2Items: [
+          {
+            strong: 'Harness engineering & agent guardrails:',
+            text: ' Auditing agent permissions, hooks, MCP boundaries, and data-vs-instruction hygiene so coding agents operate inside mechanical guardrails rather than prose-only rules.',
+          },
+          {
+            strong: 'Context engineering & schema-validated knowledge:',
+            text: ' Maintaining a structured personal Markdown knowledge system with frontmatter validation and link-integrity checks so weekly engineering work becomes durable, queryable evidence.',
+          },
+          {
+            strong: 'Verification-first testing & CLI orchestration:',
+            text: ' Pushing Playwright behavioral and E2E suites, specialized multi-agent code review, and iterating on ',
+            code: 'danigonlinea.github.io',
+            afterCode: ' with automated WCAG 2.2 AA gates.',
+          },
+        ],
+        footerBefore:
+          'Want more context on how I work with design systems, harness engineering, or coding agents? Read the ',
+        blogLabel: 'Blog',
+        footerMid: ' or browse ',
+        workLabel: 'Selected Work',
+        footerAfter: '.',
+      };
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <section class="band page-head">
+    <h1>{copy.heading}</h1>
+    <p class="page-lead">{copy.lead}</p>
+    <p class="updated mono muted">{copy.updated}</p>
+  </section>
+
+  <section class="band" aria-labelledby="work-focus-heading">
+    <div class="now-grid">
+      <div class="now-col">
+        <h2 id="work-focus-heading">{copy.col1Heading}</h2>
+        <ul>
+          {copy.col1Items.map((item) => (
+            <li>
+              <strong>{item.strong}</strong>
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="now-col now-col-alt">
+        <h2>{copy.col2Heading}</h2>
+        <ul>
+          {copy.col2Items.map((item) => (
+            <li>
+              <strong>{item.strong}</strong>
+              {item.text}
+              {item.code && <code>{item.code}</code>}
+              {item.afterCode}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-body">
+    <p class="muted">
+      {copy.footerBefore}
+      <a href={`${prefix}/blog`}>{copy.blogLabel}</a>
+      {copy.footerMid}
+      <a href={`${prefix}/work`}>{copy.workLabel}</a>
+      {copy.footerAfter}
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: var(--pad-section) var(--pad-x) 2.25rem;
+  }
+
+  .page-lead {
+    margin-top: 1.1rem;
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 60ch;
+  }
+
+  .updated {
+    margin-top: 1.25rem;
+    font-size: var(--text-xs);
+  }
+
+  .now-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 52rem) {
+    .now-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .now-col {
+    padding: clamp(2rem, 4vw, 3rem) var(--pad-x);
+  }
+
+  .now-col-alt {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 52rem) {
+    .now-col-alt {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  .now-col h2 {
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    margin-bottom: 1.25rem;
+  }
+
+  .now-col ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 1rem;
+    color: var(--fg-secondary);
+  }
+
+  .now-col strong {
+    color: var(--fg);
+  }
+</style>

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T09:50:00Z",
+  "title": "Design System: Daniel González — Engineering Beyond Code",
+  "extensions": {
+    "colorMeta": {
+      "surgical-brass-dark": {
+        "role": "primary",
+        "displayName": "Surgical Brass (Dark)",
+        "canonical": "#e5a93b",
+        "tonalRamp": [
+          "oklch(22% 0.05 80)",
+          "oklch(34% 0.08 80)",
+          "oklch(46% 0.11 80)",
+          "oklch(58% 0.13 80)",
+          "oklch(68% 0.14 80)",
+          "oklch(77% 0.14 80)",
+          "oklch(86% 0.10 82)",
+          "oklch(94% 0.04 85)"
+        ]
+      },
+      "surgical-brass-light": {
+        "role": "primary",
+        "displayName": "Surgical Brass (Light)",
+        "canonical": "#945600",
+        "tonalRamp": [
+          "oklch(20% 0.05 68)",
+          "oklch(32% 0.08 68)",
+          "oklch(44% 0.11 68)",
+          "oklch(54% 0.12 70)",
+          "oklch(65% 0.12 72)",
+          "oklch(76% 0.10 75)",
+          "oklch(87% 0.06 78)",
+          "oklch(95% 0.02 80)"
+        ]
+      },
+      "signal-emerald-dark": {
+        "role": "secondary",
+        "displayName": "Signal Emerald (Dark)",
+        "canonical": "#5bc49f",
+        "tonalRamp": [
+          "oklch(22% 0.04 166)",
+          "oklch(34% 0.07 166)",
+          "oklch(46% 0.09 166)",
+          "oklch(58% 0.10 166)",
+          "oklch(68% 0.11 166)",
+          "oklch(76% 0.10 166)",
+          "oklch(86% 0.06 166)",
+          "oklch(95% 0.02 166)"
+        ]
+      },
+      "carbon-ground": {
+        "role": "neutral",
+        "displayName": "Carbon Ground",
+        "canonical": "#090b0d",
+        "tonalRamp": [
+          "oklch(14% 0.008 245)",
+          "oklch(20% 0.012 245)",
+          "oklch(26% 0.014 245)",
+          "oklch(36% 0.016 245)",
+          "oklch(52% 0.018 245)",
+          "oklch(69% 0.015 245)",
+          "oklch(86% 0.010 245)",
+          "oklch(95% 0.005 245)"
+        ]
+      },
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Architectural Paper",
+        "canonical": "#f5f6f7",
+        "tonalRamp": [
+          "oklch(18% 0.012 240)",
+          "oklch(32% 0.016 240)",
+          "oklch(46% 0.018 240)",
+          "oklch(60% 0.018 240)",
+          "oklch(74% 0.014 240)",
+          "oklch(86% 0.009 240)",
+          "oklch(94% 0.005 240)",
+          "oklch(99% 0.002 240)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Single h1 per page with tight Swiss tracking and balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 headings inside asymmetrical band headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsection h3 titles for case studies, workflow stages, and capabilities."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Primary readable prose capped at 68-70ch with pretty line wrapping."
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Tabular monospace metadata keys, status tags, and schematic captions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Crisp deceleration for hover color and border transitions."
+      },
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Default interactive state transition duration (0ms under prefers-reduced-motion: reduce)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs-stack", "value": "28rem" },
+      { "name": "nav-desktop", "value": "44rem" },
+      { "name": "grid-md", "value": "48rem" },
+      { "name": "grid-lg", "value": "56rem" },
+      { "name": "hero-split", "value": "60rem" },
+      { "name": "frame-max", "value": "82rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action CTA using Surgical Brass with high-contrast dark ink.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Explore selected work</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.85rem 1.35rem; background: var(--accent, #e5a93b); color: var(--accent-ink, #120e05); border: 1px solid var(--accent, #e5a93b); border-radius: 3px; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #f0bc58); border-color: var(--accent-hover, #f0bc58); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus-ring, #e5a93b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary outline action with WCAG 1.4.11 >= 3:1 border contrast.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\">Read the playbook</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.85rem 1.35rem; background: transparent; color: var(--fg, #eef1f3); border: 1px solid var(--border-strong, #5d6a79); border-radius: 3px; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { border-color: var(--accent, #e5a93b); color: var(--accent, #e5a93b); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--focus-ring, #e5a93b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Status Tags (Established & Experimental)",
+      "kind": "chip",
+      "refersTo": "tag-established",
+      "description": "Monospace practice maturity tags separating production practices from active experiments.",
+      "html": "<div class=\"ds-tag-group\"><span class=\"ds-tag ds-tag-est\">Established</span><span class=\"ds-tag ds-tag-exp\">Experimental</span></div>",
+      "css": ".ds-tag-group { display: inline-flex; gap: 0.5rem; } .ds-tag { display: inline-flex; align-items: center; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; line-height: 1.2; padding: 0.25rem 0.55rem; border-radius: 3px; border: 1px solid var(--border-strong, #5d6a79); text-transform: capitalize; } .ds-tag-est { border-color: var(--signal-ok, #5bc49f); color: var(--signal-ok, #5bc49f); background: var(--signal-ok-tint, rgba(91,196,159,0.13)); } .ds-tag-exp { border-color: var(--accent, #e5a93b); color: var(--accent, #e5a93b); background: var(--accent-tint, rgba(229,169,59,0.13)); }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "description": "Dual-theme switch with crisp 1.75px stroke SVG icons and 44px mobile touch target.",
+      "html": "<button type=\"button\" class=\"ds-theme-toggle\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"></path></svg><span>Light</span></button>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.5rem 0.75rem; background: var(--bg-panel, #13171c); color: var(--fg-secondary, #cdd5dc); border: 1px solid var(--border-strong, #5d6a79); border-radius: 3px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; cursor: pointer; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-theme-toggle:hover { border-color: var(--accent, #e5a93b); background: var(--bg-subtle, #1a2027); color: var(--fg, #eef1f3); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--focus-ring, #e5a93b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Navigation Bar",
+      "kind": "nav",
+      "description": "Sticky architectural header with square brass brand mark and active bottom bar.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-brand\"><span class=\"ds-mark\"></span>Daniel González</a><div class=\"ds-links\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Blog</a><a href=\"#\">About</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 1.25rem; min-height: 64px; background: var(--bg, #090b0d); border: 1px solid var(--border, #252c34); } .ds-brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 700; color: var(--fg, #eef1f3); text-decoration: none; } .ds-mark { width: 8px; height: 8px; background: var(--accent, #e5a93b); display: inline-block; } .ds-links { display: flex; gap: 1.5rem; } .ds-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; color: var(--fg-muted, #9aa5b0); text-decoration: none; } .ds-links a:hover, .ds-links a[aria-current='page'] { color: var(--fg, #eef1f3); } .ds-links a[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent, #e5a93b); }"
+    },
+    {
+      "name": "Social Link Row",
+      "kind": "custom",
+      "description": "Full-width interactive profile row with accessible 44px height and >= 3:1 border.",
+      "html": "<a href=\"#\" class=\"ds-social-row\"><span class=\"ds-social-name\">GitHub</span><span class=\"ds-social-handle\">@danigonlinea</span></a>",
+      "css": ".ds-social-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: 0.65rem 0.85rem; border: 1px solid var(--border-strong, #5d6a79); border-radius: 3px; background: var(--bg-panel, #13171c); color: var(--fg, #eef1f3); text-decoration: none; font-family: 'Public Sans', system-ui, sans-serif; font-size: 0.9375rem; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-social-row:hover { border-color: var(--accent, #e5a93b); background: var(--bg-hover, #212830); color: var(--accent, #e5a93b); } .ds-social-name { font-weight: 500; } .ds-social-handle { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; color: var(--fg-muted, #9aa5b0); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Spec Sheet",
+    "overview": "This visual system expresses systems thinking through exposed structure, disciplined typography, and verifiable precision. Rather than decorating content with gradients, shadows, or floating cards, the entire site sits inside a calm Swiss-influenced architectural grid where 1px hairlines, tonal surface bands, and theme-adaptive flow schematics carry the hierarchy. Dark mode (Carbon Ground) is the primary identity; light mode (Architectural Paper) is a first-class calibrated surface rather than a mechanical inversion. Both themes are engineered to exceed WCAG 2.2 AA contrast thresholds for text (>= 4.5:1) and non-text UI boundaries (>= 3:1). All fonts are self-hosted WOFF2 variable subsets so the site ships zero third-party font requests.",
+    "keyCharacteristics": [
+      "Exposed 1px architectural hairlines separating asymmetrical 7/5 hero splits, 6/6 section headers, and weighted data rows.",
+      "Restrained Surgical Brass accent reserved exclusively for primary actions, verification gates, active nav indicators, and focus rings.",
+      "Fluid, semantic HTML + inline SVG-connector diagrams that adapt instantaneously to dark/light themes and remain legible at 320px and 200% text scaling.",
+      "Zero drop shadows, zero eyebrow kickers above headings, zero decorative AI imagery, and zero card-inside-card nesting."
+    ],
+    "rules": [
+      {
+        "name": "The Verification Signal Rule",
+        "body": "Surgical Brass marks only primary actions, focus indicators, and human-verification bottlenecks; Signal Emerald marks only verified pass states and established practices. Neither color is used decoratively.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Stroke Boundary Rule",
+        "body": "Hairline borders (--border) divide layout sections structurally; every interactive control and meaningful diagram node uses --border-strong (>= 3:1 non-text contrast in both themes).",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Kicker Rule",
+        "body": "Never place small tracked uppercase eyebrow labels above headings. Every heading carries its own weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Synthetic-Bold Rule",
+        "body": "Keep strong and b at weight 600 to match the self-hosted Public Sans variable weight range (400-600) without browser faux-bolding.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Architecture Rule",
+        "body": "Surfaces stay flat at rest and on hover; interactive feedback communicates through crisp border color, tonal fill shift (--bg-hover), and high-contrast 2px :focus-visible outlines (3px offset).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use semantic CSS custom properties (--bg, --bg-panel, --fg, --fg-secondary, --border-strong, --accent, --signal-ok) across HTML and SVGs so dark and light themes remain synchronized.",
+      "Do alternate --bg and --bg-panel bands to preserve architectural rhythm across long vertical pages.",
+      "Do keep interactive borders at --border-strong (>= 3:1 non-text contrast) and touch targets at >= 44px (2.75rem) on mobile.",
+      "Do gate non-essential motion with prefers-reduced-motion: reduce by zeroing --dur-fast and scroll-behavior: auto rather than a wildcard !important kill.",
+      "Do verify every visual change across both dark and light themes at 320px-1920px with automated axe checks and screenshot inspection."
+    ],
+    "donts": [
+      "Don't place eyebrow kickers above headings or decorative section numbers where sequence is not functional.",
+      "Don't use drop shadows, purple-blue gradients, glowing orbs, decorative AI/robot imagery, nested cards, fake terminals, logo walls, or skill bars.",
+      "Don't scale dense SVG text inside narrow viewports where rendered size drops below 12px—use semantic HTML nodes with inline SVG connectors instead.",
+      "Don't publish TODO(daniel): placeholders, unapproved employer details, or invented metrics."
+    ]
+  }
+}

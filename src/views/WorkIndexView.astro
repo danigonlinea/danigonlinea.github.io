@@ -1,0 +1,256 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const prefix = lang === 'en' ? '' : '/es';
+
+const workEntries = (
+  await getCollection('work', ({ data }) => data.published && data.lang === lang)
+).sort((a, b) => a.data.order - b.data.order);
+
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Proyectos',
+        description:
+          'Casos de estudio seleccionados sobre sistemas de diseño, harness y context engineering, automatización CI/CD, revisión multiagente y orquestación local de CLIs.',
+        heading: 'Proyectos destacados',
+        lead: 'Cada caso de estudio sigue una estructura basada en evidencia: contexto, restricciones, mi rol frente al esfuerzo del equipo, alternativas evaluadas, compromisos, verificación y resultados etiquetados explícitamente.',
+        ariaPublished: 'Casos de estudio publicados',
+        scopeLabel: 'ALCANCE',
+        roleLabel: 'ROL',
+        outcomePrefix: 'RESULTADO',
+        readCta: 'Leer caso de estudio →',
+        moreHeading: 'Proyecto adicional',
+        meetTitle: 'Asistente de transcripción y búsqueda en vivo para Google Meet',
+        meetDesc:
+          'Asistente independiente de reuniones enfocado en transcripción en directo y búsqueda en tiempo real durante conversaciones técnicas. Se añadirá el caso de estudio completo cuando se documenten el alcance y la verificación.',
+      }
+    : {
+        title: 'Work',
+        description:
+          'Selected engineering case studies covering design system token architecture, harness and context engineering, CI/CD automation, multi-agent code review, and local AI CLI orchestration.',
+        heading: 'Selected work',
+        lead: 'Each case study follows a lean evidence structure: context, constraints, my role versus team effort, alternatives considered, trade-offs, verification, and explicitly labeled outcomes.',
+        ariaPublished: 'Published case studies',
+        scopeLabel: 'SCOPE',
+        roleLabel: 'ROLE',
+        outcomePrefix: 'OUTCOME',
+        readCta: 'Read case study →',
+        moreHeading: 'Additional project',
+        meetTitle: 'Google Meet transcription & live-search assistant',
+        meetDesc:
+          'An independent meeting assistant focused on live transcription and real-time search during technical discussions. A full case study will be added once scope and verification notes are documented.',
+      };
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang}>
+  <section class="band page-head">
+    <h1>{copy.heading}</h1>
+    <p class="page-lead">{copy.lead}</p>
+  </section>
+
+  <section class="band" aria-label={copy.ariaPublished}>
+    {workEntries.map((entry) => {
+      const slug = stripLangFromId(entry.id);
+      return (
+        <article class="case-row">
+          <div class="case-rail mono">
+            <span>{entry.data.period}</span>
+            <span>{t.categories[entry.data.category] ?? entry.data.category}</span>
+            <span
+              class:list={[
+                'tag',
+                entry.data.practiceStatus === 'established'
+                  ? 'tag-established'
+                  : 'tag-experimental',
+              ]}
+            >
+              {t.practiceStatus[entry.data.practiceStatus] ?? entry.data.practiceStatus}
+            </span>
+          </div>
+
+          <div class="case-body">
+            <h2>
+              <a href={`${prefix}/work/${slug}`}>{entry.data.title}</a>
+            </h2>
+            <p class="case-summary">{entry.data.summary}</p>
+            <dl class="case-specs">
+              <div>
+                <dt class="mono">{copy.scopeLabel}</dt>
+                <dd>{entry.data.scope}</dd>
+              </div>
+              <div>
+                <dt class="mono">{copy.roleLabel}</dt>
+                <dd>{entry.data.role}</dd>
+              </div>
+              <div>
+                <dt class="mono">
+                  {copy.outcomePrefix} (
+                  {(
+                    t.outcomeLabels[entry.data.outcomeLabel] ?? entry.data.outcomeLabel
+                  ).toUpperCase()}
+                  )
+                </dt>
+                <dd>{entry.data.outcomeSummary}</dd>
+              </div>
+            </dl>
+            <p class="case-cta">
+              <a href={`${prefix}/work/${slug}`}>{copy.readCta}</a>
+            </p>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="band-body additional-work" aria-labelledby="more-work-heading">
+    <h2 id="more-work-heading">{copy.moreHeading}</h2>
+    <div class="notes-grid">
+      <div class="note-item">
+        <h3>{copy.meetTitle}</h3>
+        <p class="muted">{copy.meetDesc}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: var(--pad-section) var(--pad-x) 2.5rem;
+  }
+
+  .page-lead {
+    margin-top: 1.1rem;
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 62ch;
+  }
+
+  .case-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem 2.5rem;
+    padding: clamp(2rem, 4.5vw, 3rem) var(--pad-x);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .case-row:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .case-row {
+      grid-template-columns: 15rem 1fr;
+      align-items: start;
+    }
+  }
+
+  .case-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .case-rail {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .case-body h2 {
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  }
+
+  .case-body h2 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .case-body h2 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .case-summary {
+    margin-top: 0.75rem;
+    color: var(--fg-secondary);
+  }
+
+  .case-specs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem 2rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 48rem) {
+    .case-specs {
+      grid-template-columns: 1.1fr 0.9fr 1.6fr;
+    }
+  }
+
+  .case-specs dt {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .case-specs dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--fg-secondary);
+  }
+
+  .case-cta {
+    margin-top: 1.25rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .additional-work h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .notes-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .note-item {
+    padding: 1.35rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .note-item h3 {
+    font-size: 1.0625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .note-item p {
+    font-size: 0.9375rem;
+  }
+</style>

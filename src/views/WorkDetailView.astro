@@ -1,0 +1,218 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const t = UI[lang];
+const prefix = lang === 'en' ? '' : '/es';
+const slug = stripLangFromId(entry.id);
+const { Content } = await render(entry);
+
+const copy =
+  lang === 'es'
+    ? {
+        backLink: '← Volver a Proyectos',
+        periodLabel: 'PERIODO',
+        roleLabel: 'MI ROL',
+        teamLabel: 'CONTEXTO DE EQUIPO',
+        statusLabel: 'ESTADO Y ETIQUETA DE RESULTADO',
+        outcomeSuffix: 'resultado',
+        navAria: 'Navegación de casos de estudio',
+        allWork: '← Todos los proyectos',
+        readBlog: 'Leer el blog →',
+      }
+    : {
+        backLink: '← Back to Work',
+        periodLabel: 'PERIOD',
+        roleLabel: 'MY ROLE',
+        teamLabel: 'TEAM CONTEXT',
+        statusLabel: 'STATUS & OUTCOME LABEL',
+        outcomeSuffix: 'outcome',
+        navAria: 'Case study navigation',
+        allWork: '← All selected work',
+        readBlog: 'Read the blog →',
+      };
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.summary,
+  author: {
+    '@type': 'Person',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  inLanguage: lang,
+  url: new URL(`${prefix}/work/${slug}`, SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  ogType="article"
+  structuredData={articleJsonLd}
+  lang={lang}
+>
+  <article>
+    <header class="band case-header">
+      <p class="back-link mono">
+        <a href={`${prefix}/work`}>{copy.backLink}</a>
+      </p>
+      <h1>{entry.data.title}</h1>
+      <p class="case-lead">{entry.data.summary}</p>
+
+      <dl class="meta-strip">
+        <div>
+          <dt class="mono">{copy.periodLabel}</dt>
+          <dd>{entry.data.period}</dd>
+        </div>
+        <div>
+          <dt class="mono">{copy.roleLabel}</dt>
+          <dd>{entry.data.role}</dd>
+        </div>
+        <div>
+          <dt class="mono">{copy.teamLabel}</dt>
+          <dd>{entry.data.teamContext}</dd>
+        </div>
+        <div>
+          <dt class="mono">{copy.statusLabel}</dt>
+          <dd class="tag-row">
+            <span
+              class:list={[
+                'tag',
+                entry.data.practiceStatus === 'established'
+                  ? 'tag-established'
+                  : 'tag-experimental',
+              ]}
+            >
+              {t.practiceStatus[entry.data.practiceStatus] ?? entry.data.practiceStatus}
+            </span>
+            <span class="tag">
+              {lang === 'es'
+                ? `${copy.outcomeSuffix} ${t.outcomeLabels[entry.data.outcomeLabel] ?? entry.data.outcomeLabel}`
+                : `${t.outcomeLabels[entry.data.outcomeLabel] ?? entry.data.outcomeLabel} ${copy.outcomeSuffix}`}
+            </span>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="band-body case-content">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="case-footer" aria-label={copy.navAria}>
+      <a href={`${prefix}/work`}>{copy.allWork}</a>
+      <a href={`${prefix}/blog`}>{copy.readBlog}</a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-header {
+    padding: clamp(2.25rem, 5vw, 4rem) var(--pad-x) 2.25rem;
+  }
+
+  .back-link {
+    font-size: var(--text-xs);
+    margin-bottom: 1rem;
+  }
+
+  .back-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-muted);
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .case-header h1 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    max-width: 24ch;
+  }
+
+  .case-lead {
+    margin-top: 1.15rem;
+    font-size: var(--text-lg);
+    color: var(--fg-muted);
+    max-width: 64ch;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem 2rem;
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 48rem) {
+    .meta-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .meta-strip {
+      grid-template-columns: 0.7fr 1.1fr 1.2fr 1fr;
+    }
+  }
+
+  .meta-strip dt {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .meta-strip dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--fg-secondary);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .case-content {
+    padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .case-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-panel);
+    padding: 1.25rem var(--pad-x);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .case-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>
