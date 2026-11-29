@@ -23,6 +23,6 @@ I used Astro to generate the pages ahead of time. I chose to test behavior in a 
 
 ## What I checked
 
-Browser tests cover navigation, theme preferences and layout on narrow screens. Automated accessibility checks run on the generated pages. A separate review found that some diagram labels were hard to read on mobile, so the design now uses text that can wrap naturally. Full manual screen-reader verification remains pending.
+Browser tests cover navigation, theme preferences and layout on narrow screens. Automated accessibility checks run on the generated pages. A separate review found that some diagram labels were hard to read on mobile, so the design now uses text that can wrap naturally. I checked the skip link, main landmark, and page heading with VoiceOver on both homepages. NVDA on Windows remains unverified.
 
 [View the website’s source code](https://github.com/danigonlinea/danigonlinea.github.io)

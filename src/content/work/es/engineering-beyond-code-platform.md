@@ -23,6 +23,6 @@ Usé Astro para generar las páginas de antemano. Elegí probar el comportamient
 
 ## Qué comprobé
 
-Las pruebas en el navegador cubren la navegación, las preferencias de tema y el diseño en pantallas estrechas. Las comprobaciones automáticas de accesibilidad se ejecutan sobre las páginas generadas. Una revisión independiente detectó que algunas etiquetas de los diagramas se leían con dificultad en el móvil. El diseño actual permite que el texto se ajuste al espacio disponible. La revisión manual completa con lectores de pantalla sigue pendiente.
+Las pruebas en el navegador cubren la navegación, las preferencias de tema y el diseño en pantallas estrechas. Las comprobaciones automáticas de accesibilidad se ejecutan sobre las páginas generadas. Una revisión independiente detectó que algunas etiquetas de los diagramas se leían con dificultad en el móvil. El diseño actual permite que el texto se ajuste al espacio disponible. Comprobé el enlace de salto, el área de contenido principal y el encabezado con VoiceOver en ambas portadas. Queda pendiente la revisión con NVDA en Windows.
 
 [Ver el código fuente del sitio](https://github.com/danigonlinea/danigonlinea.github.io)

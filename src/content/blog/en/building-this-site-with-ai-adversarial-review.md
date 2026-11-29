@@ -89,7 +89,7 @@ In Phase 3, I split verification across two isolated review passes (an unanchore
 4. The theme toggle mixed `aria-pressed` with an action-oriented `aria-label` ("Switch to light theme"), contradicting accessible button semantics.
 5. The Open Graph image was an SVG, which most social platforms ignore, so we generated a 1200x630 PNG (`public/og-default.png`).
 
-The [platform case study](/work/engineering-beyond-code-platform) describes the browser and automated accessibility checks. Manual verification with VoiceOver and NVDA remains pending.
+The [platform case study](/work/engineering-beyond-code-platform) describes the browser and automated accessibility checks. For launch, I checked the skip link, main landmark, and page heading on both homepages with VoiceOver. NVDA on Windows remains unverified.
 
 ## The decisions where I overruled the agents
 

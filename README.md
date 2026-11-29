@@ -33,3 +33,9 @@ npm test               # Playwright behavioral, reflow (320-1920px), 200% zoom, 
 ## Deployment Config
 
 - GitHub Pages uses GitHub Actions as its source. The workflow in `.github/workflows/ci.yml` runs the verification gates on pull requests and publishes the verified `dist/` artifact on pushes to the default branch.
+
+## Launch verification
+
+- 2026-11-29. Reviewed both homepages in Chromium at 320, 375, 390, 768, 1024, 1440, and 1920px in dark and light themes. Playwright also exercised keyboard focus, navigation, and reflow at 200% text size.
+- VoiceOver in Chrome on macOS 27.2.1 announced the localized skip link and the level-one heading on both homepages. Activating the skip link moved focus to the main landmark in both languages. NVDA on Windows remains unverified.
+- Lighthouse 12.6.1, mobile preset, measured 100 in all four categories on both homepages and both blog indexes in the [launch PR run](https://github.com/danigonlinea/danigonlinea.github.io/actions/runs/46279575702).

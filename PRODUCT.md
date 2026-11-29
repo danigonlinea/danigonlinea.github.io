@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (strict TypeScript, static output, Content Collections with Markdown/MDX, CSS custom properties for design tokens, React islands only where real interactivity requires one; no backend, database, or CMS). Deployment target: Cloudflare Pages preferred, GitHub Pages-compatible.
+Astro (strict TypeScript, static output, Content Collections with Markdown/MDX, CSS custom properties for design tokens, React islands only where real interactivity requires one; no backend, database, or CMS). Deployment target: GitHub Pages at the account root.
 
 ## Users
 
@@ -60,7 +60,7 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 - **Analytics:** None unless Daniel explicitly approves a minimal, privacy-friendly option.
 - **Confidentiality:** No internal Docplanner source code, internal architecture, ticket IDs, colleague names, internal tool names, metrics, customer data, URLs, security details, screenshots, or private discussions. **Watson** and **React** are approved public names; exact component counts and Vue remain omitted until explicitly cleared in `CONTENT.md`.
 - **Title accuracy:** Daniel is Senior Software Engineer at Docplanner, growing toward Staff Engineering. Never call him Staff Engineer or inflate his title or scope.
-- **Remaining follow-ups (tracked in `CONTENT.md`):** Optional public email address, LinkedIn slug confirmation, Precursive employment dates, optional portrait photo, and live VoiceOver/NVDA manual screen-reader pass.
+- **Remaining follow-ups (tracked in `CONTENT.md`):** Optional public email address, LinkedIn slug confirmation, Precursive employment dates, optional portrait photo, and NVDA verification on Windows.
 
 ## Brand Commitments
 
