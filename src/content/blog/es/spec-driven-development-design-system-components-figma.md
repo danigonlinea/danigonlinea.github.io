@@ -1,7 +1,7 @@
 ---
 title: 'Spec-Driven Development en sistemas de diseño: de Figma a componentes consistentes con tokens'
 description: 'Cómo pasar de prompts sueltos a Spec-Driven Development (SDD) para que cada componente nuevo respete el diseño en Figma, las foundations, los design tokens en tres capas y los requisitos de accesibilidad web.'
-publishedAt: 2026-11-04
+publishedAt: 2026-11-29
 readingTime: '6 min de lectura'
 tags: ['Spec-Driven Development', 'Sistemas de diseño', 'Figma', 'Accesibilidad web']
 draft: false

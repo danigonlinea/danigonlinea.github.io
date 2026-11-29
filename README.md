@@ -4,7 +4,7 @@ Personal engineering platform built with [Astro](https://astro.build/) (strict T
 
 ## Project Status
 
-- **Status:** The bilingual Astro site is available locally. The public domain still serves the previous site. See `CONTENT.md` for the route inventory and publication status.
+- **Status:** Bilingual Astro site for `https://danigonlinea.github.io/`. See `CONTENT.md` for the route inventory and editorial approvals.
 - **Design System:** Direction B — Systems Thinking (`DESIGN.md` + `.impeccable/design.json`).
 - **Weekly Knowledge Sync:** `.agents/skills/sync-toluria-vault/SKILL.md` handles NDA-scrubbed weekly updates from Daniel's private local vault with a mandatory human approval gate.
 
@@ -32,4 +32,4 @@ npm test               # Playwright behavioral, reflow (320-1920px), 200% zoom, 
 
 ## Deployment Config
 
-- Configured for **Cloudflare Pages** (`dist/` + `public/_headers`) and **GitHub Pages** compatibility (`site: 'https://danigonlinea.github.io'`), with automated quality gates in `.github/workflows/ci.yml` and `lighthouserc.json`.
+- GitHub Pages uses GitHub Actions as its source. The workflow in `.github/workflows/ci.yml` runs the verification gates on pull requests and publishes the verified `dist/` artifact on pushes to the default branch.

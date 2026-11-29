@@ -13,7 +13,7 @@ In agentic and AI-assisted workflows, traditional implementation-coupled unit te
 2. **Automated WCAG 2.2 AA gate in both themes:** Run `@axe-core/playwright` (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`) on a representative page per template in both dark and light themes. Exercise both languages for the home, blog index, article, and case study, and include the shared 404. Pair the automated gate with manual keyboard, zoom, and screen-reader verification.
 3. **Responsive reflow verification:** Check reflow at 320px on the representative pages. Check both homepages across viewport widths up to 1920px and at 200% text size.
 4. **Build-time placeholder & link guards:** Enforce `scripts/check-placeholders.mjs` inside `npm run build` so any `TODO(daniel):` marker in `dist/` or `src/content/` fails the build immediately, plus `scripts/check-links.mjs` to catch broken internal routes.
-5. **CI & Lighthouse strategy:** Run lint, format check, `astro check`, build + placeholder guard, internal link check, and Playwright + axe on every PR and push with least-privilege permissions (`contents: read`). Run Lighthouse CI as a warning on PRs (to avoid flakiness blocking reviews) and enforce ≥95 across all four categories on `main`/`master`.
+5. **CI & Lighthouse strategy:** Run lint, format check, `astro check`, build + placeholder guard, internal link check, and Playwright + axe on every PR and push with least-privilege permissions (`contents: read`). Enforce Lighthouse scores of at least 95 across all four categories. On the default branch, publish the verified `dist/` artifact to GitHub Pages.
 
 ## Consequences
 

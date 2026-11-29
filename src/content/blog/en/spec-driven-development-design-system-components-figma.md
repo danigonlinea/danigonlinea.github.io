@@ -1,7 +1,7 @@
 ---
 title: 'Spec-Driven Development for design systems: from Figma to consistent, token-backed components'
 description: 'How to move from loose AI prompting to Spec-Driven Development (SDD) so new design system components stay faithful to Figma designs, foundations, three-tier design tokens, and web accessibility requirements.'
-publishedAt: 2026-11-04
+publishedAt: 2026-11-29
 readingTime: '6 min read'
 tags: ['Spec-Driven Development', 'Design Systems', 'Figma', 'Web Accessibility']
 draft: false

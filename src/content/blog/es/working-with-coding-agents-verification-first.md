@@ -1,7 +1,7 @@
 ---
 title: 'Trabajar con agentes de código: por qué la verificación sustituyó a escribir código como cuello de botella'
 description: 'Notas desde el trabajo real en frontend y sistemas de diseño sobre cómo los agentes de IA cambian el prototipado, qué pasa cuando los agentes cambian las pruebas y la implementación a la vez y por qué la verificación de comportamiento y E2E importa más que nunca.'
-publishedAt: 2026-09-18
+publishedAt: 2026-11-29
 readingTime: '5 min de lectura'
 tags: ['Flujos agénticos', 'Verificación', 'Ingeniería de software']
 draft: false

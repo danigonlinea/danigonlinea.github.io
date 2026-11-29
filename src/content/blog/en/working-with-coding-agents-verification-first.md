@@ -1,7 +1,7 @@
 ---
 title: 'Working with coding agents: why verification replaced typing as the bottleneck'
 description: 'Notes from real frontend and design-system work on how AI coding agents change prototyping, what happens when agents change tests and implementation together, and why behavioral and E2E verification matter more than ever.'
-publishedAt: 2026-09-18
+publishedAt: 2026-11-29
 readingTime: '5 min read'
 tags: ['Agentic Workflows', 'Verification', 'Software Engineering']
 draft: false
