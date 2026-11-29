@@ -9,7 +9,6 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const t = UI[lang];
 const homeHref = lang === 'en' ? '/' : '/es';
-const nowHref = lang === 'en' ? '/now' : '/es/now';
 ---
 
 <footer class="site-footer">
@@ -19,9 +18,7 @@ const nowHref = lang === 'en' ? '/now' : '/es/now';
       <p class="footer-line">
         {t.brandLine} {t.supportingLine}
       </p>
-      <p class="footer-meta mono">
-        {SITE.role} {t.footer.roleAt} {SITE.company} · {t.location}
-      </p>
+      <p class="footer-meta mono">{t.footer.roleMeta}</p>
     </div>
 
     <div class="footer-col">
@@ -36,7 +33,7 @@ const nowHref = lang === 'en' ? '/now' : '/es/now';
           </li>
         ))}
         <li>
-          <a href={nowHref}>{t.footer.now}</a>
+          <a href={t.footer.allBlogHref}>{t.footer.allBlog}</a>
         </li>
         <li>
           <a href={t.rssHref}>{t.footer.rss}</a>

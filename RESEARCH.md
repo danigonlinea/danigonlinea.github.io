@@ -10,9 +10,9 @@ _Prepared in Phase 1 · 13 verified primary sources (2020–2026) · All items e
    - _Source:_ METR RCT, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (July 10, 2025 — `metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/`).
    - Across 16 experienced maintainers completing 246 real tasks in mature repos, AI tool access made them **19% slower** on average, even though they predicted a 24% speedup beforehand and still believed they were 20% faster afterward. Oversight, context friction, and debugging outweighed generation speed.
 
-2. **AI is an organizational amplifier that increases delivery instability when verification guardrails are weak.** `[Evidence — observational survey]`
+2. **DORA associates AI adoption with higher delivery throughput and lower delivery stability.** `[Evidence — observational survey]`
    - _Source:_ DORA 2025 Report, "State of AI-assisted Software Development" (September 2025 — `dora.dev/research/2025/dora-report/`).
-   - High AI adoption (~90% of respondents) correlates with higher throughput, but also with increased software delivery instability unless backed by decoupled architecture, automated testing, and internal developer platforms. DORA frames the friction as a **verification tax**.
+   - The report associates AI adoption with higher delivery throughput and lower delivery stability. DORA describes AI as amplifying the strengths and weaknesses of an organization. Its recommendations include improving the engineering practices and systems that support delivery.
 
 3. **The engineering bottleneck does not disappear—it moves from typing code to verification, review, and security.** `[Opinion / Vendor case study]`
    - _Sources:_ Addy Osmani, "AI writes code faster. Your job is still to prove it works." (January 7, 2026 — `addyosmani.com/blog/code-review-ai/`); Anthropic / Fiona Fung, "Running an AI-native engineering org" (June 3, 2026 — `claude.com/resources/articles/running-an-ai-native-engineering-org`); Arpit Bhayani (August 6, 2026 — note: closely mirrors Fung's framing, not independent corroboration).
@@ -65,3 +65,10 @@ _Prepared in Phase 1 · 13 verified primary sources (2020–2026) · All items e
 - **X / Twitter:** Not directly accessible in this environment; practitioner discourse on verification bottlenecks and harness/context engineering is grounded in primary blogs instead.
 - **McKinsey:** Canonical 2026 article URLs were not individually verified; Bain's verified September 2026 Technology Report is used for the consultancy perspective.
 - **Anthropic "delegation gap" statistic (0–20% full delegation):** Surfaced in secondary summaries of the 2026 report, not directly verified in the opened sub-page text; omitted as an unverified stat.
+
+## MCP, Agent Skills, and Design Systems
+
+- **Coinbase** `[Evidence / First-party engineering account]` pairs skills for coding and translating designs into code with its design system MCP server, which lets agents look up component documentation and APIs. It uses Figma Code Connect to map design components to their production counterparts and built a playground that gives designers access to the same design system context for code-based prototypes. [Coinbase engineering account, September 9, 2026](https://www.coinbase.com/blog/how-coinbase-design-systems-are-powering-the-ai-prototyping-era)
+- **Decagon** `[Evidence / Vendor case study with customer interviews]` put its components in Storybook and paired agent skills for component reuse with Figma MCP so design specs, code, and the canvas could inform implementation. The account also describes product managers using Figma Make to prototype dashboard changes before engineering investment. [Figma’s case study, July 10, 2026](https://www.figma.com/blog/how-decagon-uses-ai-for-design-system-saturation/)
+- **GitHub** `[Evidence / Joint vendor demonstration]` demonstrated using Figma MCP with its Primer design system to automate token synchronization between design and code. [Figma and GitHub webinar](https://www.figma.com/webinars/mcp-github-copilot/)
+- **Figma’s implementation** `[Evidence / Official documentation]` uses MCP to expose tools and structured design context. Skills supply task-specific instructions for using the tools. Code Connect adds production component mappings and usage examples where configured. [Figma MCP developer documentation](https://developers.figma.com/docs/figma-mcp-server/) · [Figma Code Connect documentation](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)

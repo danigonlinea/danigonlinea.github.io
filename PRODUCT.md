@@ -53,7 +53,7 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 
 ## Capabilities and Constraints
 
-- **Shipped scope (small, real, zero empty shells, EN + ES):** `/` & `/es` (personal online CV, experience, 6 areas of depth, selected work, software engineering perspective, latest blog & contact), `/work` & `/es/work` (+ 5 approved case studies each), `/blog` & `/es/blog` (+ 2 live bilingual articles each), `/now` & `/es/now`, `/about` & `/es/about`, and `/rss.xml` & `/es/rss.xml`.
+- **Local site scope (EN + ES):** `/` and `/es` contain the CV, four areas of depth, selected work, engineering perspective, latest articles, and contact. Each language has five project detail pages, a blog index with three articles, and an RSS feed.
 - **Deferred backlog:** standalone `/philosophy`, `/ai`, and `/engineering-at-scale` pages.
 - **Navigation:** Real routes and shareable URLs, no modals standing in for pages, native back/forward, scroll restoration when returning to `/` or `/es`, working anchor deep links, keyboard focus management, progressive-enhancement view transitions only if reliable and accessible.
 - **Performance:** Lighthouse 95+ across all four categories, minimal JS, self-hosted fonts (zero third-party font requests, no consent banner needed).
@@ -72,13 +72,8 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 
 ## Evidence on Hand
 
-- **Verified biographical facts:** Senior Frontend Engineer at Docplanner, Spain; core member of the Watson design system team since July 2021 (Vue and React libraries, ~105 components — _name and count pending confidentiality approval_); focus areas: frontend architecture, design systems, WCAG 2.2 AA accessibility, developer experience, AI-augmented and agentic development, CI/CD automation.
-- **Candidate case studies (awaiting public/confidentiality confirmation):**
-  1. Multi-agent code-review workflow built and benchmarked across models.
-  2. Orchestrator app driving AI coding CLIs as child processes.
-  3. Google Meet transcription and live-search meeting assistant.
-  4. GitHub Actions CI/CD automation for Watson.
-  5. This website itself (to be written only after real implementation, audit, and Lighthouse evidence exist).
+- **Verified biographical facts:** Senior Frontend Engineer at Docplanner, based in Spain and a core member of the Watson design system team. See `CONTENT.md` for approved details and publication status.
+- **Project and publication status:** See the bilingual inventory and confidentiality notes in `CONTENT.md`.
 - **Absences that must never be fabricated:** Published articles, personal anecdotes, quotes, benchmarks, or metrics not supplied by Daniel; testimonials; employer approval for Watson details.
 
 ## Product Principles

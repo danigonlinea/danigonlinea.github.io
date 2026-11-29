@@ -24,98 +24,92 @@ const workEntries = (
   await getCollection('work', ({ data }) => data.published && data.lang === lang)
 ).sort((a, b) => a.data.order - b.data.order);
 
-const blogPosts = (
+const latestBlogPosts = (
   await getCollection('blog', ({ data }) => !data.draft && data.lang === lang)
-).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 3);
 
 const copy =
   lang === 'es'
     ? {
+        heroSubtitle:
+          'Software Engineer · Arquitectura, Gestión Técnica de Proyectos y Trabajo entre Equipos',
         summary:
-          'Ingeniero de software especializado en TypeScript, React, arquitectura frontend, sistemas de diseño, rendimiento web y accesibilidad WCAG 2.2 AA. Diseño plataformas duraderas, propuestas técnicas escritas y flujos verificables que previenen fallos y desbloquean a múltiples equipos.',
-        quickLinksAria: 'Enlaces rápidos del perfil',
-        quickLinks: {
-          experience: 'Experiencia',
-          work: 'Proyectos',
-          blog: 'Blog',
-        },
+          'Con raíces sólidas en ingeniería Senior Frontend y UI/UX, hoy mi trabajo se centra en ingeniería de software de mayor alcance: arquitectura multi-equipo, gestión técnica de proyectos, colaboración entre equipos, automatización CI/CD y harness engineering.',
+        quickLinksAria: 'Perfiles de contacto',
         dossierAria: 'Resumen del currículum',
         dossier: {
           roleLabel: 'ROL ACTUAL',
-          roleValue: `${SITE.role}, ${SITE.company}`,
+          roleValue: SITE.role,
           productLabel: 'DOMINIO PRINCIPAL',
           productValue:
-            'Watson Design System — librería TypeScript y React, tokens en 3 capas y CI/CD en GitHub Actions',
+            'Sistema de Diseño — plataforma de componentes, tokens en 3 capas y CI/CD en GitHub Actions',
           depthLabel: 'ALCANCE E IMPACTO',
           depthValue:
-            'Arquitectura Frontend Multi-equipo · RFCs y ADRs · Fiabilidad, Rendimiento y WCAG 2.2 AA · DevEx · Harness y Context Engineering',
-          directionLabel: 'MODALIDAD',
-          directionValue: 'Remote-first · UE (CET) · Inglés y Español · Colaboración asíncrona',
+            'Arquitectura Multi-equipo · Gestión Técnica de Proyectos · Spec-Driven Development (SDD) · Fiabilidad y accesibilidad web · Harness Engineering',
+          directionLabel: 'UBICACIÓN E IDIOMAS',
+          directionValue: 'España · Inglés y español',
         },
         experienceHeading: 'Experiencia',
         experienceLead:
           'Mi trayectoria y alcance actual: dirección técnica, excelencia en producción, automatización de principio a fin y habilitación de múltiples equipos más allá de cada funcionalidad.',
         cvRailStatus: 'Rol actual',
-        cvRailLocation: 'Remoto / Híbrido · UE (CET)',
-        cvSub: 'Miembro core del equipo Watson Design System',
+        cvRailLocation: 'España',
+        cvSub: 'Miembro del equipo responsable del sistema de diseño Watson',
         cvHighlights: [
           {
             strong: 'Arquitectura de dominio y habilitación multi-equipo:',
-            text: ' Contribuí a desacoplar estilos de la lógica de componentes en Watson (2022) mediante tokens core, semánticos y de componente, y diseño APIs retrocompatibles en TypeScript y React que permiten a los equipos consumidores escalar sin parches locales.',
+            text: ' Contribuí a desacoplar estilos de la lógica de componentes en Watson (2022) mediante tokens core, semánticos y de componente, y diseño APIs retrocompatibles en TypeScript y React para que los equipos consumidores escalen sin parches locales.',
           },
           {
-            strong: 'Excelencia en producción — fiabilidad, rendimiento y WCAG 2.2 AA:',
-            text: ' Prevengo regresiones en lugar de apagar incendios: trato la accesibilidad WCAG 2.2 AA y el rendimiento web como contratos verificables, y audito de forma adversarial suites automáticas para destapar reglas omitidas, temas, vistas móviles y agujeros en CI.',
+            strong: 'Excelencia en producción — fiabilidad, rendimiento y accesibilidad web:',
+            text: ' Prevengo regresiones en lugar de apagar incendios: trato la accesibilidad web y el rendimiento web como contratos verificables, y audito de forma adversarial suites automáticas para detectar reglas omitidas, temas, vistas móviles y agujeros en CI.',
           },
           {
             strong: 'Automatización DevEx y CI/CD de principio a fin entre repositorios:',
-            text: ' Identifico trabajo manual repetitivo entre repositorios y lo elimino hasta producción mediante pipelines deterministas en GitHub Actions (propagación de recursos, sincronización automática de estado hacia documentación y mantenimiento de dependencias).',
+            text: ' Identifico trabajo manual repetitivo entre repositorios y lo elimino hasta producción mediante pipelines deterministas en GitHub Actions (propagación de recursos, sincronización automática hacia documentación y mantenimiento de dependencias).',
           },
           {
-            strong: 'Dirección técnica, recomendaciones razonadas y alineación transversal:',
-            text: ' Redacto propuestas técnicas escritas y documentos de opciones con problema, línea base, evaluación de coste/beneficio y criterios de cierre; planifico roadmaps; mantengo visibilidad proactiva hacia stakeholders; y colaboro con Producto, Diseño e Ingeniería mediante syncs, brainstormings, revisiones de código y transformación de prototipos hechos con IA en primitivas modulares.',
+            strong: 'Dirección del sistema de diseño y colaboración con Diseño:',
+            text: ' Colaboro estrechamente con diseñadores sénior del sistema de diseño y diseñadores de producto sénior para acordar la dirección del sistema y qué componentes ofrecemos a los equipos de producto. Redacto propuestas técnicas y especificaciones SDD con líneas base y costes, y adapto prototipos creados con IA a la arquitectura modular del sistema.',
+          },
+          {
+            strong: 'Plugin de IA para el sistema de diseño (previsto):',
+            text: ' Queremos reunir en un plugin las instrucciones reutilizables para agentes (skills) y darles acceso mediante Model Context Protocol (MCP) a las bases y las guías del sistema de diseño. El objetivo es que los agentes puedan construir componentes y, sobre todo, componer prototipos de producto interactivos siguiendo las bases del sistema y sus pautas de accesibilidad web.',
           },
         ],
-        depthHeading: 'Áreas de profundidad',
+        depthHeading: 'Áreas de especialización',
         depthCards: [
           {
-            title: 'Arquitectura frontend y sistemas de diseño',
-            text: 'TypeScript, React, diseño de APIs retrocompatibles, tokens en tres capas y arquitecturas UI modulares en monorepos consumidas por múltiples equipos de producto.',
+            title: 'Arquitectura y sistemas de diseño',
+            text: 'Plataformas de componentes en TypeScript y React, design tokens en tres capas y APIs retrocompatibles consumidas por múltiples equipos de producto.',
           },
           {
-            title: 'Excelencia en producción: rendimiento y WCAG 2.2 AA',
-            text: 'Prevención sistemática de problemas: Core Web Vitals, higiene de bundles, operabilidad por teclado, contraste dual, reflujo 320px–1920px y auditoría adversarial de controles automáticos.',
+            title: 'Calidad en producción, rendimiento y accesibilidad web',
+            text: 'Prevención de problemas antes de producción: Core Web Vitals, suites de comportamiento/E2E en Playwright, puertas deterministas en CI y auditorías adversariales de accesibilidad.',
           },
           {
-            title: 'Dirección técnica, RFCs y ejecución entre equipos',
-            text: 'Recomendaciones razonadas por escrito (RFCs, ADRs y documentos de opciones con coste y trade-offs), roadmaps con dependencias, visibilidad proactiva a stakeholders y liderazgo de syncs y brainstormings.',
+            title: 'Liderazgo técnico de proyectos y entrega entre equipos',
+            text: 'Planificación de hojas de ruta con dependencias, coordinación de sesiones de trabajo con Diseño, Producto e Ingeniería y comunicación de las decisiones a los equipos implicados.',
           },
           {
-            title: 'DevEx, CI/CD e ingeniería de verificación',
-            text: 'Eliminación de trabajo manual repetitivo de extremo a extremo entre repositorios con GitHub Actions, suites de comportamiento y E2E en Playwright y puertas deterministas de calidad.',
-          },
-          {
-            title: 'Harness y context engineering',
-            text: 'Auditoría de seguridad y fiabilidad de entornos para agentes de IA: guardarraíles mecánicos en permisos y hooks, fronteras MCP, separación datos/instrucciones y bases de conocimiento validadas por esquema.',
-          },
-          {
-            title: 'Habilitación de equipos y flujos prácticos con IA',
-            text: 'Elevar el estándar compartido junto a ingeniería y diseño mediante documentación clara, code reviews exigentes, pairing, sesiones técnicas, revisión multiagente y orquestación local de CLIs.',
+            title: 'AI harness, Spec-Driven y context engineering',
+            text: 'Guardarraíles mecánicos (permisos, hooks, MCP), Spec-Driven Development desde Figma hasta código verificado y bases de conocimiento estructuradas para agentes de IA fiables.',
           },
         ],
         workHeading: 'Proyectos destacados',
         workLead:
-          'Casos de estudio sobre sistemas de diseño, harness y context engineering, CI/CD y flujos agénticos, separando mi contribución personal del trabajo en equipo y etiquetando cada resultado.',
-        roleLabel: 'ROL',
-        outcomePrefix: 'RESULTADO',
-        viewAllWork: 'Ver todos los proyectos y trabajo adicional →',
+          'Trabajo en equipo para crear interfaces reutilizables, proyectos personales con asistentes de IA y el proceso de construcción de este sitio.',
+        workRoleLabel: 'Mi aportación',
+        readCaseStudy: 'Ver proyecto →',
         perspectiveHeading: 'Cómo veo la ingeniería de software hoy',
         perspectiveLead:
           'La IA nos permite probar algunas ideas antes. En un sistema de diseño compartido, el criterio técnico está en decidir qué merece incorporarse, cómo encaja en la arquitectura y qué debemos comprobar antes de entregarlo.',
         points: [
           {
             title: 'Probar antes y diseñar para varios equipos',
-            text: 'Un prototipo que Diseño creó con IA nos permitió probar una idea antes de decidir cómo integrarla. En la biblioteca, separamos el aspecto de los componentes de su comportamiento para poder cambiar estilos sin tocar la lógica que usan los equipos de producto. Al combinar tres experimentos de campo, un estudio encontró que los desarrolladores con acceso a un asistente de código completaron más tareas.',
+            text: 'Un prototipo que Diseño creó con IA nos permitió probar una idea antes de decidir cómo integrarla. En la biblioteca, separamos el aspecto de los componentes de su comportamiento para poder cambiar estilos sin tocar la lógica que usan los equipos de producto. En el conjunto de tres experimentos de campo, los desarrolladores con acceso a una herramienta de autocompletado con IA completaron más tareas.',
             source: {
               href: perspectiveSources.productivity,
               label: 'Estudio en Management Science',
@@ -135,61 +129,53 @@ const copy =
             },
           },
         ],
-        blogHeading: 'Blog',
+        blogHeading: 'Últimos artículos del blog',
         blogLead:
-          'Artículos y notas sobre arquitectura frontend, sistemas de diseño, harness y context engineering, accesibilidad y trabajo con agentes de código.',
-        readAllPosts: 'Leer todos los artículos y temas →',
-        nowHeading: 'Ahora',
-        nowLead:
-          'En qué estoy enfocado actualmente, actualizado a medida que evolucionan mis prioridades.',
-        nowItems: [
-          {
-            strong: 'Watson Design System y alineación entre equipos:',
-            text: ' Evolución de arquitectura React, auditoría de accesibilidad WCAG 2.2 AA, automatización determinista en CI/CD, propuestas técnicas escritas y planificación de objetivos.',
-          },
-          {
-            strong: 'Harness y context engineering:',
-            text: ' Endurecimiento de guardarraíles para agentes, revisión de permisos/hooks y mantenimiento de un sistema de conocimiento personal validado por esquema para registrar decisiones semanales.',
-          },
-          {
-            strong: 'Ingeniería orientada a verificación:',
-            text: ' Aplicación de tests de comportamiento y E2E en Playwright junto con revisión de código multiagente y orquestación local de CLIs.',
-          },
-        ],
-        fullNowLink: 'Ver la página /es/now completa →',
+          'Notas prácticas sobre Spec-Driven Development, construcción con agentes de IA, verificación y sistemas de diseño.',
+        viewAllPostsCta: 'Ver todos los artículos →',
         aboutHeading: 'Sobre mí y contacto',
-        aboutLead:
-          'Soy Daniel González, ingeniero de software y actualmente Senior Frontend Engineer en Docplanner (España). Si te interesa conversar sobre arquitectura frontend, sistemas de diseño, harness engineering, accesibilidad o liderazgo técnico, puedes encontrarme aquí.',
-        fullAboutLink: 'Trayectoria completa y principios →',
-        profilesTitle: 'PERFILES Y ENLACES',
+        aboutP1:
+          'Soy Daniel González, ingeniero de software con experiencia en frontend y UI/UX. Hoy aporto valor más allá de escribir código: arquitectura multi-equipo, gestión técnica de proyectos, Spec-Driven Development y harness engineering para que personas y agentes de IA entreguen software bien hecho.',
+        aboutP2:
+          'Trabajo desde España en inglés y español. Valoro los equipos que comunican sus decisiones con claridad y comprueban que el software funciona en la práctica.',
+        aboutHighlights: [
+          'Prevengo fallos con arquitectura limpia, especificaciones SDD y pruebas reales en navegador en lugar de apagar incendios.',
+          'Trabajo con Diseño para que la biblioteca de componentes responda a las necesidades de los equipos de producto.',
+          'Uso agentes de IA con permisos acotados y compruebo sus cambios con pruebas en el navegador y controles de integración continua.',
+        ],
+        factsHeading: 'PERFIL Y CONTACTO',
+        facts: {
+          roleLabel: 'ROL ACTUAL',
+          roleValue: SITE.role,
+          stackLabel: 'STACK MODERNO (2026)',
+          stackValue:
+            'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Accesibilidad web',
+          modeLabel: 'UBICACIÓN E IDIOMAS',
+          modeValue: 'España · Inglés y español',
+        },
       }
     : {
+        heroSubtitle: 'Software Engineer · Architecture, Project Management & Cross-Team Delivery',
         summary:
-          'Software engineer specializing in TypeScript, React, frontend architecture, design systems, web performance, and WCAG 2.2 AA accessibility. Building durable platforms, reasoned technical proposals, and verifiable workflows that prevent regressions and unblock multiple teams.',
-        quickLinksAria: 'Quick profile links',
-        quickLinks: {
-          experience: 'Experience',
-          work: 'Selected work',
-          blog: 'Blog',
-        },
+          'With deep roots in Senior Frontend and UI/UX engineering, my work now focuses on broader software engineering: multi-team architecture, technical project management, cross-team alignment, CI/CD automation, and AI harness engineering.',
+        quickLinksAria: 'Contact profiles',
         dossierAria: 'Curriculum vitae summary',
         dossier: {
           roleLabel: 'CURRENT ROLE',
-          roleValue: `${SITE.role}, ${SITE.company}`,
+          roleValue: SITE.role,
           productLabel: 'CORE DOMAIN',
-          productValue:
-            'Watson Design System — TypeScript & React library, 3-tier tokens, GitHub Actions CI/CD',
+          productValue: 'Design System — component platform, 3-tier tokens, GitHub Actions CI/CD',
           depthLabel: 'SCOPE & LEVERAGE',
           depthValue:
-            'Multi-Team Frontend Architecture · RFCs & ADRs · Reliability, Performance & WCAG 2.2 AA · DevEx · Harness & Context Engineering',
-          directionLabel: 'WORKING MODEL',
-          directionValue: 'Remote-first · EU (CET) · English & Spanish · Async-friendly',
+            'Multi-Team Architecture · Technical Project Management · Spec-Driven Development (SDD) · Production Reliability & Web Accessibility · AI Harness Engineering',
+          directionLabel: 'LOCATION & LANGUAGES',
+          directionValue: 'Spain · English & Spanish',
         },
         experienceHeading: 'Experience',
         experienceLead:
           'Where my engineering background and current scope come from—focused on technical direction, production excellence, end-to-end automation, and enabling multiple teams beyond individual features.',
         cvRailStatus: 'Current role',
-        cvRailLocation: 'Remote / Hybrid · EU (CET)',
+        cvRailLocation: 'Spain',
         cvSub: 'Core member, Watson Design System team',
         cvHighlights: [
           {
@@ -197,58 +183,53 @@ const copy =
             text: ' Helped decouple visual styling from component logic in Watson (2022) via core, semantic, and component tokens, and design backward-compatible TypeScript/React component APIs that let consuming product teams scale without local workarounds.',
           },
           {
-            strong: 'Production excellence — reliability, performance & WCAG 2.2 AA:',
-            text: ' Prevent problems systematically rather than firefighting regressions: treat WCAG 2.2 AA accessibility and web performance as enforceable component contracts, and audit automated accessibility suites adversarially to catch skipped rules, themes, viewports, and CI gate loopholes.',
+            strong: 'Production excellence — reliability, performance & web accessibility:',
+            text: ' Prevent problems systematically rather than firefighting regressions: treat web accessibility and web performance as enforceable component contracts, and audit automated accessibility suites adversarially to catch skipped rules, themes, viewports, and CI gate loopholes.',
           },
           {
             strong: 'End-to-end DevEx & cross-repo CI/CD automation:',
             text: ' Proactively identify recurring manual toil across repositories and eliminate it end-to-end through deterministic GitHub Actions pipelines (asset propagation, automated CI-to-docs synchronization, and dependency maintenance).',
           },
           {
-            strong: 'Technical direction, reasoned proposals & cross-functional alignment:',
-            text: ' Author written technical proposals and options docs with problem framing, baselines, cost/trade-off evaluation, and measurable done criteria; plan roadmaps; maintain proactive stakeholder visibility; and partner with Product, Design, and Engineering through syncs, brainstormings, code reviews, and shaping AI-built prototypes into modular system primitives.',
+            strong: 'Design system direction & partnership with Design:',
+            text: ' I work closely with senior designers on the design system team and with senior product designers to agree on the system’s direction and which components we offer product teams. I write technical proposals and SDD specs with baselines and costs, and adapt AI-built prototypes to the system’s modular architecture.',
+          },
+          {
+            strong: 'AI plugin for the design system (planned):',
+            text: ' We plan to package reusable instructions for agents (skills) in a plugin and use the Model Context Protocol (MCP) to give agents access to the design system’s foundations and guidelines. The goal is to help agents build components and, above all, assemble interactive product prototypes that follow the design foundations and web accessibility guidelines.',
           },
         ],
         depthHeading: 'Areas of depth',
         depthCards: [
           {
-            title: 'Frontend architecture & design systems',
-            text: 'TypeScript, React, backward-compatible component API governance, three-tier token layers, and modular monorepo UI architectures serving multiple product teams.',
+            title: 'Architecture & design systems',
+            text: 'TypeScript and React component platforms, three-tier design tokens, and backward-compatible APIs shared across multiple product teams.',
           },
           {
-            title: 'Production excellence: performance & WCAG 2.2 AA',
-            text: 'Systematic problem prevention—Core Web Vitals, bundle/payload hygiene, keyboard and screen-reader semantics, dual-theme contrast, 320px–1920px reflow, and adversarial auditing of automated gates.',
+            title: 'Production quality, performance & web accessibility',
+            text: 'Preventing bugs before release: Core Web Vitals, Playwright behavioral/E2E tests, deterministic CI gates, and adversarial accessibility audits.',
           },
           {
-            title: 'Technical direction, RFCs & cross-team execution',
-            text: 'Reasoned written recommendations (RFCs, ADRs, and options docs with cost and trade-offs), dependency-aware roadmaps, proactive stakeholder visibility, and facilitating cross-functional syncs and brainstormings.',
+            title: 'Technical project leadership & cross-team delivery',
+            text: 'Planning roadmaps around dependencies, leading working sessions with Design, Product, and Engineering, and communicating decisions to the teams involved.',
           },
           {
-            title: 'DevEx, CI/CD & verification engineering',
-            text: 'Eliminating recurring cross-repo manual toil end-to-end with GitHub Actions, Playwright behavioral/E2E test suites, and deterministic CI gates that raise deployment confidence.',
-          },
-          {
-            title: 'Harness & context engineering',
-            text: 'Auditing AI agent security and reliability—mechanical permission and hook guardrails, MCP boundaries, data-vs-instruction hygiene, and schema-validated Markdown knowledge systems.',
-          },
-          {
-            title: 'Team enablement & pragmatic AI workflows',
-            text: 'Raising shared engineering standards with engineers and designers through clear documentation, thorough code reviews, pairing, technical sessions, multi-agent code review, and local CLI orchestration.',
+            title: 'AI harness, Spec-Driven & context engineering',
+            text: 'Mechanical guardrails (permissions, hooks, MCP), Spec-Driven Development from Figma to verified code, and structured context systems that make AI agents reliable.',
           },
         ],
         workHeading: 'Selected work',
         workLead:
-          'Case studies covering design systems, harness and context engineering, CI/CD, and agentic tooling—separating my personal contribution from team outcomes, with every result explicitly labeled.',
-        roleLabel: 'ROLE',
-        outcomePrefix: 'OUTCOME',
-        viewAllWork: 'View all work & additional projects →',
+          'My work on a shared design system, personal projects with AI assistants, and how I built this site.',
+        workRoleLabel: 'My contribution',
+        readCaseStudy: 'View project →',
         perspectiveHeading: 'How I see software engineering today',
         perspectiveLead:
           'AI lets us try some ideas sooner. In a shared design system, engineering judgment goes into deciding what belongs in the system, how it fits the architecture, and what we need to check before shipping.',
         points: [
           {
             title: 'Prototype early and design for multiple teams',
-            text: 'A prototype that Design built with AI let us try an idea before deciding how to integrate it. In the library, we separated how components look from how they behave so we could change styles without touching the logic product teams rely on. A study combining three field experiments found that developers with access to a coding assistant completed more tasks.',
+            text: 'A prototype that Design built with AI let us try an idea before deciding how to integrate it. In the library, we separated how components look from how they behave so we could change styles without touching the logic product teams rely on. Across three field experiments, developers with access to an AI code completion tool completed more tasks overall.',
             source: { href: perspectiveSources.productivity, label: 'Study in Management Science' },
           },
           {
@@ -265,32 +246,30 @@ const copy =
             },
           },
         ],
-        blogHeading: 'Blog',
+        blogHeading: 'Latest from the blog',
         blogLead:
-          'Notes on frontend architecture, design systems, harness and context engineering, accessibility, and working with coding agents.',
-        readAllPosts: 'Read all posts & topics →',
-        nowHeading: 'Now',
-        nowLead: 'What I am currently focused on—updated as priorities and experiments evolve.',
-        nowItems: [
-          {
-            strong: 'Watson design system & cross-team execution:',
-            text: ' Evolving React architecture, WCAG 2.2 AA verification, deterministic CI/CD automation, written technical proposals, and roadmap planning.',
-          },
-          {
-            strong: 'Harness & context engineering:',
-            text: ' Hardening AI agent guardrails, auditing permissions and hooks, and maintaining a schema-validated personal knowledge vault to capture weekly engineering decisions.',
-          },
-          {
-            strong: 'Verification-first engineering:',
-            text: ' Applying Playwright behavioral and E2E testing patterns alongside multi-agent code review and local CLI orchestration.',
-          },
-        ],
-        fullNowLink: 'Full /now page →',
+          'Practical notes on Spec-Driven Development, building with AI agents, verification, and design systems.',
+        viewAllPostsCta: 'View all blog posts →',
         aboutHeading: 'About & contact',
-        aboutLead:
-          'I am Daniel González, a Software Engineer currently working as a Senior Frontend Engineer at Docplanner in Spain. If you want to talk about frontend architecture, design systems, harness engineering, accessibility, or engineering leadership, feel free to reach out.',
-        fullAboutLink: 'Full background & principles →',
-        profilesTitle: 'PROFILES & LINKS',
+        aboutP1:
+          'I am Daniel González, a software engineer with a background in frontend and UI/UX. Today I bring leverage well beyond writing code: multi-team architecture, technical project management, Spec-Driven Development, and AI harness engineering—with high standards for work done right.',
+        aboutP2:
+          'I work from Spain in English and Spanish. I value teams that communicate decisions clearly and check how software works in practice.',
+        aboutHighlights: [
+          'Prevent problems early with clean architecture, written SDD specs, and real browser tests instead of firefighting.',
+          'Work with Design to make sure the component library serves product teams’ needs.',
+          'Use AI agents with scoped permissions and check their changes with browser tests and continuous integration.',
+        ],
+        factsHeading: 'PROFILE & CONTACT',
+        facts: {
+          roleLabel: 'CURRENT ROLE',
+          roleValue: SITE.role,
+          stackLabel: 'MODERN STACK (2026)',
+          stackValue:
+            'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Web accessibility',
+          modeLabel: 'LOCATION & LANGUAGES',
+          modeValue: 'Spain · English & Spanish',
+        },
       };
 ---
 
@@ -300,14 +279,11 @@ const copy =
     <div class="hero-intro">
       <div>
         <h1 id="hero-heading">{t.brandLine}</h1>
-        <p class="hero-role">{SITE.role}</p>
+        <p class="hero-role">{copy.heroSubtitle}</p>
         <p class="hero-summary">{copy.summary}</p>
       </div>
 
       <nav class="hero-links" aria-label={copy.quickLinksAria}>
-        <a href="#experience">{copy.quickLinks.experience}</a>
-        <a href={`${prefix}/work`}>{copy.quickLinks.work}</a>
-        <a href={`${prefix}/blog`}>{copy.quickLinks.blog}</a>
         {SOCIAL_LINKS.map((link) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
             {link.label}
@@ -416,29 +392,16 @@ const copy =
               </h3>
               <p class="work-summary">{entry.data.summary}</p>
               <dl class="work-facts">
-                <div>
-                  <dt class="mono">{copy.roleLabel}</dt>
-                  <dd>{entry.data.role}</dd>
-                </div>
-                <div>
-                  <dt class="mono">
-                    {copy.outcomePrefix} (
-                    {(
-                      t.outcomeLabels[entry.data.outcomeLabel] ?? entry.data.outcomeLabel
-                    ).toUpperCase()}
-                    )
-                  </dt>
-                  <dd>{entry.data.outcomeSummary}</dd>
-                </div>
+                <dt class="mono">{copy.workRoleLabel}</dt>
+                <dd>{entry.data.role}</dd>
               </dl>
+              <p class="work-cta">
+                <a href={`${prefix}/work/${slug}`}>{copy.readCaseStudy}</a>
+              </p>
             </div>
           </article>
         );
       })}
-    </div>
-
-    <div class="band-footer-link">
-      <a href={`${prefix}/work`}>{copy.viewAllWork}</a>
     </div>
   </section>
 
@@ -468,72 +431,77 @@ const copy =
     </div>
   </section>
 
-  <!-- 5. BLOG & NOW -->
-  <section class="band" id="blog" aria-labelledby="blog-heading">
-    <div class="split-band">
-      <div class="split-col">
-        <h2 id="blog-heading">{copy.blogHeading}</h2>
-        <p class="muted">{copy.blogLead}</p>
+  <!-- 5. LATEST BLOG POSTS (TOP 3 + CTA TO /blog) -->
+  <section class="band band-panel" id="blog" aria-labelledby="blog-heading">
+    <div class="band-header">
+      <h2 id="blog-heading">{copy.blogHeading}</h2>
+      <p>{copy.blogLead}</p>
+    </div>
 
-        <ul class="blog-preview-list">
-          {blogPosts.map((post) => {
-            const slug = stripLangFromId(post.id);
-            return (
-              <li>
-                <div class="post-meta mono muted">
-                  <time datetime={post.data.publishedAt.toISOString()}>
-                    {post.data.publishedAt.toISOString().slice(0, 10)}
-                  </time>
-                  <span>·</span>
-                  <span>{post.data.readingTime}</span>
-                </div>
-                <h3>
-                  <a href={`${prefix}/blog/${slug}`}>{post.data.title}</a>
-                </h3>
-                <p class="muted">{post.data.description}</p>
-              </li>
-            );
-          })}
-        </ul>
+    <ul class="blog-home-list">
+      {latestBlogPosts.map((post) => {
+        const slug = stripLangFromId(post.id);
+        return (
+          <li class="blog-home-row">
+            <div class="post-rail mono muted">
+              <time datetime={post.data.publishedAt.toISOString()}>
+                {post.data.publishedAt.toISOString().slice(0, 10)}
+              </time>
+              <span>{post.data.readingTime}</span>
+            </div>
 
-        <p class="inline-link">
-          <a href={`${prefix}/blog`}>{copy.readAllPosts}</a>
-        </p>
-      </div>
+            <div class="post-main">
+              <h3>
+                <a href={`${prefix}/blog/${slug}`}>{post.data.title}</a>
+              </h3>
+              <p class="muted">{post.data.description}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
 
-      <div class="split-col split-col-alt">
-        <h2>{copy.nowHeading}</h2>
-        <p class="muted">{copy.nowLead}</p>
-        <ul class="now-list">
-          {copy.nowItems.map((item) => (
-            <li>
-              <strong>{item.strong}</strong>
-              {item.text}
-            </li>
-          ))}
-        </ul>
-        <p class="inline-link">
-          <a href={`${prefix}/now`}>{copy.fullNowLink}</a>
-        </p>
-      </div>
+    <div class="blog-home-footer">
+      <a class="btn btn-secondary" href={`${prefix}/blog`}>
+        {copy.viewAllPostsCta}
+      </a>
     </div>
   </section>
 
-  <!-- 6. ABOUT & CONTACT -->
-  <section class="band-last" id="contact" aria-labelledby="contact-section-heading">
+  <!-- 6. ABOUT & CONTACT (COMPACT, DIRECT, HIGH-SIGNAL) -->
+  <section class="band-last" id="about" aria-labelledby="about-heading">
     <div class="about-grid">
-      <div>
-        <h2 id="contact-section-heading">{copy.aboutHeading}</h2>
-        <p class="about-lead">{copy.aboutLead}</p>
-        <p class="inline-link">
-          <a href={`${prefix}/about`}>{copy.fullAboutLink}</a>
-        </p>
+      <div class="about-copy">
+        <h2 id="about-heading">{copy.aboutHeading}</h2>
+        <p class="about-lead">{copy.aboutP1}</p>
+        <p class="about-body">{copy.aboutP2}</p>
+        <ul class="about-list">
+          {copy.aboutHighlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
       </div>
 
-      <div class="contact-panel">
-        <h3 class="mono contact-title">{copy.profilesTitle}</h3>
-        <SocialLinksList lang={lang} />
-      </div>
+      <aside class="about-panel" id="contact" aria-label={copy.factsHeading}>
+        <h3 class="rail-title mono">{copy.factsHeading}</h3>
+        <dl class="facts-dl">
+          <div>
+            <dt class="mono">{copy.facts.roleLabel}</dt>
+            <dd>{copy.facts.roleValue}</dd>
+          </div>
+          <div>
+            <dt class="mono">{copy.facts.stackLabel}</dt>
+            <dd>{copy.facts.stackValue}</dd>
+          </div>
+          <div>
+            <dt class="mono">{copy.facts.modeLabel}</dt>
+            <dd>{copy.facts.modeValue}</dd>
+          </div>
+        </dl>
+        <div class="about-social">
+          <SocialLinksList lang={lang} />
+        </div>
+      </aside>
     </div>
   </section>
 </BaseLayout>
@@ -649,16 +617,20 @@ const copy =
 
   .cv-entry {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem 2.5rem;
     padding: clamp(2rem, 4.5vw, 3rem) var(--pad-x);
   }
 
   @media (min-width: 56rem) {
     .cv-entry {
-      grid-template-columns: 15rem 1fr;
+      grid-template-columns: clamp(11rem, 22%, 15rem) minmax(0, 1fr);
       align-items: start;
     }
+  }
+
+  .cv-main {
+    min-width: 0;
   }
 
   .cv-rail {
@@ -756,7 +728,7 @@ const copy =
 
   .work-row {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem 2.5rem;
     padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
     border-bottom: 1px solid var(--border);
@@ -768,9 +740,13 @@ const copy =
 
   @media (min-width: 56rem) {
     .work-row {
-      grid-template-columns: 15rem 1fr;
+      grid-template-columns: clamp(11rem, 22%, 15rem) minmax(0, 1fr);
       align-items: start;
     }
+  }
+
+  .work-main {
+    min-width: 0;
   }
 
   .work-meta {
@@ -805,18 +781,7 @@ const copy =
   }
 
   .work-facts {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.9rem 2rem;
-    margin: 1.25rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-
-  @media (min-width: 44rem) {
-    .work-facts {
-      grid-template-columns: 1fr 1.6fr;
-    }
+    margin: 1rem 0 0;
   }
 
   .work-facts dt {
@@ -831,15 +796,13 @@ const copy =
     color: var(--fg-secondary);
   }
 
-  .band-footer-link {
-    border-top: 1px solid var(--border);
-    padding: 0.65rem var(--pad-x);
-    background: var(--bg-subtle);
+  .work-cta {
+    margin-top: 1.1rem;
     font-weight: 500;
     font-size: 0.9375rem;
   }
 
-  .band-footer-link a {
+  .work-cta a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -897,137 +860,149 @@ const copy =
     }
   }
 
-  /* 5. Blog & Now */
-  .split-band {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  @media (min-width: 56rem) {
-    .split-band {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .split-col {
-    padding: var(--pad-section) var(--pad-x);
-  }
-
-  .split-col-alt {
-    background: var(--bg-panel);
-    border-top: 1px solid var(--border);
-  }
-
-  @media (min-width: 56rem) {
-    .split-col-alt {
-      border-top: 0;
-      border-left: 1px solid var(--border);
-    }
-  }
-
-  .split-col h2 {
-    margin-bottom: 0.85rem;
-  }
-
-  .blog-preview-list {
+  /* 5. Latest Blog Posts */
+  .blog-home-list {
     list-style: none;
-    margin: 1.5rem 0 0;
+    margin: 0;
     padding: 0;
-    border-top: 1px solid var(--border);
   }
 
-  .blog-preview-list li {
-    padding: 1.25rem 0;
+  .blog-home-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem 2.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad-x);
     border-bottom: 1px solid var(--border);
   }
 
-  .post-meta {
+  @media (min-width: 56rem) {
+    .blog-home-row {
+      grid-template-columns: clamp(11rem, 22%, 15rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .post-rail {
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
     font-size: var(--text-xs);
+  }
+
+  @media (min-width: 56rem) {
+    .post-rail {
+      flex-direction: column;
+    }
+  }
+
+  .post-main {
+    min-width: 0;
+  }
+
+  .post-main h3 {
+    font-size: 1.15rem;
     margin-bottom: 0.45rem;
   }
 
-  .blog-preview-list h3 {
-    font-size: 1.125rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .blog-preview-list h3 a {
+  .post-main h3 a {
     color: var(--fg);
     text-decoration: none;
   }
 
-  .blog-preview-list h3 a:hover {
+  .post-main h3 a:hover {
     color: var(--accent);
     text-decoration: underline;
   }
 
-  .blog-preview-list p {
-    font-size: 0.9375rem;
-  }
-
-  .now-list {
-    margin: 1.25rem 0 0;
-    padding-left: 1.2rem;
-    display: grid;
-    gap: 0.8rem;
-    color: var(--fg-secondary);
+  .post-main p {
     font-size: 0.95rem;
   }
 
-  .now-list strong {
-    color: var(--fg);
+  .blog-home-footer {
+    padding: 1.5rem var(--pad-x);
+    background: var(--bg-subtle);
   }
 
-  .inline-link {
-    margin-top: 1.25rem;
-    font-weight: 500;
-    font-size: 0.9375rem;
-  }
-
-  .inline-link a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-
-  /* 6. About & Contact */
+  /* 6. About & Contact (Compact & Direct) */
   .band-last {
     padding: var(--pad-section) var(--pad-x);
   }
 
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem 3rem;
   }
 
-  @media (min-width: 56rem) {
+  @media (min-width: 58rem) {
     .about-grid {
       grid-template-columns: 7fr 5fr;
       align-items: start;
     }
   }
 
+  .about-copy {
+    min-width: 0;
+  }
+
   .about-lead {
     margin-top: 1rem;
     font-size: var(--text-lg);
-    color: var(--fg-secondary);
-    max-width: 54ch;
+    color: var(--fg);
+    max-width: 58ch;
   }
 
-  .contact-panel {
+  .about-body {
+    margin-top: 0.9rem;
+    color: var(--fg-secondary);
+    max-width: 58ch;
+  }
+
+  .about-list {
+    margin: 1.25rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.65rem;
+    color: var(--fg-secondary);
+    max-width: 58ch;
+  }
+
+  .about-panel {
     background: var(--bg-panel);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 1.5rem;
+    min-width: 0;
   }
 
-  .contact-title {
+  .rail-title {
     font-size: var(--text-xs);
     color: var(--accent);
     letter-spacing: 0.06em;
     margin-bottom: 1rem;
+  }
+
+  .facts-dl {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .facts-dl dt {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .facts-dl dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--fg-secondary);
+  }
+
+  .about-social {
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
   }
 </style>

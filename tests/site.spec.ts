@@ -3,32 +3,28 @@ import AxeBuilder from '@axe-core/playwright';
 
 const EN_ROUTES = [
   '/',
-  '/work',
   '/work/watson-token-architecture-ci',
   '/work/ai-harness-context-engineering',
   '/work/multi-agent-code-review',
   '/work/ai-cli-orchestrator',
   '/work/engineering-beyond-code-platform',
   '/blog',
+  '/blog/spec-driven-development-design-system-components-figma',
   '/blog/building-this-site-with-ai-adversarial-review',
   '/blog/working-with-coding-agents-verification-first',
-  '/now',
-  '/about',
 ];
 
 const ES_ROUTES = [
   '/es',
-  '/es/work',
   '/es/work/watson-token-architecture-ci',
   '/es/work/ai-harness-context-engineering',
   '/es/work/multi-agent-code-review',
   '/es/work/ai-cli-orchestrator',
   '/es/work/engineering-beyond-code-platform',
   '/es/blog',
+  '/es/blog/spec-driven-development-design-system-components-figma',
   '/es/blog/building-this-site-with-ai-adversarial-review',
   '/es/blog/working-with-coding-agents-verification-first',
-  '/es/now',
-  '/es/about',
 ];
 
 const ALL_ROUTES = [...EN_ROUTES, ...ES_ROUTES];
@@ -88,6 +84,8 @@ for (const mobileRoute of [
   '/es/work/ai-harness-context-engineering',
   '/blog',
   '/es/blog',
+  '/blog/spec-driven-development-design-system-components-figma',
+  '/es/blog/spec-driven-development-design-system-components-figma',
 ]) {
   test(`mobile viewport (375x812) axe WCAG 2.2 AA clean on ${mobileRoute} (dark & light)`, async ({
     page,
@@ -111,34 +109,73 @@ for (const mobileRoute of [
 }
 
 test('language switcher navigates cleanly between EN and ES routes', async ({ page }) => {
-  await page.goto('/work/ai-harness-context-engineering');
+  await page.goto('/blog/spec-driven-development-design-system-components-figma');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
   await page.locator('.lang-switch').click();
-  await expect(page).toHaveURL(/\/es\/work\/ai-harness-context-engineering$/);
+  await expect(page).toHaveURL(
+    /\/es\/blog\/spec-driven-development-design-system-components-figma$/,
+  );
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 
   await page.locator('.lang-switch').click();
-  await expect(page).toHaveURL(/\/work\/ai-harness-context-engineering$/);
+  await expect(page).toHaveURL(/\/blog\/spec-driven-development-design-system-components-figma$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('homepage hero avoids duplicate name/company/location and highlights harness/context engineering', async ({
+test('homepage meets layout, hero, stack, and simplification constraints in EN and ES', async ({
   page,
 }) => {
   for (const home of ['/', '/es']) {
     await page.goto(home);
-    const heroText = await page.locator('.hero-intro').innerText();
-    expect(heroText).not.toContain('Daniel González');
-    expect(heroText).not.toContain('Docplanner');
-    expect(heroText).not.toContain('Spain');
-    expect(heroText).not.toContain('España');
 
+    // Hero constraints: no TypeScript/React, no Docplanner in CURRENT ROLE, only GitHub/LinkedIn/X in .hero-links
+    const heroSectionText = await page.locator('.profile-hero').innerText();
+    expect(heroSectionText).not.toContain('TypeScript');
+    expect(heroSectionText).not.toContain('React');
+    expect(heroSectionText).not.toContain('Docplanner');
+    expect(heroSectionText).toContain('Senior Frontend Engineer');
+
+    await expect(page.locator('.hero-links a')).toHaveCount(3);
+    const heroIntroText = await page.locator('.hero-intro').innerText();
+    expect(heroIntroText).not.toContain('Daniel González');
+    expect(heroIntroText).not.toContain('Spain');
+    expect(heroIntroText).not.toContain('España');
+
+    // Audited 4 Staff-track Areas of Depth
+    await expect(page.locator('#areas-of-depth .cap-cell')).toHaveCount(4);
+
+    // No Now section, no ADR/Google Meet extras row, no RFC/ADR mentions on homepage
+    await expect(page.locator('#now')).toHaveCount(0);
     const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toContain('Google Meet');
+    expect(bodyText).not.toContain('Architecture Decision Records');
+    expect(bodyText).not.toContain('RFCs');
     expect(bodyText).not.toContain('Jul 2021');
-    expect(bodyText.toLowerCase()).toContain('harness');
-    expect(bodyText.toLowerCase()).toContain('context engineering');
+    expect(bodyText).toContain('Spec-Driven Development');
+
+    // Latest 3 blog posts shown on home + CTA button to /blog
+    await expect(page.locator('#blog .blog-home-row')).toHaveCount(3);
+    await expect(page.locator('#blog .blog-home-footer a')).toBeVisible();
   }
+});
+
+test('top nav bar scrolls to Experience, Work, Blog, and About and CTA opens /blog', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  await page.locator('header .primary-nav a[href="/#blog"]').click();
+  await expect(page).toHaveURL(/\/#blog$/);
+  await page.waitForTimeout(250);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+
+  await page.locator('#blog .blog-home-footer a[href="/blog"]').click();
+  await expect(page).toHaveURL(/\/blog$/);
+
+  await page.locator('header .primary-nav a[href="/#about"]').click();
+  await expect(page).toHaveURL(/\/#about$/);
 });
 
 test('respects system prefers-color-scheme: light on first visit', async ({ browser }) => {
@@ -178,8 +215,8 @@ test('homepage restores scroll on back navigation and resets on explicit brand c
   await page.evaluate(() => window.scrollTo(0, 900));
   await page.waitForTimeout(100);
 
-  await page.locator('a[href="/work"]').first().click();
-  await expect(page).toHaveURL(/\/work$/);
+  await page.locator('#blog .blog-home-footer a[href="/blog"]').click();
+  await expect(page).toHaveURL(/\/blog$/);
 
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
@@ -187,8 +224,8 @@ test('homepage restores scroll on back navigation and resets on explicit brand c
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
 
   // Explicit click on brand link from internal page should land cleanly at top of /
-  await page.locator('a[href="/work"]').first().click();
-  await expect(page).toHaveURL(/\/work$/);
+  await page.locator('#blog .blog-home-footer a[href="/blog"]').click();
+  await expect(page).toHaveURL(/\/blog$/);
   await page.locator('header .brand').click();
   await expect(page).toHaveURL(/\/$/);
   await page.waitForTimeout(150);

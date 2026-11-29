@@ -12,29 +12,28 @@ interface Props {
 const { entry, lang } = Astro.props;
 const t = UI[lang];
 const prefix = lang === 'en' ? '' : '/es';
+const workAnchor = lang === 'en' ? '/#work' : '/es#work';
 const slug = stripLangFromId(entry.id);
 const { Content } = await render(entry);
 
 const copy =
   lang === 'es'
     ? {
-        backLink: '← Volver a Proyectos',
+        backLink: '← Volver a proyectos',
         periodLabel: 'PERIODO',
         roleLabel: 'MI ROL',
-        teamLabel: 'CONTEXTO DE EQUIPO',
-        statusLabel: 'ESTADO Y ETIQUETA DE RESULTADO',
-        outcomeSuffix: 'resultado',
+        teamLabel: 'CONTEXTO',
+        statusLabel: 'ESTADO',
         navAria: 'Navegación de casos de estudio',
         allWork: '← Todos los proyectos',
         readBlog: 'Leer el blog →',
       }
     : {
-        backLink: '← Back to Work',
+        backLink: '← Back to selected work',
         periodLabel: 'PERIOD',
         roleLabel: 'MY ROLE',
-        teamLabel: 'TEAM CONTEXT',
-        statusLabel: 'STATUS & OUTCOME LABEL',
-        outcomeSuffix: 'outcome',
+        teamLabel: 'CONTEXT',
+        statusLabel: 'STATUS',
         navAria: 'Case study navigation',
         allWork: '← All selected work',
         readBlog: 'Read the blog →',
@@ -65,7 +64,7 @@ const articleJsonLd = {
   <article>
     <header class="band case-header">
       <p class="back-link mono">
-        <a href={`${prefix}/work`}>{copy.backLink}</a>
+        <a href={workAnchor}>{copy.backLink}</a>
       </p>
       <h1>{entry.data.title}</h1>
       <p class="case-lead">{entry.data.summary}</p>
@@ -96,11 +95,6 @@ const articleJsonLd = {
             >
               {t.practiceStatus[entry.data.practiceStatus] ?? entry.data.practiceStatus}
             </span>
-            <span class="tag">
-              {lang === 'es'
-                ? `${copy.outcomeSuffix} ${t.outcomeLabels[entry.data.outcomeLabel] ?? entry.data.outcomeLabel}`
-                : `${t.outcomeLabels[entry.data.outcomeLabel] ?? entry.data.outcomeLabel} ${copy.outcomeSuffix}`}
-            </span>
           </dd>
         </div>
       </dl>
@@ -113,7 +107,7 @@ const articleJsonLd = {
     </div>
 
     <nav class="case-footer" aria-label={copy.navAria}>
-      <a href={`${prefix}/work`}>{copy.allWork}</a>
+      <a href={workAnchor}>{copy.allWork}</a>
       <a href={`${prefix}/blog`}>{copy.readBlog}</a>
     </nav>
   </article>

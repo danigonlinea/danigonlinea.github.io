@@ -41,13 +41,14 @@ export const UI = {
     supportingLine:
       'Building systems that enable people, teams, and AI agents to deliver better software.',
     defaultDescription:
-      'Daniel González — Senior Frontend Engineer (TypeScript, React, Design Systems, Frontend Architecture, Web Performance & WCAG 2.2 AA). Remote EU (CET), English & Spanish. Online CV, RFCs/ADRs, harness & context engineering, and cross-team technical leadership.',
+      'Daniel González — Software Engineer focused on Architecture, Technical Project Management, Cross-Team Delivery, Spec-Driven Development (SDD), Design Systems, and AI Harness Engineering. Based in Spain.',
     location: 'Spain',
     navAriaLabel: 'Primary',
     nav: [
-      { label: 'Work', href: '/work' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'About', href: '/about' },
+      { label: 'Experience', href: '/#experience' },
+      { label: 'Work', href: '/#work' },
+      { label: 'Blog', href: '/#blog' },
+      { label: 'About', href: '/#about' },
     ],
     theme: {
       lightLabel: 'Light',
@@ -61,30 +62,26 @@ export const UI = {
     },
     opensInNewTab: ' (opens in a new tab)',
     footer: {
-      roleAt: 'at',
+      roleMeta: 'Senior Frontend Engineer · Spain · English & Spanish',
       navHeading: 'Navigation',
       home: 'Home',
-      now: 'Now',
+      allBlog: 'All blog posts',
+      allBlogHref: '/blog',
       rss: 'RSS Feed',
       elsewhereHeading: 'Elsewhere',
       email: 'Email',
       bottomLeft: 'Built with Astro · Self-hosted fonts · Zero third-party trackers',
-      bottomRight: 'WCAG 2.2 AA target · Dark & Light themes · EN / ES',
+      bottomRight: 'Web accessibility · Dark & Light themes · EN / ES',
     },
     categories: {
       'design-systems': 'Design Systems',
-      'harness-context': 'Harness & Context Engineering',
-      'agentic-workflows': 'Agentic Workflows',
+      'harness-context': 'AI tools',
+      'agentic-workflows': 'Working with AI',
       automation: 'Automation',
     } as Record<string, string>,
     practiceStatus: {
       established: 'established',
       experimental: 'experimental',
-    } as Record<string, string>,
-    outcomeLabels: {
-      measured: 'measured',
-      estimated: 'estimated',
-      expected: 'expected',
     } as Record<string, string>,
   },
   es: {
@@ -97,13 +94,14 @@ export const UI = {
     supportingLine:
       'Diseñando sistemas que permiten a personas, equipos y agentes de IA entregar mejor software.',
     defaultDescription:
-      'Daniel González — Senior Frontend Engineer (TypeScript, React, Sistemas de Diseño, Arquitectura Frontend, Rendimiento Web y WCAG 2.2 AA). Remoto UE (CET), inglés y español. Currículum online, RFCs/ADRs, harness y context engineering y liderazgo técnico entre equipos.',
+      'Daniel González — Ingeniero de software enfocado en Arquitectura, Gestión Técnica de Proyectos, Trabajo entre Equipos, Spec-Driven Development (SDD), Sistemas de Diseño y Harness Engineering. Desde España.',
     location: 'España',
     navAriaLabel: 'Navegación principal',
     nav: [
-      { label: 'Proyectos', href: '/es/work' },
-      { label: 'Blog', href: '/es/blog' },
-      { label: 'Sobre mí', href: '/es/about' },
+      { label: 'Experiencia', href: '/es#experience' },
+      { label: 'Proyectos', href: '/es#work' },
+      { label: 'Blog', href: '/es#blog' },
+      { label: 'Sobre mí', href: '/es#about' },
     ],
     theme: {
       lightLabel: 'Claro',
@@ -117,30 +115,26 @@ export const UI = {
     },
     opensInNewTab: ' (se abre en una nueva pestaña)',
     footer: {
-      roleAt: 'en',
+      roleMeta: 'Senior Frontend Engineer · España · Inglés y español',
       navHeading: 'Navegación',
       home: 'Inicio',
-      now: 'Ahora',
+      allBlog: 'Todos los artículos',
+      allBlogHref: '/es/blog',
       rss: 'Feed RSS',
       elsewhereHeading: 'Perfiles',
       email: 'Correo',
       bottomLeft: 'Construido con Astro · Fuentes autoalojadas · Sin rastreadores de terceros',
-      bottomRight: 'Objetivo WCAG 2.2 AA · Temas oscuro y claro · EN / ES',
+      bottomRight: 'Accesibilidad web · Temas oscuro y claro · EN / ES',
     },
     categories: {
       'design-systems': 'Sistemas de diseño',
-      'harness-context': 'Harness y Context Engineering',
-      'agentic-workflows': 'Flujos agénticos',
+      'harness-context': 'Herramientas de IA',
+      'agentic-workflows': 'Trabajo con IA',
       automation: 'Automatización',
     } as Record<string, string>,
     practiceStatus: {
       established: 'consolidado',
       experimental: 'experimental',
-    } as Record<string, string>,
-    outcomeLabels: {
-      measured: 'medido',
-      estimated: 'estimado',
-      expected: 'esperado',
     } as Record<string, string>,
   },
 } as const;

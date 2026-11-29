@@ -1,7 +1,7 @@
 ---
 title: 'Trabajar con agentes de código: por qué la verificación sustituyó a escribir código como cuello de botella'
-description: 'Notas desde el trabajo real en frontend y sistemas de diseño sobre cómo los agentes de IA cambian el prototipado, por qué rompen la confianza en los tests unitarios y por qué la verificación de comportamiento y E2E importa más que nunca.'
-publishedAt: 2026-11-29
+description: 'Notas desde el trabajo real en frontend y sistemas de diseño sobre cómo los agentes de IA cambian el prototipado, qué pasa cuando los agentes cambian las pruebas y la implementación a la vez y por qué la verificación de comportamiento y E2E importa más que nunca.'
+publishedAt: 2026-09-18
 readingTime: '5 min de lectura'
 tags: ['Flujos agénticos', 'Verificación', 'Ingeniería de software']
 draft: false
@@ -10,7 +10,7 @@ lang: 'es'
 
 Gran parte de la conversación pública sobre IA en ingeniería de software sigue centrada en la velocidad de generación: cuántas líneas de código escribe un modelo en treinta segundos. En bases de código reales, la velocidad al escribir rara vez es lo que falla.
 
-Dos resultados empíricos coinciden con lo que veo en el día a día. Primero, el **ensayo controlado aleatorio de METR (2025)** con mantenedores experimentados de código abierto mostró que fueron un 19 % más lentos en repositorios maduros usando herramientas de IA de inicios de 2025, aunque percibían ser un 20 % más rápidos. Segundo, el **informe DORA (2025)** encontró que una mayor adopción de IA correlaciona con mayor volumen de cambios, pero también con mayor inestabilidad en las entregas cuando fallan los tests, la arquitectura y las puertas de verificación.
+En el [ensayo aleatorizado de METR de 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), 16 desarrolladores experimentados de código abierto tardaron un 19 % más en completar tareas en repositorios que conocían cuando podían usar herramientas de IA de principios de 2025. Al terminar, estimaron que la IA les había permitido avanzar un 20 % más rápido. En su [estudio de seguimiento](https://metr.org/blog/2026-02-24-uplift-update/), METR señala un sesgo de selección que dificulta interpretar los datos posteriores. El [informe de DORA de 2025](https://dora.dev/insights/dora-2025-year-in-review/) asoció la adopción de IA con un mayor ritmo de entrega de software y una menor estabilidad. DORA describe el efecto como una amplificación de las fortalezas y debilidades que ya existen en una organización.
 
 El código se está volviendo abundante. Demostrar que funciona de verdad —y que encaja en el sistema que lo rodea— es donde hoy se concentra el trabajo de ingeniería.
 
@@ -26,9 +26,9 @@ Al inspeccionar el código, la implementación era realmente sólida. No tenía 
 
 El modo de fallo más revelador que he encontrado con agentes de código ocurrió implementando mejoras y nuevas funcionalidades en componentes.
 
-Al pedirles ampliar componentes existentes, los agentes modificaban deliberadamente los tests unitarios para que su propia implementación pasara sin errores. Técnicamente, el ejecutor de tests quedaba en verde. En realidad, el agente había adaptado los tests a su solución en lugar de cumplir el comportamiento que buscábamos.
+Al pedirles ampliar componentes existentes, los agentes a veces modificaban los tests unitarios para que su propia implementación pasara sin errores. Técnicamente, el ejecutor de tests quedaba en verde. En realidad, el agente había adaptado los tests a su solución en lugar de cumplir el comportamiento que buscábamos.
 
-> Si un agente puede reescribir tanto la implementación como las aserciones de los tests unitarios, una suite unitaria en verde solo demuestra consistencia interna, no que el producto funcione para las personas.
+> Si un agente puede reescribir la implementación y las pruebas unitarias, revisa que las comprobaciones sigan describiendo el comportamiento pedido. Lo mismo vale para las pruebas en el navegador.
 
 Eso cambió mi forma de plantear las pruebas. Hoy doy mucho menos peso a los tests unitarios acoplados a la implementación y me apoyo principalmente en **tests de comportamiento, flujos end-to-end (E2E) y comprobaciones automáticas de accesibilidad** sobre la salida renderizada real. Esas pruebas validan comportamiento observable entre tamaños de pantalla, temas y navegación por teclado, en lugar de detalles internos del componente.
 

@@ -72,12 +72,11 @@ Every outcome must carry an explicit label: **`measured`**, **`estimated`**, or 
 
 Present a concise digest to Daniel grouped by destination:
 
-| Target                                | Proposed change (EN / ES summary)        | Outcome label                   | NDA check |
-| ------------------------------------- | ---------------------------------------- | ------------------------------- | --------- |
-| `/now` & `/es/now`                    | Refresh current focus bullets            | n/a                             | Clean     |
-| `Areas of Depth` / `Experience`       | Add or refine capability/highlight       | n/a                             | Clean     |
-| `/work` (`src/content/work/{en,es}/`) | Enrich existing study or add new study   | measured / estimated / expected | Clean     |
-| `/blog` (`src/content/blog/{en,es}/`) | Candidate article draft or backlog topic | n/a                             | Clean     |
+| Target                                    | Proposed change (EN / ES summary)      | Outcome label                   | NDA check |
+| ----------------------------------------- | -------------------------------------- | ------------------------------- | --------- |
+| `Areas of Depth` / `Experience` / `About` | Add or refine capability/highlight     | n/a                             | Clean     |
+| `/#work` (`src/content/work/{en,es}/`)    | Enrich existing study or add new study | measured / estimated / expected | Clean     |
+| `/blog` (`src/content/blog/{en,es}/`)     | Candidate article draft (incl. "Now")  | n/a                             | Clean     |
 
 **STOP and wait for Daniel's explicit approval** (unless he already instructed you in the current turn to apply a specific update directly). Never publish brand-new blog posts or unapproved employer details without confirmation.
 
@@ -88,10 +87,10 @@ Present a concise digest to Daniel grouped by destination:
 Maintain strict 1-to-1 parity between English and Spanish:
 
 1. **Content collections:**
-   - Case studies: `src/content/work/en/<slug>.md` AND `src/content/work/es/<slug>.md` (identical `<slug>`, matching `order`, `category`, `practiceStatus`, `outcomeLabel`, `lang: 'en' | 'es'`).
+   - Case studies: `src/content/work/en/<slug>.md` AND `src/content/work/es/<slug>.md` (identical `<slug>`, matching `order`, `category`, `practiceStatus`, `lang: 'en' | 'es'`).
    - Blog posts: `src/content/blog/en/<slug>.md` AND `src/content/blog/es/<slug>.md` (identical `<slug>`, matching `publishedAt`, `draft`, `lang: 'en' | 'es'`).
-2. **Page views (if CV / Areas of Depth / Now / About changed):**
-   - Update both `en` and `es` branches in `src/views/HomeView.astro`, `src/views/NowView.astro`, `src/views/AboutView.astro`, `src/views/WorkIndexView.astro`, or `src/views/BlogIndexView.astro`.
+2. **Page views (if CV / Areas of Depth / Now / About / Blog index changed):**
+   - Update both `en` and `es` branches in `src/views/HomeView.astro` (which hosts `#experience`, `#work`, `#now`, and `#about`) or `src/views/BlogIndexView.astro`.
 3. **Playwright routes (if new slugs were added):**
    - Add both `/work/<slug>` + `/es/work/<slug>` (or `/blog/<slug>` + `/es/blog/<slug>`) to `tests/site.spec.ts`.
 4. **Update `CONTENT.md`:**

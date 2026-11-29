@@ -4,7 +4,7 @@ Personal engineering platform built with [Astro](https://astro.build/) (strict T
 
 ## Project Status
 
-- **Status:** Bilingual EN + ES platform verified locally (69/69 Playwright + `@axe-core/playwright` checks passing, zero broken links, zero placeholder leaks; **not** pushed or deployed publicly without Daniel's explicit authorization).
+- **Status:** The bilingual Astro site is available locally. The public domain still serves the previous site. See `CONTENT.md` for the route inventory and publication status.
 - **Design System:** Direction B — Systems Thinking (`DESIGN.md` + `.impeccable/design.json`).
 - **Weekly Knowledge Sync:** `.agents/skills/sync-toluria-vault/SKILL.md` handles NDA-scrubbed weekly updates from Daniel's private local vault with a mandatory human approval gate.
 
