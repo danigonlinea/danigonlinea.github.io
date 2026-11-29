@@ -22,7 +22,7 @@ export const SITE = {
   url: 'https://danigonlinea.github.io',
   repoUrl: 'https://github.com/danigonlinea/danigonlinea.github.io',
   handle: 'danigonlinea',
-  role: 'Senior Frontend Engineer',
+  role: 'Senior Software Engineer',
   company: 'Docplanner',
   location: 'Spain',
   locale: 'en_US',
@@ -42,6 +42,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/daniel-gonzalez-jimenez/',
     handle: 'daniel-gonzalez-jimenez',
+    external: true,
+  },
+  {
+    label: 'Medium',
+    href: 'https://medium.com/@danigonlinea',
+    handle: '@danigonlinea',
     external: true,
   },
   {

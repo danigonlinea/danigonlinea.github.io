@@ -18,7 +18,9 @@ const homeHref = lang === 'en' ? '/' : '/es';
       <p class="footer-line">
         {t.brandLine} {t.supportingLine}
       </p>
-      <p class="footer-meta mono">{t.footer.roleMeta}</p>
+      <p class="footer-meta mono">
+        {SITE.role} · {t.footer.locationAndLanguages}
+      </p>
     </div>
 
     <div class="footer-col">

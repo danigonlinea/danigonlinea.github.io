@@ -18,9 +18,9 @@ Daniel requested full bilingual support (**English** and **Spanish**) across `da
    - Emit `<html lang="en">` / `<html lang="es">`, `<link rel="alternate" hreflang="en|es|x-default">`, localized `og:locale`, localized `Person` / `Article` JSON-LD, and localized `@astrojs/sitemap` alternates.
    - Provide a persistent, keyboard-accessible `ES` / `EN` language switch in `SiteHeader.astro` with ≥ 44px mobile touch targets and localized `aria-label`.
    - Maintain neutral, professional Spanish in all `/es/*` copy.
-   - Run Playwright + `@axe-core/playwright` WCAG 2.2 AA and 320px–1920px reflow checks across **all** English and Spanish routes.
+   - Run accessibility and reflow checks on representative pages in both languages as defined in [ADR 0002](0002-verification-first-testing-and-ci.md). Verify that the language switch opens the same article in each language.
 
 ## Consequences
 
 - **Pros:** Zero runtime i18n bundle overhead, clean shareable URLs in both languages, strong SEO (`hreflang` + localized RSS), and single-place layout maintenance via `src/views/`.
-- **Trade-offs:** Every new case study or blog post must ship as a paired `en/` + `es/` Markdown file (enforced in `sync-toluria-vault` and tested in Playwright).
+- **Trade-offs:** Every new case study or blog post must ship as a paired `en/` + `es/` Markdown file (verify the pair during editorial review and vault sync).

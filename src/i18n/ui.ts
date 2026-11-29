@@ -41,7 +41,7 @@ export const UI = {
     supportingLine:
       'Building systems that enable people, teams, and AI agents to deliver better software.',
     defaultDescription:
-      'Daniel González — Software Engineer focused on Architecture, Technical Project Management, Cross-Team Delivery, Spec-Driven Development (SDD), Design Systems, and AI Harness Engineering. Based in Spain.',
+      'Daniel González — Senior Software Engineer focused on Architecture, Technical Project Management, Cross-Team Delivery, Spec-Driven Development (SDD), Design Systems, and AI Harness Engineering. Based in Spain.',
     location: 'Spain',
     navAriaLabel: 'Primary',
     nav: [
@@ -62,7 +62,7 @@ export const UI = {
     },
     opensInNewTab: ' (opens in a new tab)',
     footer: {
-      roleMeta: 'Senior Frontend Engineer · Spain · English & Spanish',
+      locationAndLanguages: 'Spain · English & Spanish',
       navHeading: 'Navigation',
       home: 'Home',
       allBlog: 'All blog posts',
@@ -94,7 +94,7 @@ export const UI = {
     supportingLine:
       'Diseñando sistemas que permiten a personas, equipos y agentes de IA entregar mejor software.',
     defaultDescription:
-      'Daniel González — Ingeniero de software enfocado en Arquitectura, Gestión Técnica de Proyectos, Trabajo entre Equipos, Spec-Driven Development (SDD), Sistemas de Diseño y Harness Engineering. Desde España.',
+      'Daniel González — Senior Software Engineer con experiencia en arquitectura, gestión técnica de proyectos, colaboración entre equipos, Spec-Driven Development (SDD), sistemas de diseño y harness engineering. Desde España.',
     location: 'España',
     navAriaLabel: 'Navegación principal',
     nav: [
@@ -115,7 +115,7 @@ export const UI = {
     },
     opensInNewTab: ' (se abre en una nueva pestaña)',
     footer: {
-      roleMeta: 'Senior Frontend Engineer · España · Inglés y español',
+      locationAndLanguages: 'España · Inglés y español',
       navHeading: 'Navegación',
       home: 'Inicio',
       allBlog: 'Todos los artículos',

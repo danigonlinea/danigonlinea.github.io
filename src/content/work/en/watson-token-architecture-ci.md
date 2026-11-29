@@ -2,7 +2,7 @@
 title: 'Watson: a shared design system for Docplanner'
 summary: 'I work with designers and engineers on a shared library of interface elements that product teams can reuse, including buttons and form fields.'
 period: 'Ongoing'
-role: 'Senior Frontend Engineer'
+role: 'Senior Software Engineer'
 teamContext: 'Docplanner design system team'
 category: 'design-systems'
 practiceStatus: 'established'

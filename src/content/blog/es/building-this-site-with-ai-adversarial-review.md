@@ -105,7 +105,7 @@ Eliminamos `/playbook`, simplificamos la navegación principal a `Proyectos`, `B
 
 ### Corregir precisión del rol y limpiar ruido visual
 
-Dos detalles saltaron a la vista al revisar la página en local. Las notas iniciales conservaban mi título anterior (`Frontend Engineer (SWE II)`), así que lo actualicé a `Senior Frontend Engineer`. También eliminé `(Jul 2021 – Present)` del dossier inicial y del bloque de experiencia para dejar la portada más limpia.
+Revisé cómo presenta mi trabajo la web. El perfil actual usa `Senior Software Engineer` para reflejar que mi trabajo abarca arquitectura, sistemas de diseño y verificación. También retiré `(Jul 2021 – Present)` del resumen inicial y de la columna de experiencia para aligerar la introducción.
 
 ### Importar trabajo reciente desde mi vault privado bajo un cortafuegos NDA
 

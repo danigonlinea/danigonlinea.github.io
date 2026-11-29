@@ -33,15 +33,11 @@ const latestBlogPosts = (
 const copy =
   lang === 'es'
     ? {
-        heroSubtitle:
-          'Software Engineer · Arquitectura, Gestión Técnica de Proyectos y Trabajo entre Equipos',
         summary:
-          'Con raíces sólidas en ingeniería Senior Frontend y UI/UX, hoy mi trabajo se centra en ingeniería de software de mayor alcance: arquitectura multi-equipo, gestión técnica de proyectos, colaboración entre equipos, automatización CI/CD y harness engineering.',
+          'Trabajo con equipos de producto en arquitectura de software, sistemas de diseño y verificación del código generado con IA.',
         quickLinksAria: 'Perfiles de contacto',
         dossierAria: 'Resumen del currículum',
         dossier: {
-          roleLabel: 'ROL ACTUAL',
-          roleValue: SITE.role,
           productLabel: 'DOMINIO PRINCIPAL',
           productValue:
             'Sistema de Diseño — plataforma de componentes, tokens en 3 capas y CI/CD en GitHub Actions',
@@ -56,6 +52,25 @@ const copy =
           'Mi trayectoria y alcance actual: dirección técnica, excelencia en producción, automatización de principio a fin y habilitación de múltiples equipos más allá de cada funcionalidad.',
         cvRailStatus: 'Rol actual',
         cvRailLocation: 'España',
+        precursive: {
+          status: 'Etapa anterior',
+          title: 'Desarrollador frontend',
+          subtitle: 'Software de gestión de proyectos y recursos sobre Salesforce',
+          highlights: [
+            {
+              strong: 'Desarrollo web y móvil.',
+              text: ' Desarrollé funcionalidades para las aplicaciones web y móviles de Precursive. Trabajé con React, Redux y Redux-Saga en web, con React Native y Expo en móvil, y con Lightning Web Components y Salesforce DX en la plataforma.',
+            },
+            {
+              strong: 'Diseño de producto.',
+              text: ' Colaboré en el diseño de interfaces en Figma y en su implementación siguiendo los patrones de Salesforce Lightning Design System (SLDS).',
+            },
+            {
+              strong: 'Revisión de código y calidad.',
+              text: ' Revisé cambios de código, participé en el control de calidad y trabajé con pruebas unitarias en Jest e integración continua en Bitbucket Pipelines.',
+            },
+          ],
+        },
         cvSub: 'Miembro del equipo responsable del sistema de diseño Watson',
         cvHighlights: [
           {
@@ -145,7 +160,7 @@ const copy =
         ],
         factsHeading: 'PERFIL Y CONTACTO',
         facts: {
-          roleLabel: 'ROL ACTUAL',
+          roleLabel: 'TÍTULO PROFESIONAL',
           roleValue: SITE.role,
           stackLabel: 'STACK MODERNO (2026)',
           stackValue:
@@ -155,14 +170,11 @@ const copy =
         },
       }
     : {
-        heroSubtitle: 'Software Engineer · Architecture, Project Management & Cross-Team Delivery',
         summary:
-          'With deep roots in Senior Frontend and UI/UX engineering, my work now focuses on broader software engineering: multi-team architecture, technical project management, cross-team alignment, CI/CD automation, and AI harness engineering.',
+          'I work with product teams on software architecture, design systems, and verifying AI-generated code.',
         quickLinksAria: 'Contact profiles',
         dossierAria: 'Curriculum vitae summary',
         dossier: {
-          roleLabel: 'CURRENT ROLE',
-          roleValue: SITE.role,
           productLabel: 'CORE DOMAIN',
           productValue: 'Design System — component platform, 3-tier tokens, GitHub Actions CI/CD',
           depthLabel: 'SCOPE & LEVERAGE',
@@ -176,6 +188,25 @@ const copy =
           'Where my engineering background and current scope come from—focused on technical direction, production excellence, end-to-end automation, and enabling multiple teams beyond individual features.',
         cvRailStatus: 'Current role',
         cvRailLocation: 'Spain',
+        precursive: {
+          status: 'Previous role',
+          title: 'Frontend Developer',
+          subtitle: 'Project and resource management software built on Salesforce',
+          highlights: [
+            {
+              strong: 'Web and mobile development.',
+              text: ' I developed features for Precursive’s web and mobile apps. I worked with React, Redux, and Redux-Saga on the web, React Native and Expo on mobile, and Lightning Web Components and Salesforce DX on the platform.',
+            },
+            {
+              strong: 'Product design.',
+              text: ' I helped design interfaces in Figma and implement them using Salesforce Lightning Design System (SLDS) patterns.',
+            },
+            {
+              strong: 'Code review and quality.',
+              text: ' I reviewed code changes, contributed to quality assurance, and worked with Jest unit tests and continuous integration in Bitbucket Pipelines.',
+            },
+          ],
+        },
         cvSub: 'Core member, Watson Design System team',
         cvHighlights: [
           {
@@ -262,7 +293,7 @@ const copy =
         ],
         factsHeading: 'PROFILE & CONTACT',
         facts: {
-          roleLabel: 'CURRENT ROLE',
+          roleLabel: 'PROFESSIONAL TITLE',
           roleValue: SITE.role,
           stackLabel: 'MODERN STACK (2026)',
           stackValue:
@@ -278,8 +309,8 @@ const copy =
   <section class="profile-hero band" aria-labelledby="hero-heading">
     <div class="hero-intro">
       <div>
-        <h1 id="hero-heading">{t.brandLine}</h1>
-        <p class="hero-role">{copy.heroSubtitle}</p>
+        <h1 id="hero-heading">{SITE.name}</h1>
+        <p class="hero-role">{SITE.role}</p>
         <p class="hero-summary">{copy.summary}</p>
       </div>
 
@@ -295,10 +326,6 @@ const copy =
 
     <aside class="hero-dossier" aria-label={copy.dossierAria}>
       <dl class="dossier-list">
-        <div>
-          <dt class="mono">{copy.dossier.roleLabel}</dt>
-          <dd>{copy.dossier.roleValue}</dd>
-        </div>
         <div>
           <dt class="mono">{copy.dossier.productLabel}</dt>
           <dd>{copy.dossier.productValue}</dd>
@@ -331,11 +358,32 @@ const copy =
 
         <div class="cv-main">
           <h3>
-            {SITE.role} — {SITE.company}
+            {SITE.role} — <a href="https://www.docplanner.com/">{SITE.company}</a>
           </h3>
           <p class="cv-sub">{copy.cvSub}</p>
           <ul class="cv-highlights">
             {copy.cvHighlights.map((item) => (
+              <li>
+                <strong>{item.strong}</strong>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+
+      <article class="cv-entry">
+        <div class="cv-rail mono">
+          <span class="cv-dates">{copy.precursive.status}</span>
+        </div>
+
+        <div class="cv-main">
+          <h3>
+            {copy.precursive.title} — <a href="https://www.precursive.com/">Precursive</a>
+          </h3>
+          <p class="cv-sub">{copy.precursive.subtitle}</p>
+          <ul class="cv-highlights">
+            {copy.precursive.highlights.map((item) => (
               <li>
                 <strong>{item.strong}</strong>
                 {item.text}
@@ -506,6 +554,31 @@ const copy =
   </section>
 </BaseLayout>
 
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const brand = header?.querySelector('[data-home-brand]');
+  const experience = document.getElementById('experience');
+
+  if (header && brand && experience) {
+    let revealOffset = 0;
+
+    const syncBrand = () => {
+      brand.toggleAttribute('data-visible', experience.getBoundingClientRect().top <= revealOffset);
+    };
+
+    const syncOffset = () => {
+      const anchorOffset = Number.parseFloat(getComputedStyle(experience).scrollMarginTop);
+      revealOffset = Math.max(header.offsetHeight, anchorOffset) + 1;
+      syncBrand();
+    };
+
+    syncOffset();
+    window.addEventListener('scroll', syncBrand, { passive: true });
+    window.addEventListener('resize', syncOffset);
+    window.addEventListener('pageshow', syncOffset);
+  }
+</script>
+
 <style>
   /* 1. Identity & Online CV Header */
   .profile-hero {
@@ -620,6 +693,10 @@ const copy =
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem 2.5rem;
     padding: clamp(2rem, 4.5vw, 3rem) var(--pad-x);
+  }
+
+  .cv-entry + .cv-entry {
+    border-top: 1px solid var(--border);
   }
 
   @media (min-width: 56rem) {

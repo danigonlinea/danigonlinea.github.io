@@ -33,7 +33,12 @@ function isCurrent(href: string): boolean {
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href={homeHref} aria-current={currentPath === homeHref ? 'page' : undefined}>
+    <a
+      class="brand"
+      href={homeHref}
+      aria-current={currentPath === homeHref ? 'page' : undefined}
+      data-home-brand={currentPath === homeHref ? '' : undefined}
+    >
       <span class="brand-mark" aria-hidden="true"></span>
       <span>{SITE.name}</span>
     </a>
@@ -156,6 +161,19 @@ function isCurrent(href: string): boolean {
 
   .brand:hover {
     color: var(--fg);
+  }
+
+  .brand[data-home-brand] {
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .brand[data-home-brand]:not([data-visible], :focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .brand[data-home-brand]:focus-visible {
+    transition: none;
   }
 
   .brand-mark {

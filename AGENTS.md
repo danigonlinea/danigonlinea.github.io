@@ -8,7 +8,7 @@ This repository hosts Daniel González's personal engineering platform (_Enginee
 
 - **Brand line:** _Engineering beyond code._
 - **Supporting line:** Building systems that enable people, teams, and AI agents to deliver better software.
-- **Role accuracy & framing:** Daniel González is a Senior Frontend Engineer at Docplanner, based in Spain, growing toward Staff Engineering. Position him as a **Software Engineer** expanding organizational impact through architecture, systems design, automation, technical judgment, and leadership—**never** as "a Frontend Developer learning AI," **never** as an AI-only site, and **never** inflating his title to Staff Engineer or attributing team outcomes to him alone.
+- **Role accuracy & framing:** Use the approved public role in `CONTENT.md` throughout the site. Frame Daniel as growing toward Staff Engineering and expanding organizational impact through architecture, systems design, automation, technical judgment, and leadership—**never** as "a Frontend Developer learning AI," **never** as an AI-only site, and **never** inflating his title to Staff Engineer or attributing team outcomes to him alone.
 - **Tone:** Technically credible, pragmatic, independent-minded, calm. Evidence over adjectives.
 - **Banned words:** passionate developer, innovative solutions, cutting-edge, visionary, guru, ninja, rockstar, "transforming the future".
 
@@ -73,6 +73,12 @@ This repository hosts Daniel González's personal engineering platform (_Enginee
 - `npm run format:check` — Prettier formatting verification
 - `npm run check:links` — Internal broken-link verification on `dist/`
 - `npm test` — Playwright behavioral, navigation, responsive reflow (320–1920px), and `@axe-core/playwright` WCAG 2.2 AA checks in dark & light themes
+
+### Test policy
+
+- **Keep a test only if it catches a plausible, consequential regression that existing checks would miss.** Name the failure and its impact before adding the test. Extend an existing scenario when it can cover the same risk. Use the build, typecheck, lint, and link checker for the guarantees they already provide. Skip trivial unit tests, assertions about implementation details or editorial copy, and tests added to meet a coverage quota.
+- **Use Playwright for observable behavior in the compiled site.** Cover critical navigation, language switching, theme persistence, keyboard focus, accessibility, and reflow. Sample each shared template in the relevant languages and themes as defined in [ADR 0002](docs/adr/0002-verification-first-testing-and-ci.md). Add a case only when a distinct interaction, template, or regression requires coverage the suite lacks. A new article or case study using an existing template does not require its own browser test.
+- **Verify agent-written changes against the requirement.** Define the expected result independently of the implementation. For a regression test, demonstrate that it fails before the fix and passes after it. Keep existing assertions effective. Explain any change or removal by pointing to a changed requirement or equivalent coverage.
 
 ---
 

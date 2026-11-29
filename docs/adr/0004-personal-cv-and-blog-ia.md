@@ -9,7 +9,7 @@ After reviewing the running local build, the original kickoff IA—pairing a sta
 
 ## Decision
 
-1. **Refocus `/` as an online CV + selected work + engineering viewpoint:** Lead with `Daniel González` (`Senior Frontend Engineer at Docplanner · Spain`) and a structured CV summary rail, followed by an explicit Experience section, Selected Work, a concise personal perspective on software engineering, latest Blog entries + Now, and Contact. Remove the SaaS-style dual hero CTAs and the consultancy-framed "AI-first organizations" section.
+1. **Refocus `/` as an online CV + selected work + engineering viewpoint:** Lead with Daniel González, his professional role and location, and a structured CV summary rail, followed by an explicit Experience section, Selected Work, a concise personal perspective on software engineering, latest Blog entries + Now, and Contact. Remove the SaaS-style dual hero CTAs and the consultancy-framed "AI-first organizations" section.
 2. **Replace `/playbook` and `/writing` with a single `/blog` route (`src/content/blog/`):** Consolidate all long-form writing—including how Daniel works with coding agents—into dated, tagged blog posts (`Work · Blog · About` primary navigation).
 3. **Convert the agentic workflow notes into the inaugural blog post:** Publish `src/content/blog/working-with-coding-agents-verification-first.md` grounded in Daniel's real voice interview examples and verified industry evidence (METR 2025, DORA 2025).
 

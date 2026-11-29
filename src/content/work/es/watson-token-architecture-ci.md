@@ -2,7 +2,7 @@
 title: 'Watson: un sistema de diseño compartido en Docplanner'
 summary: 'Trabajo con profesionales de Diseño e Ingeniería en una biblioteca de elementos de interfaz que los equipos de producto pueden reutilizar, como botones y campos de formulario.'
 period: 'En curso'
-role: 'Senior Frontend Engineer'
+role: 'Senior Software Engineer'
 teamContext: 'Equipo del sistema de diseño de Docplanner'
 category: 'design-systems'
 practiceStatus: 'established'

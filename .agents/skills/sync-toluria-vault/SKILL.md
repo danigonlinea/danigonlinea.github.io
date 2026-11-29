@@ -13,7 +13,7 @@ Weekly workflow to turn private engineering evidence from `/Users/danielgonzalez
 2. **Read `AGENTS.md` and `CONTENT.md` first** before scanning the vault so you inherit current confidentiality clearances, approved public entities, and the `Last vault sync` marker.
 3. **Never publish unapproved copy in Daniel's name.** Always stop at Step 3 for Daniel's explicit sign-off before adding new case studies, new blog articles, or newly named employer/product details.
 4. **Preserve role accuracy & language register:**
-   - Title is **Senior Frontend Engineer at Docplanner** (growing toward Staff Engineering — never inflate to Staff Engineer).
+   - Use the approved public role in `CONTENT.md`.
    - English copy uses clear, calm, evidence-led technical English.
    - Spanish copy (`/es/*` and `src/content/*/es/`) uses **neutral, professional Spanish** — never regional slang or voseo.
    - Never place `TODO(daniel):` inside `src/` or `src/content/` (`npm run build` fails on placeholders in built output); keep unresolved items in `CONTENT.md` only.
@@ -42,7 +42,7 @@ Before proposing any text to Daniel, scrub every candidate through this gate:
 
 ### Allowed public entities (verify against `CONTENT.md` Section 1 & 4)
 
-- Daniel González, Senior Frontend Engineer, Docplanner, Spain
+- Daniel González, his approved public role from `CONTENT.md`, Docplanner, Spain
 - **Watson** design system and **React** library (explicitly approved)
 - Public tools & standards: Astro, TypeScript, Playwright, axe-core, GitHub Actions, WCAG 2.2 AA, Claude Code, Markdown, Python, Renovate
 - Independent personal projects and generalized engineering patterns
@@ -91,8 +91,8 @@ Maintain strict 1-to-1 parity between English and Spanish:
    - Blog posts: `src/content/blog/en/<slug>.md` AND `src/content/blog/es/<slug>.md` (identical `<slug>`, matching `publishedAt`, `draft`, `lang: 'en' | 'es'`).
 2. **Page views (if CV / Areas of Depth / Now / About / Blog index changed):**
    - Update both `en` and `es` branches in `src/views/HomeView.astro` (which hosts `#experience`, `#work`, `#now`, and `#about`) or `src/views/BlogIndexView.astro`.
-3. **Playwright routes (if new slugs were added):**
-   - Add both `/work/<slug>` + `/es/work/<slug>` (or `/blog/<slug>` + `/es/blog/<slug>`) to `tests/site.spec.ts`.
+3. **New slugs:**
+   - Verify that both localized routes resolve and link to each other. Add a Playwright case only for a new template, interaction, or uncovered regression. See `docs/adr/0002-verification-first-testing-and-ci.md`.
 4. **Update `CONTENT.md`:**
    - Record any newly approved facts, updated publication status, and bump the **Vault Sync Log** date + summary.
 

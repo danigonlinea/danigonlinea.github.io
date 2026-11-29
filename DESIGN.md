@@ -169,7 +169,7 @@ All pages live inside a centered architectural frame (`max-width: 82rem`, flanke
 - **Profile hero & Perspective split:** Asymmetric `7fr 5fr` desktop split (`>= 60rem`), stacking vertically below `60rem` with a 1px horizontal divider.
 - **Band headers:** `6fr 6fr` bottom-aligned desktop split (`>= 56rem`) pairing concise headline left with framing context right.
 - **CV, Work & Blog rows:** Left metadata rail (`14rem`–`15rem`) paired with a wide main reading column on desktop, collapsing into a compact metadata strip above the title on mobile.
-- **Reflow guarantee:** Verified zero horizontal overflow from `320px` to `1920px` across all routes and at `200%` text scaling (`1280px`).
+- **Reflow:** Pages should fit from `320px` to `1920px`. The browser suite checks representative pages at `320px` and both homepages at wider viewports and `200%` text size.
 
 ## Elevation & Depth
 

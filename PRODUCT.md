@@ -33,7 +33,7 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 **Durable framing guardrail (5-year relevance):**
 
 - This site must **not** become an AI-only site. Today's models and tools will change; designing systems, making explicit trade-offs, and raising organizational effectiveness endure.
-- Frame Daniel not as "a Frontend Developer learning AI," but as a **Software Engineer** (currently Senior Frontend Engineer at Docplanner) expanding organizational impact through architecture, automation, technical judgment, and leadership. AI is one leverage mechanism, not the entire identity.
+- Present Daniel as a **Senior Software Engineer** throughout the site. Emphasize his work in architecture, automation, technical judgment, and leadership, including how AI changes how teams build and verify software.
 
 **Core thesis (six claims, awaiting Daniel's voice calibration):**
 
@@ -59,12 +59,12 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 - **Performance:** Lighthouse 95+ across all four categories, minimal JS, self-hosted fonts (zero third-party font requests, no consent banner needed).
 - **Analytics:** None unless Daniel explicitly approves a minimal, privacy-friendly option.
 - **Confidentiality:** No internal Docplanner source code, internal architecture, ticket IDs, colleague names, internal tool names, metrics, customer data, URLs, security details, screenshots, or private discussions. **Watson** and **React** are approved public names; exact component counts and Vue remain omitted until explicitly cleared in `CONTENT.md`.
-- **Title accuracy:** Daniel is Senior Frontend Engineer at Docplanner, growing toward Staff Engineering. Never call him Staff Engineer or inflate his title or scope.
-- **Remaining follow-ups (tracked in `CONTENT.md`):** Optional public email address, LinkedIn slug confirmation, pre-Docplanner experience entries, optional portrait photo, and live VoiceOver/NVDA manual screen-reader pass.
+- **Title accuracy:** Daniel is Senior Software Engineer at Docplanner, growing toward Staff Engineering. Never call him Staff Engineer or inflate his title or scope.
+- **Remaining follow-ups (tracked in `CONTENT.md`):** Optional public email address, LinkedIn slug confirmation, Precursive employment dates, optional portrait photo, and live VoiceOver/NVDA manual screen-reader pass.
 
 ## Brand Commitments
 
-- **Name:** Daniel González, Senior Frontend Engineer at Docplanner, based in Spain.
+- **Name:** Daniel González, Senior Software Engineer at Docplanner, based in Spain.
 - **Voice:** Technically credible, pragmatic, independent-minded, calm. Substance over self-promotion. Not an AI influencer, evangelist, or consultant.
 - **Banned language:** "passionate developer", "innovative solutions", "cutting-edge", "visionary", "guru", "ninja", "rockstar", "transforming the future". Prove with evidence, not adjectives.
 - **Visual bans (binding from brief):** Generic purple-blue gradients, glowing orbs, decorative AI/robot imagery, default bento grids, nested cards, fake terminals, animated code backgrounds, tech logo walls, skill bars, fake testimonials, invented metrics, scroll hijacking, custom cursors, bounce easing, loading screens.
@@ -72,7 +72,7 @@ A long-term personal professional platform (not a résumé or tech-logo portfoli
 
 ## Evidence on Hand
 
-- **Verified biographical facts:** Senior Frontend Engineer at Docplanner, based in Spain and a core member of the Watson design system team. See `CONTENT.md` for approved details and publication status.
+- **Verified biographical facts:** Senior Software Engineer at Docplanner, based in Spain and a core member of the Watson design system team. See `CONTENT.md` for approved details and publication status.
 - **Project and publication status:** See the bilingual inventory and confidentiality notes in `CONTENT.md`.
 - **Absences that must never be fabricated:** Published articles, personal anecdotes, quotes, benchmarks, or metrics not supplied by Daniel; testimonials; employer approval for Watson details.
 

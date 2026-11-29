@@ -105,7 +105,7 @@ We dropped `/playbook`, consolidated primary navigation to `Work`, `Blog`, and `
 
 ### Fixing title accuracy and removing clutter
 
-Two small details jumped out on visual review. The kickoff notes still had my earlier `Frontend Engineer (SWE II)` label, so I updated it to `Senior Frontend Engineer`. I also removed `(Jul 2021 – Present)` from the homepage dossier and experience rail so the page opened cleanly without date clutter.
+I revised how the site presents my work. The current profile uses `Senior Software Engineer` to reflect its scope across architecture, design systems, and verification. I also removed `(Jul 2021 – Present)` from the homepage dossier and experience rail to keep the introduction concise.
 
 ### Importing recent work from my private vault under an NDA firewall
 
