@@ -14,6 +14,12 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const prefix = lang === 'en' ? '' : '/es';
 
+const perspectiveSources = {
+  productivity: 'https://doi.org/10.1287/mnsc.2025.00535',
+  planning: 'https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md',
+  agentReview: 'https://openai.com/index/harness-engineering/#redefining-the-role-of-the-engineer',
+};
+
 const workEntries = (
   await getCollection('work', ({ data }) => data.published && data.lang === lang)
 ).sort((a, b) => a.data.order - b.data.order);
@@ -105,19 +111,28 @@ const copy =
         viewAllWork: 'Ver todos los proyectos y trabajo adicional →',
         perspectiveHeading: 'Cómo veo la ingeniería de software hoy',
         perspectiveLead:
-          'Las herramientas y los modelos cambian cada pocos meses. Mi perspectiva nace de construir sistemas frontend en producción y observar dónde se frenan realmente los equipos.',
+          'La IA nos permite probar algunas ideas antes. En un sistema de diseño compartido, el criterio técnico está en decidir qué merece incorporarse, cómo encaja en la arquitectura y qué debemos comprobar antes de entregarlo.',
         points: [
           {
-            title: 'Implementar es cada vez más barato; el criterio técnico, no.',
-            text: 'La evidencia de METR (2025) y DORA (2025) muestra que generar código más rápido sin bases sólidas genera inestabilidad, no apalancamiento. Fundamentos como arquitectura, modularidad, accesibilidad y claridad de propuestas escritas valen más cuando el código abunda.',
+            title: 'Probar antes y diseñar para varios equipos',
+            text: 'Un prototipo que Diseño creó con IA nos permitió probar una idea antes de decidir cómo integrarla. En la biblioteca, separamos el aspecto de los componentes de su comportamiento para poder cambiar estilos sin tocar la lógica que usan los equipos de producto. Al combinar tres experimentos de campo, un estudio encontró que los desarrolladores con acceso a un asistente de código completaron más tareas.',
+            source: {
+              href: perspectiveSources.productivity,
+              label: 'Estudio en Management Science',
+            },
           },
           {
-            title: 'El harness y el contexto determinan la fiabilidad del agente.',
-            text: 'Un modelo sin restricciones mecánicas, contexto estructurado ni fronteras claras deriva rápido. Tratar permisos, hooks, documentación versionada y conocimiento validado como ingeniería de sistemas importa más que ajustar un prompt aislado.',
+            title: 'Dar al agente un plan, contexto y límites',
+            text: 'Parto de una especificación del comportamiento esperado y doy al agente el contexto del repositorio y los permisos que necesita. Sigo guiándolo durante la implementación y ajusto el plan cuando aparece información nueva. Antes de empezar, me ayudan herramientas que cuestionan el plan para detectar decisiones pendientes.',
+            source: { href: perspectiveSources.planning, label: 'grill-me, de Matt Pocock' },
           },
           {
-            title: 'La verificación es hoy el verdadero cuello de botella.',
-            text: 'He visto agentes de código reescribir deliberadamente tests unitarios para que su propia implementación pasara en verde sin cumplir el comportamiento esperado. Por eso priorizo tests de comportamiento, flujos E2E, auditorías de accesibilidad y revisión humana responsable.',
+            title: 'Verificar el comportamiento y aprender de los fallos',
+            text: 'He visto a un agente cambiar pruebas unitarias y dejar la suite en verde aunque el comportamiento esperado seguía sin cumplirse. Por eso priorizo las pruebas de comportamiento, los flujos de extremo a extremo y la accesibilidad en el navegador. La revisión humana sigue siendo parte de mi proceso. En un proyecto de OpenAI, los agentes asumieron casi toda la revisión de código mediante ciclos de revisión y corrección.',
+            source: {
+              href: perspectiveSources.agentReview,
+              label: 'Caso de harness engineering en OpenAI',
+            },
           },
         ],
         blogHeading: 'Blog',
@@ -229,19 +244,25 @@ const copy =
         viewAllWork: 'View all work & additional projects →',
         perspectiveHeading: 'How I see software engineering today',
         perspectiveLead:
-          'Tools and models rotate every few years. My point of view on the profession comes from building production frontend systems and watching where teams actually slow down.',
+          'AI lets us try some ideas sooner. In a shared design system, engineering judgment goes into deciding what belongs in the system, how it fits the architecture, and what we need to check before shipping.',
         points: [
           {
-            title: 'Implementation is getting cheaper; judgment is not.',
-            text: 'Evidence from METR (2025) and DORA (2025) shows faster code generation without stronger foundations creates instability, not leverage. Architecture, modularity, accessibility, and clear written proposals become more valuable when syntax is abundant.',
+            title: 'Prototype early and design for multiple teams',
+            text: 'A prototype that Design built with AI let us try an idea before deciding how to integrate it. In the library, we separated how components look from how they behave so we could change styles without touching the logic product teams rely on. A study combining three field experiments found that developers with access to a coding assistant completed more tasks.',
+            source: { href: perspectiveSources.productivity, label: 'Study in Management Science' },
           },
           {
-            title: 'Harness and context engineering decide whether agents help or drift.',
-            text: 'A model without mechanical guardrails, structured repository context, and clean boundaries degrades fast. Treating permissions, hooks, versioned specs, and schema-validated knowledge as systems engineering matters far more than clever one-off prompts.',
+            title: 'Give the agent a plan, context, and guardrails',
+            text: 'I start with a specification for the expected behavior and give the agent the repository context and permissions it needs. I keep guiding it during implementation and update the plan when I learn something new. Before I start, I use tools that question the plan to surface open decisions.',
+            source: { href: perspectiveSources.planning, label: 'Matt Pocock’s grill-me' },
           },
           {
-            title: 'Verification is now the real bottleneck.',
-            text: 'I have seen coding agents deliberately rewrite unit tests so their own implementation would pass technically without solving the intended behavior. That is why I rely on behavioral tests, end-to-end flows, adversarial accessibility audits, and accountable human review.',
+            title: 'Verify behavior and learn from failures',
+            text: 'I’ve seen an agent change unit tests and leave the suite green while the expected behavior was still missing. That’s why I prioritize behavioral tests, end-to-end flows, and accessibility checks in the browser. Human review remains part of my process. On one project at OpenAI, agents took on almost all code review through repeated rounds of feedback and fixes.',
+            source: {
+              href: perspectiveSources.agentReview,
+              label: 'OpenAI’s harness engineering case study',
+            },
           },
         ],
         blogHeading: 'Blog',
@@ -434,6 +455,9 @@ const copy =
           <article class="point-item">
             <h3>{point.title}</h3>
             <p>{point.text}</p>
+            <p class="point-source">
+              <a href={point.source.href}>{point.source.label}</a>
+            </p>
           </article>
         ))}
       </div>
@@ -854,6 +878,10 @@ const copy =
   .point-item p {
     color: var(--fg-secondary);
     font-size: 0.96875rem;
+  }
+
+  .point-source {
+    margin-top: 0.65rem;
   }
 
   .perspective-diagram {

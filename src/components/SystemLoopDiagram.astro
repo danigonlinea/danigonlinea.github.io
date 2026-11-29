@@ -11,27 +11,25 @@ const copy =
   lang === 'es'
     ? {
         s1Title: '1. Definir y acotar',
-        s1Detail: 'Problema · Context engineering · Criterios de aceptación',
-        s2Title: '2. Orquestar ejecución',
-        s2Detail: 'Personas + agentes IA · Harness y permisos · Design tokens',
-        s3Title: '3. Verificar y asumir ownership (el cuello de botella)',
-        s3Detail: 'Tests de comportamiento y E2E · WCAG 2.2 AA · Seguridad',
-        s3Loop: 'FALLO → endurecer harness y restricciones (volver al paso 1)',
-        passLine: 'PASA → Publicado con comportamiento verificado y plan de reversión',
-        capLeft: 'MODELO DE CICLO DE ENTREGA',
-        capRight: 'CONCEPTUAL · NO TELEMETRÍA',
+        s1Detail: 'Problema · Contexto · Criterios de aceptación',
+        s2Title: '2. Orquestar la implementación',
+        s2Detail: 'Personas y agentes · Permisos · Reglas del repositorio',
+        s3Title: '3. Verificar y decidir',
+        s3Detail: 'Pruebas de comportamiento y de accesibilidad · Revisión',
+        s3Loop: 'SI FALLA → revisar el plan, la implementación o las reglas',
+        passLine: 'SI PASA → cambio verificado y listo para entregar',
+        caption: 'CICLO DE ENTREGA CON AGENTES',
       }
     : {
-        s1Title: '1. Define & Constrain',
-        s1Detail: 'Problem framing · Context engineering · Acceptance criteria',
-        s2Title: '2. Orchestrate Execution',
-        s2Detail: 'Humans + AI agents · Harness & guardrails · Design tokens',
-        s3Title: '3. Verify & Own (The Bottleneck)',
-        s3Detail: 'Behavioral & E2E tests · WCAG 2.2 AA · Security',
-        s3Loop: 'FAIL → tighten harness & constraints (loop back to step 1)',
-        passLine: 'PASS → Shipped with verified behavior & rollback path',
-        capLeft: 'DELIVERY LOOP MODEL',
-        capRight: 'CONCEPTUAL · NOT TELEMETRY',
+        s1Title: '1. Define and scope',
+        s1Detail: 'Problem · Context · Acceptance criteria',
+        s2Title: '2. Orchestrate implementation',
+        s2Detail: 'People and agents · Permissions · Repository rules',
+        s3Title: '3. Verify and decide',
+        s3Detail: 'Behavior and accessibility checks · Review',
+        s3Loop: 'FAIL → revisit the plan, implementation, or guardrails',
+        passLine: 'PASS → change verified and ready to ship',
+        caption: 'DELIVERY LOOP WITH AGENTS',
       };
 ---
 
@@ -86,8 +84,7 @@ const copy =
   <p class="pass-line mono">{copy.passLine}</p>
 
   <figcaption id="sys-loop-caption" class="schematic-caption mono">
-    <span>{copy.capLeft}</span>
-    <span>{copy.capRight}</span>
+    {copy.caption}
   </figcaption>
 </figure>
 
@@ -191,10 +188,6 @@ const copy =
   .schematic-caption {
     font-size: var(--text-xs);
     color: var(--fg-muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
     border-top: 1px solid var(--border);
     padding-top: 0.85rem;
   }
