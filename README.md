@@ -15,7 +15,7 @@ Personal engineering platform built with [Astro](https://astro.build/) (strict T
 - `RESEARCH.md` — Evidence-backed research synthesis (13 verified primary sources, 2020–2026).
 - `CONTENT.md` — Verified facts, vault sync log, remaining `TODO(daniel)` queue, confidentiality checklist, voice interview log, and editorial backlog.
 - `AGENTS.md` — Repository operating rules, commands, and definition of done.
-- `docs/adr/` — Architecture Decision Records (`0001`–`0005`).
+- `docs/adr/` — Architecture Decision Records (`0001`–`0006`).
 
 ## Commands
 
@@ -33,6 +33,14 @@ npm test               # Playwright behavioral, reflow (320-1920px), 200% zoom, 
 ## Deployment Config
 
 - GitHub Pages uses GitHub Actions as its source. The workflow in `.github/workflows/ci.yml` runs the verification gates on pull requests and publishes the verified `dist/` artifact on pushes to the default branch.
+
+### Google Analytics 4
+
+1. Create a GA4 property and a Web data stream for `https://danigonlinea.github.io`. Its measurement ID is `G-RPLLFYRWRR`. [Google Analytics setup](https://support.google.com/analytics/answer/14183469).
+2. The repository variable `PUBLIC_GA_MEASUREMENT_ID` enables the integration. Google Tag Manager container `GTM-NTN4KSWH` loads only after the visitor accepts analytics cookies. Configure the container's Google tag to use measurement ID `G-RPLLFYRWRR`, with Google signals and ad personalization disabled. An empty repository variable keeps analytics disabled.
+3. After the approved deployment, open the site, accept analytics cookies, and check **Reports → Realtime** for the visit. The bilingual cookie control also lets visitors revoke consent in the footer.
+
+The pull request workflow uses a dummy ID and Playwright intercepts the Google tag request. To exercise that build locally, run `PUBLIC_GA_MEASUREMENT_ID=G-TEST123456 npm run build` and `PUBLIC_GA_MEASUREMENT_ID=G-TEST123456 npm test`.
 
 ## Launch verification
 

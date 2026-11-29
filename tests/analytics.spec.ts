@@ -1,0 +1,59 @@
+import { expect, test } from '@playwright/test';
+
+const measurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
+
+test('analytics waits for consent, remembers the choice, and stops on withdrawal', async ({
+  page,
+  context,
+}) => {
+  const tagRequests: string[] = [];
+  await page.route('https://www.googletagmanager.com/**', (route) => {
+    tagRequests.push(route.request().url());
+    return route.fulfill({ contentType: 'application/javascript', body: '' });
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const panel = page.getByRole('region', { name: 'Analytics cookies' });
+
+  if (!measurementId) {
+    await expect(panel).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Cookie settings' })).toHaveCount(0);
+    expect(tagRequests).toEqual([]);
+    return;
+  }
+
+  await expect(panel).toBeVisible();
+  expect(tagRequests).toEqual([]);
+  await panel.getByRole('button', { name: 'Reject analytics cookies' }).click();
+  await page.goto('/es');
+  const spanishPanel = page.getByRole('region', { name: 'Cookies de analítica' });
+  await expect(spanishPanel).toBeHidden();
+  expect(tagRequests).toEqual([]);
+
+  const settings = page.getByRole('button', { name: 'Preferencias de cookies' });
+  await settings.focus();
+  await page.keyboard.press('Enter');
+  await expect(spanishPanel.getByText('Cookies de analítica', { exact: true })).toBeFocused();
+  const googleTag = 'https://www.googletagmanager.com/gtm.js?id=GTM-NTN4KSWH';
+  await spanishPanel.getByRole('button', { name: 'Aceptar cookies de analítica' }).click();
+  await expect.poll(() => tagRequests).toEqual([googleTag]);
+  await expect(settings).toBeFocused();
+
+  await page.reload();
+  await expect.poll(() => tagRequests).toEqual([googleTag, googleTag]);
+  await expect(spanishPanel).toBeHidden();
+  const cookieNames = ['_ga', `_ga_${measurementId.slice(2)}`];
+  await context.addCookies(
+    cookieNames.map((name) => ({ name, value: 'test', url: new URL('/', page.url()).href })),
+  );
+  await settings.click();
+  await spanishPanel.getByRole('button', { name: 'Rechazar cookies de analítica' }).click();
+  await expect(settings).toBeFocused();
+  expect(await page.evaluate((id) => Reflect.get(window, `ga-disable-${id}`), measurementId)).toBe(
+    true,
+  );
+  expect(await context.cookies()).toEqual([]);
+  await page.goto('/blog');
+  await expect(panel).toBeHidden();
+  expect(tagRequests).toEqual([googleTag, googleTag]);
+});

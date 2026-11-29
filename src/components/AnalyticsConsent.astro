@@ -1,0 +1,179 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  analyticsId: string;
+  tagManagerId: string;
+  lang: Lang;
+}
+
+const { analyticsId, tagManagerId, lang } = Astro.props;
+const es = lang === 'es';
+---
+
+<section
+  id="analytics-consent"
+  aria-labelledby="analytics-consent-title"
+  data-measurement-id={analyticsId}
+  data-tag-manager-id={tagManagerId}
+  hidden
+>
+  <p id="analytics-consent-title" tabindex="-1">
+    {es ? 'Cookies de analítica' : 'Analytics cookies'}
+  </p>
+  <p>
+    {es
+      ? 'Con tu permiso, Google Analytics usa cookies para medir las visitas y las páginas consultadas. Puedes cambiar tu elección en el pie de página.'
+      : 'With your permission, Google Analytics uses cookies to measure visits and which pages people view. You can change your choice in the footer.'}
+  </p>
+  <p>
+    {es
+      ? 'Las cookies _ga y _ga_* duran hasta 180 días. Guardamos tu elección en este navegador durante 180 días.'
+      : 'The _ga and _ga_* cookies last up to 180 days. Your choice is stored in this browser for 180 days.'}{' '}
+    <a href={`https://policies.google.com/technologies/partner-sites?hl=${lang}`}>
+      {es ? 'Cómo usa Google estos datos' : 'How Google uses this data'}
+    </a>
+  </p>
+  <div class="analytics-actions">
+    <button type="button" data-choice="accept">
+      {es ? 'Aceptar cookies de analítica' : 'Accept analytics cookies'}
+    </button>
+    <button type="button" data-choice="reject">
+      {es ? 'Rechazar cookies de analítica' : 'Reject analytics cookies'}
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.getElementById('analytics-consent');
+    const settings = document.getElementById('cookie-settings');
+    const storageKey = 'dg-analytics-consent';
+    const lifetimeSeconds = 180 * 24 * 60 * 60;
+    const measurementId = panel.dataset.measurementId;
+    const tagManagerId = panel.dataset.tagManagerId;
+    const optOut = `ga-disable-${measurementId}`;
+    let returnFocus;
+    let tagStarted = false;
+
+    function readChoice() {
+      try {
+        const [choice, expiry] = (localStorage.getItem(storageKey) ?? '').split(':');
+        if (Date.now() < Number(expiry) && (choice === 'accept' || choice === 'reject')) {
+          return choice;
+        }
+      } catch {}
+    }
+
+    function applyChoice(choice) {
+      panel.hidden = Boolean(choice);
+      if (choice !== 'accept') {
+        window[optOut] = true;
+        for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
+          document.cookie = `${name}=; Max-Age=0; Path=/`;
+        }
+        return;
+      }
+
+      // A fresh page starts a new client session after consent has been withdrawn.
+      if (tagStarted && window[optOut]) {
+        window.location.reload();
+        return;
+      }
+      if (tagStarted) return;
+
+      window[optOut] = false;
+      tagStarted = true;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        // Preserve the command format used by Google's gtag snippet.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtm.js?id=${tagManagerId}`;
+      document.head.append(tag);
+    }
+
+    settings.hidden = false;
+    settings.addEventListener('click', () => {
+      returnFocus = settings;
+      panel.hidden = false;
+      document.getElementById('analytics-consent-title').focus();
+    });
+
+    for (const button of panel.querySelectorAll('button[data-choice]')) {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.choice;
+        try {
+          localStorage.setItem(storageKey, `${choice}:${Date.now() + lifetimeSeconds * 1000}`);
+        } catch {}
+        applyChoice(choice);
+        (returnFocus ?? document.getElementById('main')).focus();
+        returnFocus = undefined;
+      });
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === storageKey || event.key === null) applyChoice(readChoice());
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) applyChoice(readChoice());
+    });
+    applyChoice(readChoice());
+  });
+</script>
+
+<style>
+  section {
+    padding: 1rem var(--pad-x);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-panel);
+  }
+
+  p {
+    max-width: 70ch;
+    margin: 0 0 0.5rem;
+    color: var(--fg-secondary);
+    font-size: var(--text-sm);
+  }
+
+  #analytics-consent-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .analytics-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin-top: 0.75rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--bg-hover);
+  }
+</style>
