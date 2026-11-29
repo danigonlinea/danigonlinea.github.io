@@ -41,7 +41,7 @@ export const UI = {
     supportingLine:
       'Building systems that enable people, teams, and AI agents to deliver better software.',
     defaultDescription:
-      'Daniel González — Senior Frontend Engineer at Docplanner (Spain). Online CV, selected engineering work, and blog on frontend architecture, design systems, harness and context engineering, WCAG 2.2 AA accessibility, and technical project leadership.',
+      'Daniel González — Senior Frontend Engineer (TypeScript, React, Design Systems, Frontend Architecture, Web Performance & WCAG 2.2 AA). Remote EU (CET), English & Spanish. Online CV, RFCs/ADRs, harness & context engineering, and cross-team technical leadership.',
     location: 'Spain',
     navAriaLabel: 'Primary',
     nav: [
@@ -97,7 +97,7 @@ export const UI = {
     supportingLine:
       'Diseñando sistemas que permiten a personas, equipos y agentes de IA entregar mejor software.',
     defaultDescription:
-      'Daniel González — Senior Frontend Engineer en Docplanner (España). Currículum online, proyectos destacados y blog sobre arquitectura frontend, sistemas de diseño, harness y context engineering, accesibilidad WCAG 2.2 AA y gestión técnica de proyectos.',
+      'Daniel González — Senior Frontend Engineer (TypeScript, React, Sistemas de Diseño, Arquitectura Frontend, Rendimiento Web y WCAG 2.2 AA). Remoto UE (CET), inglés y español. Currículum online, RFCs/ADRs, harness y context engineering y liderazgo técnico entre equipos.',
     location: 'España',
     navAriaLabel: 'Navegación principal',
     nav: [

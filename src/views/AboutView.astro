@@ -16,48 +16,48 @@ const copy =
     ? {
         title: 'Sobre mí',
         description:
-          'Sobre Daniel González — Ingeniero de software (Senior Frontend Engineer en Docplanner, España) enfocado en arquitectura frontend, sistemas de diseño, harness y context engineering, WCAG 2.2 AA y liderazgo técnico.',
+          'Sobre Daniel González — Senior Frontend Engineer (TypeScript, React, Sistemas de Diseño, Rendimiento Web, WCAG 2.2 AA). Remoto UE (CET). Arquitectura frontend multi-equipo, RFCs/ADRs y liderazgo técnico.',
         heading: 'Sobre mí',
-        lead: 'Soy Daniel González, ingeniero de software residente en España y actualmente Senior Frontend Engineer en Docplanner. Mi trabajo se centra en construir sistemas que permiten a personas, equipos y agentes de IA entregar mejor software.',
-        bgHeading: 'Trayectoria y alcance',
+        lead: 'Soy Daniel González, ingeniero de software residente en España (UE / CET) y actualmente Senior Frontend Engineer en Docplanner. Trabajo en plataformas frontend, sistemas de diseño y flujos verificables que multiplican la autonomía de múltiples equipos.',
+        bgHeading: 'Trayectoria y forma de operar',
         p1Before: 'Como miembro core del equipo del sistema de diseño ',
         p1Strong: 'Watson',
         p1After:
-          ' en Docplanner, trabajo en arquitectura frontend, librerías de componentes React, accesibilidad WCAG 2.2 AA, experiencia de desarrollo y automatización CI/CD en GitHub Actions.',
+          ' en Docplanner, trabajo en arquitectura frontend con TypeScript y React, librerías de componentes, rendimiento web, accesibilidad WCAG 2.2 AA, experiencia de desarrollo (DevEx) y automatización CI/CD en GitHub Actions.',
         p2Before:
-          'Un hito formativo fue nuestra decisión en 2022 de desacoplar los estilos de la lógica de componentes mediante una arquitectura de tokens en tres capas —',
+          'Un hito formativo fue nuestra decisión en 2022 de desacoplar los estilos de la lógica de componentes mediante una arquitectura de tokens en tres capas (',
         p2Strong: 'tokens core, semánticos y de componente',
         p2After:
-          '— que permitió a los equipos iterar y escalar sin mezclar decisiones visuales con comportamiento.',
-        p3Before: 'Mi dirección profesional apunta hacia ',
+          '), que permitió a los equipos de producto iterar y escalar sin mezclar decisiones visuales con comportamiento.',
+        p3Before: 'Mi trayectoria como contribuidor individual (IC) apunta hacia ',
         p3Strong: 'Staff Engineering',
         p3After:
-          '. No me atribuyo el título antes de tiempo; trabajo hacia ese nivel ampliando el impacto más allá de tareas individuales: escribiendo propuestas técnicas claras con líneas base y trade-offs, planificando roadmaps y objetivos, facilitando sesiones de sincronización y brainstorming entre equipos, endureciendo el harness y el context engineering de flujos con IA y auditando con rigor nuestras puertas de verificación.',
+          '. No me atribuyo el título antes de tiempo; opero cada día hacia ese estándar: prevenir problemas de raíz en lugar de apagar incendios, habilitar a múltiples equipos con recomendaciones técnicas razonadas y propuestas escritas (RFCs/ADRs) en lugar de imponer decisiones, mantener visibilidad proactiva hacia stakeholders y elevar la barra de calidad mediante revisiones de código, documentación, pairing y sesiones técnicas.',
         principlesHeading: 'Principios duraderos de ingeniería',
         principles: [
           {
-            strong: 'Entender el problema antes de construir:',
-            text: ' aclarar restricciones, líneas base y compromisos por escrito antes de programar o delegar en agentes.',
+            strong: 'Prevenir problemas en vez de apagar incendios:',
+            text: ' invertir en arquitectura desacoplada, puertas deterministas de CI, pruebas de comportamiento/E2E y auditorías adversariales para detectar fallos antes de producción.',
           },
           {
-            strong: 'Hacer explícitas las decisiones:',
-            text: ' documentar arquitectura, fronteras de tokens, propuestas y alternativas para que los equipos no reconstruyan el contexto desde cero.',
+            strong: 'Recomendaciones razonadas y decisiones explícitas:',
+            text: ' escribir propuestas técnicas, ADRs y alternativas con costes y compromisos para alinear a equipos distribuidos en remoto sin depender de reuniones interminables.',
+          },
+          {
+            strong: 'Excelencia en producción como línea base:',
+            text: ' tratar la fiabilidad, el rendimiento web (Core Web Vitals) y la accesibilidad WCAG 2.2 AA como contratos de ingeniería, nunca como retoques finales.',
           },
           {
             strong: 'Diseñar el harness y el contexto como sistemas:',
-            text: ' preferir guardarraíles mecánicos (permisos, hooks, esquemas, puertas CI) frente a recordatorios frágiles en prosa.',
+            text: ' preferir guardarraíles mecánicos (permisos, hooks, esquemas, puertas CI) frente a recordatorios frágiles en prosa al trabajar con agentes de IA.',
           },
           {
-            strong: 'Reducir la complejidad:',
-            text: ' eliminar pasos manuales innecesarios y desacoplar responsabilidades antes de añadir más capas de automatización.',
+            strong: 'Visibilidad proactiva y foco en resultados:',
+            text: ' definir qué significa «éxito» con métricas antes de ejecutar, compartir riesgos y dependencias a tiempo y reducir la complejidad antes de automatizar.',
           },
           {
-            strong: 'Verificar comportamiento real:',
-            text: ' apoyarse en tests de comportamiento, suites E2E y auditorías adversariales de accesibilidad en lugar de checks frágiles que ocultan regresiones.',
-          },
-          {
-            strong: 'Habilitar a otros y asumir responsabilidad:',
-            text: ' medir el impacto por la fiabilidad con la que entrega todo el equipo y la claridad de la colaboración entre áreas, no por volumen individual de código.',
+            strong: 'Habilitar a otros en lugar de ser un cuello de botella:',
+            text: ' medir el impacto por la autonomía y fiabilidad con la que entregan varios equipos, apoyándome en documentación clara, code reviews, pairing y colaboración directa con Diseño y Producto.',
           },
         ],
         railAria: 'Datos del perfil y contacto',
@@ -65,63 +65,63 @@ const copy =
         facts: {
           roleLabel: 'ROL ACTUAL',
           roleValue: `${SITE.role}, ${SITE.company}`,
-          teamLabel: 'EQUIPO',
-          teamValue: 'Miembro core de Watson Design System',
-          focusLabel: 'ÁREAS DE ENFOQUE',
+          stackLabel: 'STACK PRINCIPAL',
+          stackValue: 'TypeScript · React · Astro · Playwright · GitHub Actions · WCAG 2.2 AA',
+          focusLabel: 'ALCANCE Y FORTALEZAS',
           focusValue:
-            'Arquitectura Frontend · Sistemas de Diseño · Harness y Context Engineering · WCAG 2.2 AA · Gestión Técnica de Proyectos · Automatización CI/CD',
-          locationLabel: 'UBICACIÓN',
-          locationValue: t.location,
+            'Arquitectura Frontend · Sistemas de Diseño · Rendimiento Web · RFCs y ADRs · DevEx y CI/CD · Harness y Context Engineering · Liderazgo Técnico Multi-equipo',
+          locationLabel: 'UBICACIÓN Y MODALIDAD',
+          locationValue: `${t.location} · Remoto UE (CET) · Inglés y Español`,
         },
         contactHeading: 'CONTACTO Y PERFILES',
         contactNote:
-          'La mejor vía de contacto para conversar sobre arquitectura frontend, sistemas de diseño, harness engineering o liderazgo técnico es LinkedIn, GitHub o X.',
+          'Abierto a conversar por LinkedIn, GitHub o X sobre arquitectura frontend, sistemas de diseño, excelencia en producción, harness engineering o roles remotos Senior+ / Staff en Europa.',
       }
     : {
         title: 'About',
         description:
-          'About Daniel González — Software Engineer (Senior Frontend Engineer at Docplanner, Spain) focused on frontend architecture, design systems, harness and context engineering, WCAG 2.2 AA accessibility, and technical leadership.',
+          'About Daniel González — Senior Frontend Engineer (TypeScript, React, Design Systems, Web Performance, WCAG 2.2 AA). Remote EU (CET). Multi-team frontend architecture, RFCs/ADRs, and technical leadership.',
         heading: 'About',
-        lead: 'I am Daniel González, a Software Engineer based in Spain, currently working as a Senior Frontend Engineer at Docplanner. My work focuses on building systems that enable people, teams, and AI agents to deliver better software.',
-        bgHeading: 'Background & scope',
+        lead: 'I am Daniel González, a Software Engineer based in Spain (EU / CET) and currently a Senior Frontend Engineer at Docplanner. I build frontend platforms, design systems, and verifiable workflows that multiply the autonomy of multiple teams.',
+        bgHeading: 'Background & how I operate',
         p1Before: "As a core member of Docplanner's ",
         p1Strong: 'Watson',
         p1After:
-          ' design system team, I work across frontend architecture, React component libraries, WCAG 2.2 AA accessibility, developer experience, and GitHub Actions CI/CD automation.',
+          ' design system team, I work across TypeScript and React frontend architecture, component libraries, web performance, WCAG 2.2 AA accessibility, developer experience (DevEx), and GitHub Actions CI/CD automation.',
         p2Before:
-          'A formative milestone was our 2022 decision to decouple component styling from component logic through a three-tier token architecture—',
+          'A formative milestone was our 2022 decision to decouple component styling from component logic through a three-tier token architecture (',
         p2Strong: 'core, semantic, and component tokens',
         p2After:
-          '—allowing teams to iterate and scale without entangling visual styling and behavioral code.',
-        p3Before: 'My career goal is growing toward ',
+          '), allowing product teams to iterate and scale without entangling visual styling and behavioral code.',
+        p3Before: 'My individual-contributor (IC) trajectory is focused on ',
         p3Strong: 'Staff Engineering',
         p3After:
-          '. I do not claim the title ahead of time; I work toward that bar by expanding impact beyond individual tickets: putting technical proposals in writing with explicit baselines and trade-offs, planning roadmaps and quarterly objectives, facilitating cross-team sync meetings and brainstormings, hardening AI harness and context engineering workflows, and auditing verification gates adversarially.',
+          '. I do not claim the title ahead of time; I operate toward that bar every day: preventing problems systematically instead of firefighting, enabling multiple teams through reasoned written recommendations (RFCs/ADRs) rather than dictating decisions, keeping stakeholders transparently updated, and raising shared standards through code reviews, documentation, pairing, and technical sessions.',
         principlesHeading: 'Durable engineering principles',
         principles: [
           {
-            strong: 'Understand the problem before building:',
-            text: ' clarify constraints, baselines, and trade-offs in writing before coding or delegating to agents.',
+            strong: 'Prevent problems instead of firefighting:',
+            text: ' invest in decoupled architecture, deterministic CI gates, behavioral/E2E tests, and adversarial audits so regressions stop before production.',
           },
           {
-            strong: 'Make decisions explicit:',
-            text: ' document architecture, token boundaries, proposals, and alternatives so teams do not rediscover context from scratch.',
+            strong: 'Reasoned recommendations & explicit decisions:',
+            text: ' write technical proposals, ADRs, and options docs with costs and trade-offs so distributed remote teams align asynchronously without endless meetings.',
+          },
+          {
+            strong: 'Production excellence as baseline craft:',
+            text: ' treat reliability, web performance (Core Web Vitals), and WCAG 2.2 AA accessibility as enforceable contracts, never optional polish.',
           },
           {
             strong: 'Engineer the harness and context like systems:',
-            text: ' prefer mechanical guardrails (permissions, hooks, schemas, CI gates) over fragile prose reminders.',
+            text: ' prefer mechanical guardrails (permissions, hooks, schemas, CI gates) over fragile prose reminders when working with AI coding agents.',
           },
           {
-            strong: 'Reduce complexity:',
-            text: ' delete unnecessary manual steps and decouple concerns before layering automation on top.',
+            strong: 'Proactive visibility & outcome focus:',
+            text: ' define measurable success criteria before building, surface risks and dependencies early, and simplify workflows before automating them.',
           },
           {
-            strong: 'Verify real behavior:',
-            text: ' rely on behavioral tests, E2E suites, and adversarial accessibility audits rather than brittle checks that mask regressions.',
-          },
-          {
-            strong: 'Enable others and take responsibility:',
-            text: ' measure impact by how reliably teams ship and align across boundaries, not by solo code volume.',
+            strong: 'Enable teams instead of becoming a bottleneck:',
+            text: ' measure impact by how reliably multiple teams ship—multiplying peers through clear documentation, thorough reviews, pairing, and close Design/Product partnership.',
           },
         ],
         railAria: 'Profile facts and contact',
@@ -129,17 +129,17 @@ const copy =
         facts: {
           roleLabel: 'CURRENT ROLE',
           roleValue: `${SITE.role}, ${SITE.company}`,
-          teamLabel: 'TEAM',
-          teamValue: 'Watson Design System core member',
-          focusLabel: 'FOCUS AREAS',
+          stackLabel: 'CORE STACK',
+          stackValue: 'TypeScript · React · Astro · Playwright · GitHub Actions · WCAG 2.2 AA',
+          focusLabel: 'SCOPE & STRENGTHS',
           focusValue:
-            'Frontend Architecture · Design Systems · Harness & Context Engineering · WCAG 2.2 AA · Technical Project Management · CI/CD Automation',
-          locationLabel: 'LOCATION',
-          locationValue: t.location,
+            'Frontend Architecture · Design Systems · Web Performance · RFCs & ADRs · DevEx & CI/CD · Harness & Context Engineering · Cross-Team Technical Leadership',
+          locationLabel: 'LOCATION & MODE',
+          locationValue: `${t.location} · Remote EU (CET) · English & Spanish`,
         },
         contactHeading: 'CONTACT & PROFILES',
         contactNote:
-          'Best reached via LinkedIn, GitHub, or X for engineering discussions, architecture conversations, or opportunities.',
+          'Best reached via LinkedIn, GitHub, or X for discussions on frontend architecture, design systems, production excellence, harness engineering, or remote Senior+ / Staff roles in Europe.',
       };
 ---
 
@@ -191,8 +191,8 @@ const copy =
               <dd>{copy.facts.roleValue}</dd>
             </div>
             <div>
-              <dt class="mono">{copy.facts.teamLabel}</dt>
-              <dd>{copy.facts.teamValue}</dd>
+              <dt class="mono">{copy.facts.stackLabel}</dt>
+              <dd>{copy.facts.stackValue}</dd>
             </div>
             <div>
               <dt class="mono">{copy.facts.focusLabel}</dt>
