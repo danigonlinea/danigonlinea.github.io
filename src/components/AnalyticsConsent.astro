@@ -23,23 +23,31 @@ const es = lang === 'es';
   </p>
   <p>
     {es
-      ? 'Con tu permiso, Google Analytics usa cookies para medir las visitas y las páginas consultadas. Puedes cambiar tu elección en el pie de página.'
-      : 'With your permission, Google Analytics uses cookies to measure visits and which pages people view. You can change your choice in the footer.'}
+      ? 'Google Analytics usa cookies para medir las visitas y las páginas consultadas.'
+      : 'Google Analytics uses cookies to measure visits and page views.'}
   </p>
   <p>
     {es
-      ? 'Las cookies _ga y _ga_* duran hasta 180 días. Guardamos tu elección en este navegador durante 180 días.'
-      : 'The _ga and _ga_* cookies last up to 180 days. Your choice is stored in this browser for 180 days.'}{' '}
+      ? 'Las cookies y tu elección duran hasta 180 días. Puedes cambiarla en el pie de página.'
+      : 'Cookies and your choice last up to 180 days. Change your choice in the footer.'}{' '}
     <a href={`https://policies.google.com/technologies/partner-sites?hl=${lang}`}>
       {es ? 'Cómo usa Google estos datos' : 'How Google uses this data'}
     </a>
   </p>
   <div class="analytics-actions">
-    <button type="button" data-choice="accept">
-      {es ? 'Aceptar cookies de analítica' : 'Accept analytics cookies'}
+    <button
+      type="button"
+      data-choice="accept"
+      aria-label={es ? 'Aceptar cookies de analítica' : 'Accept analytics cookies'}
+    >
+      {es ? 'Aceptar' : 'Accept'}
     </button>
-    <button type="button" data-choice="reject">
-      {es ? 'Rechazar cookies de analítica' : 'Reject analytics cookies'}
+    <button
+      type="button"
+      data-choice="reject"
+      aria-label={es ? 'Rechazar cookies de analítica' : 'Reject analytics cookies'}
+    >
+      {es ? 'Rechazar' : 'Reject'}
     </button>
   </div>
 </section>
@@ -126,7 +134,7 @@ const es = lang === 'es';
           localStorage.setItem(storageKey, `${choice}:${Date.now() + lifetimeSeconds * 1000}`);
         } catch {}
         applyChoice(choice);
-        (returnFocus ?? document.getElementById('main')).focus();
+        (returnFocus ?? document.getElementById('main')).focus({ preventScroll: !returnFocus });
         returnFocus = undefined;
       });
     }
@@ -143,16 +151,35 @@ const es = lang === 'es';
 
 <style>
   section {
-    padding: 1rem var(--pad-x);
-    border-bottom: 1px solid var(--border);
+    --consent-right: max(1rem, env(safe-area-inset-right));
+    --consent-left: max(1rem, env(safe-area-inset-left));
+    --consent-bottom: max(1rem, env(safe-area-inset-bottom));
+
+    position: fixed;
+    right: var(--consent-right);
+    bottom: var(--consent-bottom);
+    z-index: 60;
+    width: 22rem;
+    max-width: calc(100% - var(--consent-left) - var(--consent-right));
+    max-height: calc(100dvh - var(--consent-bottom) - 1rem);
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
     background: var(--bg-panel);
   }
 
+  /* Keep site controls visible when visitors tab past the floating panel. */
+  :global(.site-frame:has(:focus-visible)) ~ section:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   p {
-    max-width: 70ch;
     margin: 0 0 0.5rem;
     color: var(--fg-secondary);
     font-size: var(--text-sm);
+    line-height: 1.5;
   }
 
   #analytics-consent-title {
@@ -163,9 +190,8 @@ const es = lang === 'es';
 
   .analytics-actions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
-    max-width: 32rem;
     margin-top: 0.75rem;
   }
 
@@ -179,6 +205,7 @@ const es = lang === 'es';
     color: var(--fg);
     font: inherit;
     font-size: var(--text-sm);
+    overflow-wrap: anywhere;
     cursor: pointer;
   }
 
