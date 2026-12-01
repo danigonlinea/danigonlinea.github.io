@@ -37,6 +37,25 @@ test('analytics waits for consent, remembers the choice, and stops on withdrawal
   const googleTag = 'https://www.googletagmanager.com/gtm.js?id=GTM-NTN4KSWH';
   await spanishPanel.getByRole('button', { name: 'Aceptar cookies de analítica' }).click();
   await expect.poll(() => tagRequests).toEqual([googleTag]);
+  const dataLayer: unknown = await page.evaluate(() => Reflect.get(window, 'dataLayer'));
+  expect(dataLayer).toEqual([
+    expect.objectContaining({ 0: 'consent', 1: 'default' }),
+    expect.objectContaining({
+      0: 'consent',
+      1: 'update',
+      2: { analytics_storage: 'granted' },
+    }),
+    expect.objectContaining({
+      0: 'set',
+      1: {
+        cookie_expires: 180 * 24 * 60 * 60,
+        cookie_update: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      },
+    }),
+    { 'gtm.start': expect.any(Number), event: 'gtm.js' },
+  ]);
   await expect(settings).toBeFocused();
 
   await page.reload();

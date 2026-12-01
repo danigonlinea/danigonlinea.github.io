@@ -70,7 +70,9 @@ const es = lang === 'es';
       if (choice !== 'accept') {
         window[optOut] = true;
         for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
-          document.cookie = `${name}=; Max-Age=0; Path=/`;
+          const expired = `${name}=; Max-Age=0; Path=/`;
+          document.cookie = expired;
+          document.cookie = `${expired}; Domain=${window.location.hostname}`;
         }
         return;
       }
@@ -97,6 +99,13 @@ const es = lang === 'es';
         ad_personalization: 'denied',
       });
       gtag('consent', 'update', { analytics_storage: 'granted' });
+      gtag('set', {
+        cookie_expires: lifetimeSeconds,
+        cookie_update: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       const tag = document.createElement('script');
       tag.async = true;
       tag.src = `https://www.googletagmanager.com/gtm.js?id=${tagManagerId}`;
