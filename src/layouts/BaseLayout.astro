@@ -144,7 +144,6 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <div class="site-frame">
       <SiteHeader currentPath={normalizedPath} lang={lang} />
       <main id="main" class="site-main" tabindex="-1">
-        {analyticsId && <AnalyticsConsent {analyticsId} {tagManagerId} {lang} />}
         <slot />
       </main>
       <SiteFooter lang={lang}>
@@ -155,6 +154,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
         )}
       </SiteFooter>
     </div>
+    {analyticsId && <AnalyticsConsent {analyticsId} {tagManagerId} {lang} />}
 
     <!-- Theme toggle, homepage back/forward scroll restoration, and anchor focus management -->
     <script is:inline>
