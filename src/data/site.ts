@@ -27,8 +27,7 @@ export const SITE = {
   location: 'Spain',
   locale: 'en_US',
   lang: 'en' as Lang,
-  // Set public email once Daniel confirms his preferred public address in CONTENT.md
-  publicEmail: null as string | null,
+  publicEmail: 'danigonlinea@gmail.com',
 } as const;
 
 export const SOCIAL_LINKS: SocialLink[] = [
