@@ -32,7 +32,7 @@ npm test               # Playwright behavioral, reflow (320-1920px), 200% zoom, 
 
 ## Deployment Config
 
-- GitHub Pages uses GitHub Actions as its source. The workflow in `.github/workflows/ci.yml` runs the verification gates on pull requests and publishes the verified `dist/` artifact on pushes to the default branch.
+- GitHub Pages uses GitHub Actions as its source. The workflow in `.github/workflows/ci.yml` runs the verification gates on pull requests and publishes the verified `dist/` artifact on pushes to the default branch. After publishing, it verifies that every sitemap URL returns HTTP 200 directly and declares itself as canonical.
 
 ### Google Analytics 4
 

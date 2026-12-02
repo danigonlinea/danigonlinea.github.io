@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../data/site';
-import { getAltLang, getLocalizedPath, UI, type Lang } from '../i18n/ui';
+import { getAltLang, getLocalizedPath, normalizePath, UI, type Lang } from '../i18n/ui';
 
 interface Props {
   currentPath: string;
@@ -9,7 +9,8 @@ interface Props {
 
 const { currentPath, lang = 'en' } = Astro.props;
 const t = UI[lang];
-const homeHref = lang === 'en' ? '/' : '/es';
+const homeHref = getLocalizedPath('/', lang);
+const isHome = currentPath === normalizePath(homeHref);
 const altLang = getAltLang(lang);
 const altHref = getLocalizedPath(currentPath, altLang);
 
@@ -26,8 +27,8 @@ function isCurrent(href: string): boolean {
     return currentPath.startsWith('/work/') || currentPath.startsWith('/es/work/');
   }
   if (href.includes('#')) return false;
-  if (href === '/' || href === '/es') return currentPath === href;
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  const path = normalizePath(href);
+  return currentPath === path || currentPath.startsWith(`${path}/`);
 }
 ---
 
@@ -36,8 +37,8 @@ function isCurrent(href: string): boolean {
     <a
       class="brand"
       href={homeHref}
-      aria-current={currentPath === homeHref ? 'page' : undefined}
-      data-home-brand={currentPath === homeHref ? '' : undefined}
+      aria-current={isHome ? 'page' : undefined}
+      data-home-brand={isHome ? '' : undefined}
     >
       <span class="brand-mark" aria-hidden="true"></span>
       <span>{SITE.name}</span>
@@ -66,6 +67,7 @@ function isCurrent(href: string): boolean {
         type="button"
         class="control-btn theme-toggle"
         id="theme-toggle"
+        hidden
         aria-label={t.theme.toLightAria}
         data-label-light={t.theme.lightLabel}
         data-label-dark={t.theme.darkLabel}
@@ -285,6 +287,10 @@ function isCurrent(href: string): boolean {
       min-width: 2.5rem;
       padding: 0.45rem 0.7rem;
     }
+  }
+
+  .theme-toggle[hidden] {
+    display: none;
   }
 
   .control-btn:hover {

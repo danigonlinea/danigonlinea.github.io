@@ -12,7 +12,7 @@ interface Props {
 const { entry, lang } = Astro.props;
 const t = UI[lang];
 const prefix = lang === 'en' ? '' : '/es';
-const workAnchor = lang === 'en' ? '/#work' : '/es#work';
+const workAnchor = lang === 'en' ? '/#work' : '/es/#work';
 const slug = stripLangFromId(entry.id);
 const { Content } = await render(entry);
 
@@ -50,7 +50,7 @@ const articleJsonLd = {
     url: SITE.url,
   },
   inLanguage: lang,
-  url: new URL(`${prefix}/work/${slug}`, SITE.url).toString(),
+  url: new URL(`${prefix}/work/${slug}/`, SITE.url).toString(),
 };
 ---
 
@@ -108,7 +108,7 @@ const articleJsonLd = {
 
     <nav class="case-footer" aria-label={copy.navAria}>
       <a href={workAnchor}>{copy.allWork}</a>
-      <a href={`${prefix}/blog`}>{copy.readBlog}</a>
+      <a href={`${prefix}/blog/`}>{copy.readBlog}</a>
     </nav>
   </article>
 </BaseLayout>
