@@ -6,10 +6,10 @@ Daniel requested Google Analytics to understand site traffic. The site is a stat
 
 ## Decision
 
-Use GTM container `GTM-NTN4KSWH` with GA4 measurement ID `G-RPLLFYRWRR` in basic consent mode. Astro includes the bilingual choice only in production builds with a measurement ID. The browser loads the GTM container only after acceptance. Both choices have the same prominence, expire after 180 days, and can be changed from the footer. Withdrawal disables GA collection and deletes its cookies on this host. Keep advertising consent and Google signals off.
+Load Google Analytics 4 directly via `gtag.js` using measurement ID `G-RPLLFYRWRR` in production builds (omitted in local development and builds without `PUBLIC_GA_MEASUREMENT_ID`). Tracking starts immediately on page load in `<head>` for new and accepting visitors, while keeping the bilingual cookie panel and footer control visible so visitors can opt out at any time. Both choices have the same prominence, expire after 180 days, and can be changed from the footer. Rejection disables GA collection (`ga-disable-*`), prevents `gtag.js` from loading on subsequent visits, and deletes GA cookies on this host. Keep Google signals and ad personalization disabled.
 
 ## Consequences
 
-GA4 reports reflect consenting browsers. Local development and production builds without a measurement ID omit the consent control. This supersedes ADR 0001's assumption that the site would never include third-party tracking. Self-hosted fonts still require no requests to Google.
+GA4 receives page views from the first visit without requiring a prior modal click, and Google's tag verifier can detect `gtag.js` directly. Because analytics cookies are set before explicit opt-in, this operates as opt-out rather than strict EU/AEPD opt-in; revisiting strict opt-in or Advanced Consent Mode (`analytics_storage: 'denied'` by default) remains a single-component change. Self-hosted fonts still require no requests to Google.
 
 See the [Google consent mode documentation](https://developers.google.com/tag-platform/security/concepts/consent-mode) and the [AEPD cookie guide](https://www.aepd.es/guias/guia-cookies.pdf).

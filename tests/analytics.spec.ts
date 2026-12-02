@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const measurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
 
-test('analytics waits for consent, remembers the choice, and stops on withdrawal', async ({
+test('analytics tracks on entry, remembers choices, and stops on rejection', async ({
   page,
   context,
 }) => {
@@ -22,46 +22,51 @@ test('analytics waits for consent, remembers the choice, and stops on withdrawal
     return;
   }
 
+  const googleTag = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
   await expect(panel).toBeVisible();
-  expect(tagRequests).toEqual([]);
-  await panel.getByRole('button', { name: 'Reject analytics cookies' }).click();
-  await page.goto('/es');
-  const spanishPanel = page.getByRole('region', { name: 'Cookies de analítica' });
-  await expect(spanishPanel).toBeHidden();
-  expect(tagRequests).toEqual([]);
-
-  const settings = page.getByRole('button', { name: 'Preferencias de cookies' });
-  await settings.focus();
-  await page.keyboard.press('Enter');
-  await expect(spanishPanel.getByText('Cookies de analítica', { exact: true })).toBeFocused();
-  const googleTag = 'https://www.googletagmanager.com/gtm.js?id=GTM-NTN4KSWH';
-  await spanishPanel.getByRole('button', { name: 'Aceptar cookies de analítica' }).click();
   await expect.poll(() => tagRequests).toEqual([googleTag]);
   const dataLayer: unknown = await page.evaluate(() => Reflect.get(window, 'dataLayer'));
   expect(dataLayer).toEqual([
-    expect.objectContaining({ 0: 'consent', 1: 'default' }),
+    expect.objectContaining({ 0: 'js', 1: expect.any(Date) }),
     expect.objectContaining({
-      0: 'consent',
-      1: 'update',
-      2: { analytics_storage: 'granted' },
-    }),
-    expect.objectContaining({
-      0: 'set',
-      1: {
+      0: 'config',
+      1: measurementId,
+      2: {
         cookie_expires: 180 * 24 * 60 * 60,
         cookie_update: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
       },
     }),
-    { 'gtm.start': expect.any(Number), event: 'gtm.js' },
   ]);
+
+  const cookieNames = ['_ga', `_ga_${measurementId.slice(2)}`];
+  await context.addCookies(
+    cookieNames.map((name) => ({ name, value: 'test', url: new URL('/', page.url()).href })),
+  );
+  await panel.getByRole('button', { name: 'Reject analytics cookies' }).click();
+  expect(await page.evaluate((id) => Reflect.get(window, `ga-disable-${id}`), measurementId)).toBe(
+    true,
+  );
+  expect(await context.cookies()).toEqual([]);
+
+  await page.goto('/es');
+  const spanishPanel = page.getByRole('region', { name: 'Cookies de analítica' });
+  await expect(spanishPanel).toBeHidden();
+  expect(tagRequests).toEqual([googleTag]);
+
+  const settings = page.getByRole('button', { name: 'Preferencias de cookies' });
+  await settings.focus();
+  await page.keyboard.press('Enter');
+  await expect(spanishPanel.getByText('Cookies de analítica', { exact: true })).toBeFocused();
+  await spanishPanel.getByRole('button', { name: 'Aceptar cookies de analítica' }).click();
+  await expect.poll(() => tagRequests).toEqual([googleTag, googleTag]);
   await expect(settings).toBeFocused();
 
   await page.reload();
-  await expect.poll(() => tagRequests).toEqual([googleTag, googleTag]);
+  await expect.poll(() => tagRequests).toEqual([googleTag, googleTag, googleTag]);
   await expect(spanishPanel).toBeHidden();
-  const cookieNames = ['_ga', `_ga_${measurementId.slice(2)}`];
+
   await context.addCookies(
     cookieNames.map((name) => ({ name, value: 'test', url: new URL('/', page.url()).href })),
   );
@@ -74,5 +79,5 @@ test('analytics waits for consent, remembers the choice, and stops on withdrawal
   expect(await context.cookies()).toEqual([]);
   await page.goto('/blog');
   await expect(panel).toBeHidden();
-  expect(tagRequests).toEqual([googleTag, googleTag]);
+  expect(tagRequests).toEqual([googleTag, googleTag, googleTag]);
 });

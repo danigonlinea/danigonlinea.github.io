@@ -3,11 +3,10 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   analyticsId: string;
-  tagManagerId: string;
   lang: Lang;
 }
 
-const { analyticsId, tagManagerId, lang } = Astro.props;
+const { analyticsId, lang } = Astro.props;
 const es = lang === 'es';
 ---
 
@@ -15,7 +14,6 @@ const es = lang === 'es';
   id="analytics-consent"
   aria-labelledby="analytics-consent-title"
   data-measurement-id={analyticsId}
-  data-tag-manager-id={tagManagerId}
   hidden
 >
   <p id="analytics-consent-title" tabindex="-1">
@@ -59,10 +57,8 @@ const es = lang === 'es';
     const storageKey = 'dg-analytics-consent';
     const lifetimeSeconds = 180 * 24 * 60 * 60;
     const measurementId = panel.dataset.measurementId;
-    const tagManagerId = panel.dataset.tagManagerId;
     const optOut = `ga-disable-${measurementId}`;
     let returnFocus;
-    let tagStarted = false;
 
     function readChoice() {
       try {
@@ -73,9 +69,38 @@ const es = lang === 'es';
       } catch {}
     }
 
+    function startAnalytics() {
+      // A fresh page starts a new client session after consent has been withdrawn.
+      if (window.__dgAnalyticsStarted && window[optOut]) {
+        window.location.reload();
+        return;
+      }
+      if (window.__dgAnalyticsStarted) return;
+
+      window[optOut] = false;
+      window.__dgAnalyticsStarted = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        // Preserve the command format used by Google's gtag snippet.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId, {
+        cookie_expires: lifetimeSeconds,
+        cookie_update: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+      document.head.append(tag);
+    }
+
     function applyChoice(choice) {
       panel.hidden = Boolean(choice);
-      if (choice !== 'accept') {
+      if (choice === 'reject') {
         window[optOut] = true;
         for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
           const expired = `${name}=; Max-Age=0; Path=/`;
@@ -85,39 +110,7 @@ const es = lang === 'es';
         return;
       }
 
-      // A fresh page starts a new client session after consent has been withdrawn.
-      if (tagStarted && window[optOut]) {
-        window.location.reload();
-        return;
-      }
-      if (tagStarted) return;
-
-      window[optOut] = false;
-      tagStarted = true;
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        // Preserve the command format used by Google's gtag snippet.
-        // eslint-disable-next-line prefer-rest-params
-        window.dataLayer.push(arguments);
-      }
-      gtag('consent', 'default', {
-        analytics_storage: 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-      });
-      gtag('consent', 'update', { analytics_storage: 'granted' });
-      gtag('set', {
-        cookie_expires: lifetimeSeconds,
-        cookie_update: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-      });
-      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      const tag = document.createElement('script');
-      tag.async = true;
-      tag.src = `https://www.googletagmanager.com/gtm.js?id=${tagManagerId}`;
-      document.head.append(tag);
+      startAnalytics();
     }
 
     settings.hidden = false;
