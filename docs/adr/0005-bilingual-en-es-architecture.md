@@ -10,8 +10,8 @@ Daniel requested full bilingual support (**English** and **Spanish**) across `da
 ## Decision
 
 1. **URL structure:** Enable Astro built-in i18n with `defaultLocale: 'en'`, `locales: ['en', 'es']`, and `prefixDefaultLocale: false`:
-   - English remains canonical at `/` (`/work`, `/blog`, `/now`, `/about`, `/rss.xml`).
-   - Spanish mirrors every route 1-to-1 under `/es` (`/es/work`, `/es/blog`, `/es/now`, `/es/about`, `/es/rss.xml`).
+   - English starts at `/`. Spanish mirrors the published pages under `/es/`.
+   - Directory links, canonical URLs, alternates, and sitemap entries end in a slash because GitHub Pages serves their `index.html` at that URL. RSS feeds retain the `.xml` path.
 2. **Content Collections layout:** Split Markdown content into `src/content/work/{en,es}/<slug>.md` and `src/content/blog/{en,es}/<slug>.md` with matching `<slug>` names and `lang: z.enum(['en', 'es'])` validated by Zod in `src/content.config.ts`. Strip the leading `en/` or `es/` prefix when building routes so slugs remain identical across locales.
 3. **Zero-duplication shared views:** Extract page layouts and styles into `src/views/*.astro` parameterized by `lang: 'en' | 'es'`, while keeping `src/pages/*.astro` and `src/pages/es/*.astro` as thin route entrypoints. Centralize shared UI strings and path mapping in `src/i18n/ui.ts`.
 4. **Metadata & accessibility parity:**

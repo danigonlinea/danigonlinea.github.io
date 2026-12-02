@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ARTICLE = '/blog/spec-driven-development-design-system-components-figma';
-const CASE_STUDY = '/work/watson-token-architecture-ci';
+const ARTICLE = '/blog/spec-driven-development-design-system-components-figma/';
+const CASE_STUDY = '/work/watson-token-architecture-ci/';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const TEMPLATES = [
-  ['home', '/', '/es'],
-  ['blog index', '/blog', '/es/blog'],
+  ['home', '/', '/es/'],
+  ['blog index', '/blog/', '/es/blog/'],
   ['article', ARTICLE, `/es${ARTICLE}`],
   ['case study', CASE_STUDY, `/es${CASE_STUDY}`],
   ['404', '/missing-page'],
@@ -29,7 +29,7 @@ for (const [template, ...routes] of TEMPLATES) {
       const response = await page.goto(route);
       expect(response?.status(), route).toBe(template === '404' ? 404 : 200);
       const html = page.locator('html');
-      const isSpanish = route === '/es' || route.startsWith('/es/');
+      const isSpanish = route.startsWith('/es/');
       await expect(html).toHaveAttribute('lang', isSpanish ? 'es' : 'en');
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
       for (const colorScheme of ['dark', 'light'] as const) {
@@ -43,8 +43,12 @@ for (const [template, ...routes] of TEMPLATES) {
   });
 }
 
-test('language switch links to the same article and back', async ({ page }) => {
+test('language switch and canonical URLs agree for the same article', async ({ page }) => {
   await page.goto(ARTICLE);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    new RegExp(`^https://[^/]+${ARTICLE}$`),
+  );
   await expect(page.locator('link[hreflang="es"]')).toHaveAttribute(
     'href',
     new RegExp(`/es${ARTICLE}$`),
@@ -86,7 +90,7 @@ test('home anchor, brand reveal, and browser history work together', async ({ pa
   const previousScroll = await page.evaluate(() => window.scrollY);
   expect(previousScroll).toBeGreaterThan(0);
   await blogLink.click();
-  await expect(page).toHaveURL(/\/blog$/);
+  await expect(page).toHaveURL(/\/blog\/$/);
 
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
@@ -95,7 +99,7 @@ test('home anchor, brand reveal, and browser history work together', async ({ pa
     .toBeLessThanOrEqual(2);
 
   await blogLink.click();
-  await expect(page).toHaveURL(/\/blog$/);
+  await expect(page).toHaveURL(/\/blog\/$/);
   await brand.click();
   await expect(page).toHaveURL(/\/$/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
@@ -116,7 +120,7 @@ test('theme starts from the system preference and a manual choice survives a rel
   await expect(html).toHaveAttribute('data-theme', 'dark');
 
   await page.getByRole('link', { name: /Cambiar a español/ }).click();
-  await expect(page).toHaveURL(/\/es$/);
+  await expect(page).toHaveURL(/\/es\/$/);
   await expect(html).toHaveAttribute('data-theme', 'dark');
 });
 
@@ -129,7 +133,7 @@ test('skip link moves keyboard focus to the main content', async ({ page }) => {
 });
 
 test('home reflows at header breakpoints, wide screens, and 200% text size', async ({ page }) => {
-  for (const home of ['/', '/es']) {
+  for (const home of ['/', '/es/']) {
     await page.goto(home);
 
     for (const width of [375, 390, 768, 832, 1024, 1440, 1920]) {
@@ -143,4 +147,19 @@ test('home reflows at header breakpoints, wide screens, and 200% text size', asy
     });
     await expectNoHorizontalOverflow(page);
   }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the site follows the system theme and hides the inactive toggle', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/es/');
+    await expect(page.getByRole('main')).toBeVisible();
+    await expect(page.locator('#theme-toggle')).toBeHidden();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 246, 247)');
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(9, 11, 13)');
+  });
 });

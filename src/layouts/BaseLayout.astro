@@ -32,7 +32,7 @@ const t = UI[lang];
 const metaDescription = description ?? t.defaultDescription;
 const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${t.brandLine}`;
 const normalizedPath = normalizePath(canonicalPath);
-const canonicalUrl = new URL(normalizedPath, SITE.url).toString();
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
 const enPath = getLocalizedPath(normalizedPath, 'en');
 const esPath = getLocalizedPath(normalizedPath, 'es');
 const enUrl = new URL(enPath, SITE.url).toString();
@@ -48,7 +48,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="dark">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -117,14 +117,12 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
             document.documentElement.dataset.theme = saved;
             return;
           }
-          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-            document.documentElement.dataset.theme = 'light';
-            return;
-          }
-          document.documentElement.dataset.theme = 'dark';
-        } catch {
-          document.documentElement.dataset.theme = 'dark';
-        }
+        } catch {}
+        document.documentElement.dataset.theme = window.matchMedia?.(
+          '(prefers-color-scheme: light)',
+        ).matches
+          ? 'light'
+          : 'dark';
       })();
     </script>
 
@@ -188,6 +186,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
             } catch {}
             syncThemeButton();
           });
+          toggleBtn.hidden = false;
         }
 
         // Sync live OS color-scheme changes when the visitor has not saved an explicit override
@@ -229,7 +228,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
             isHome &&
             href.startsWith('/') &&
             !href.startsWith('/#') &&
-            !href.startsWith('/es#')
+            !href.startsWith('/es/#')
           ) {
             try {
               sessionStorage.setItem(scrollKey, String(window.scrollY));

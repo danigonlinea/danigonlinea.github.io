@@ -28,6 +28,7 @@ async function exists(p) {
 
 const htmlFiles = await walkHtml(DIST_DIR);
 const broken = [];
+const redirects = [];
 const hrefRegex = /href="(\/[^"#?]*)/g;
 
 for (const file of htmlFiles) {
@@ -37,6 +38,9 @@ for (const file of htmlFiles) {
     if (!route || route === '/') continue;
 
     const clean = route.replace(/\/$/, '');
+    if (!route.endsWith('/') && (await exists(path.join(DIST_DIR, clean, 'index.html')))) {
+      redirects.push({ file, route });
+    }
     const candidates = [
       path.join(DIST_DIR, clean),
       path.join(DIST_DIR, clean, 'index.html'),
@@ -61,6 +65,14 @@ if (broken.length > 0) {
   console.error('ERROR: Broken internal links detected in dist/:');
   for (const item of broken) {
     console.error(`  - ${item.route} (referenced in ${item.file})`);
+  }
+  process.exit(1);
+}
+
+if (redirects.length > 0) {
+  console.error('ERROR: Directory links in dist/ must end with a slash for GitHub Pages:');
+  for (const { file, route } of redirects) {
+    console.error(`  - ${route} (referenced in ${file})`);
   }
   process.exit(1);
 }

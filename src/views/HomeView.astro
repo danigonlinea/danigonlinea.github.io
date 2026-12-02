@@ -436,7 +436,7 @@ const copy =
 
             <div class="work-main">
               <h3>
-                <a href={`${prefix}/work/${slug}`}>{entry.data.title}</a>
+                <a href={`${prefix}/work/${slug}/`}>{entry.data.title}</a>
               </h3>
               <p class="work-summary">{entry.data.summary}</p>
               <dl class="work-facts">
@@ -444,7 +444,7 @@ const copy =
                 <dd>{entry.data.role}</dd>
               </dl>
               <p class="work-cta">
-                <a href={`${prefix}/work/${slug}`}>{copy.readCaseStudy}</a>
+                <a href={`${prefix}/work/${slug}/`}>{copy.readCaseStudy}</a>
               </p>
             </div>
           </article>
@@ -500,7 +500,7 @@ const copy =
 
             <div class="post-main">
               <h3>
-                <a href={`${prefix}/blog/${slug}`}>{post.data.title}</a>
+                <a href={`${prefix}/blog/${slug}/`}>{post.data.title}</a>
               </h3>
               <p class="muted">{post.data.description}</p>
             </div>
@@ -510,7 +510,7 @@ const copy =
     </ul>
 
     <div class="blog-home-footer">
-      <a class="btn btn-secondary" href={`${prefix}/blog`}>
+      <a class="btn btn-secondary" href={`${prefix}/blog/`}>
         {copy.viewAllPostsCta}
       </a>
     </div>

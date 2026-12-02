@@ -89,7 +89,7 @@ En la Fase 3 separé la verificación en dos pasadas aisladas (una crítica de d
 4. El botón de cambio de tema mezclaba `aria-pressed` con un `aria-label` de acción («Switch to light theme»), contradiciendo la semántica accesible de un botón.
 5. La imagen Open Graph era un SVG que la mayoría de plataformas sociales ignoran, así que generamos un PNG de 1200x630 (`public/og-default.png`).
 
-El [caso de estudio de la web](/es/work/engineering-beyond-code-platform) recoge las pruebas en el navegador y las comprobaciones automáticas de accesibilidad. Para el lanzamiento, comprobé el enlace de salto, el área de contenido principal y el encabezado en ambas portadas con VoiceOver. Queda pendiente la revisión con NVDA en Windows.
+El [caso de estudio de la web](/es/work/engineering-beyond-code-platform/) recoge las pruebas en el navegador y las comprobaciones automáticas de accesibilidad. Para el lanzamiento, comprobé el enlace de salto, el área de contenido principal y el encabezado en ambas portadas con VoiceOver. Queda pendiente la revisión con NVDA en Windows.
 
 ## Las decisiones en las que corregí a los agentes
 

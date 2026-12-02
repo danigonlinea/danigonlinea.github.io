@@ -1,4 +1,4 @@
-import { UI, type Lang } from '../i18n/ui';
+import { getLocalizedPath, UI, type Lang } from '../i18n/ui';
 
 export interface NavItem {
   label: string;
@@ -64,7 +64,7 @@ export function getPersonJsonLd(lang: Lang = 'en') {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: SITE.name,
-    url: lang === 'en' ? SITE.url : `${SITE.url}/es`,
+    url: new URL(getLocalizedPath('/', lang), SITE.url).href,
     jobTitle: SITE.role,
     worksFor: {
       '@type': 'Organization',

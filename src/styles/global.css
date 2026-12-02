@@ -342,24 +342,13 @@ a:hover {
   padding: 0;
 }
 
-:root[data-theme='dark'] .astro-code,
-:root:not([data-theme='light']) .astro-code {
+.astro-code {
   background-color: var(--bg-panel) !important;
-  color: var(--shiki-dark);
 }
 
-:root[data-theme='dark'] .astro-code span,
-:root:not([data-theme='light']) .astro-code span {
-  color: var(--shiki-dark);
-}
-
-:root[data-theme='light'] .astro-code {
-  background-color: var(--bg-panel) !important;
-  color: var(--shiki-light);
-}
-
-:root[data-theme='light'] .astro-code span {
-  color: var(--shiki-light);
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 .prose a {

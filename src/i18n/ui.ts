@@ -19,15 +19,13 @@ export function normalizePath(path: string): string {
 export function getLocalizedPath(path: string, targetLang: Lang): string {
   const normalized = normalizePath(path);
   if (normalized === '/404' || normalized === '/404.html') {
-    return targetLang === 'en' ? '/' : '/es';
+    return targetLang === 'en' ? '/' : '/es/';
   }
   const withoutEs =
     normalized === '/es' ? '/' : normalized.startsWith('/es/') ? normalized.slice(3) : normalized;
 
-  if (targetLang === 'en') {
-    return withoutEs;
-  }
-  return withoutEs === '/' ? '/es' : `/es${withoutEs}`;
+  const localized = targetLang === 'en' ? withoutEs : `/es${withoutEs}`;
+  return localized.endsWith('/') ? localized : `${localized}/`;
 }
 
 export const UI = {
@@ -66,11 +64,11 @@ export const UI = {
       navHeading: 'Navigation',
       home: 'Home',
       allBlog: 'All blog posts',
-      allBlogHref: '/blog',
+      allBlogHref: '/blog/',
       rss: 'RSS Feed',
       elsewhereHeading: 'Elsewhere',
       email: 'Email',
-      bottomLeft: 'Built with Astro · Self-hosted fonts · Zero third-party trackers',
+      bottomLeft: 'Built with Astro · Self-hosted fonts',
       bottomRight: 'Web accessibility · Dark & Light themes · EN / ES',
     },
     categories: {
@@ -98,10 +96,10 @@ export const UI = {
     location: 'España',
     navAriaLabel: 'Navegación principal',
     nav: [
-      { label: 'Experiencia', href: '/es#experience' },
-      { label: 'Proyectos', href: '/es#work' },
-      { label: 'Blog', href: '/es#blog' },
-      { label: 'Sobre mí', href: '/es#about' },
+      { label: 'Experiencia', href: '/es/#experience' },
+      { label: 'Proyectos', href: '/es/#work' },
+      { label: 'Blog', href: '/es/#blog' },
+      { label: 'Sobre mí', href: '/es/#about' },
     ],
     theme: {
       lightLabel: 'Claro',
@@ -119,11 +117,11 @@ export const UI = {
       navHeading: 'Navegación',
       home: 'Inicio',
       allBlog: 'Todos los artículos',
-      allBlogHref: '/es/blog',
+      allBlogHref: '/es/blog/',
       rss: 'Feed RSS',
       elsewhereHeading: 'Perfiles',
       email: 'Correo',
-      bottomLeft: 'Construido con Astro · Fuentes autoalojadas · Sin rastreadores de terceros',
+      bottomLeft: 'Construido con Astro · Fuentes autoalojadas',
       bottomRight: 'Accesibilidad web · Temas oscuro y claro · EN / ES',
     },
     categories: {
