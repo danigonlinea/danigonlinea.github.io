@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const measurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
 
-test('analytics tracks on entry, remembers choices, and stops on rejection', async ({
+test('analytics waits for consent, remembers choices, and stops on rejection', async ({
   page,
   context,
 }) => {
@@ -24,6 +24,9 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
 
   const googleTag = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
   await expect(panel).toBeVisible();
+  expect(tagRequests).toEqual([]);
+  expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
+  await panel.getByRole('button', { name: 'Accept analytics cookies' }).click();
   await expect.poll(() => tagRequests).toEqual([googleTag]);
   const dataLayer: unknown = await page.evaluate(() => Reflect.get(window, 'dataLayer'));
   expect(dataLayer).toEqual([
@@ -44,6 +47,7 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
   await context.addCookies(
     cookieNames.map((name) => ({ name, value: 'test', url: new URL('/', page.url()).href })),
   );
+  await page.getByRole('button', { name: 'Cookie settings' }).click();
   await panel.getByRole('button', { name: 'Reject analytics cookies' }).click();
   expect(await page.evaluate((id) => Reflect.get(window, `ga-disable-${id}`), measurementId)).toBe(
     true,

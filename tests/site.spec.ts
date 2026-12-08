@@ -28,6 +28,9 @@ for (const [template, ...routes] of TEMPLATES) {
     for (const route of routes) {
       const response = await page.goto(route);
       expect(response?.status(), route).toBe(template === '404' ? 404 : 200);
+      if (template === '404') {
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      }
       const html = page.locator('html');
       const isSpanish = route.startsWith('/es/');
       await expect(html).toHaveAttribute('lang', isSpanish ? 'es' : 'en');
