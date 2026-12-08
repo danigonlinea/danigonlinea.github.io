@@ -59,6 +59,7 @@ const es = lang === 'es';
     const measurementId = panel.dataset.measurementId;
     const optOut = `ga-disable-${measurementId}`;
     let returnFocus;
+    let tagStarted = false;
 
     function readChoice() {
       try {
@@ -71,14 +72,14 @@ const es = lang === 'es';
 
     function startAnalytics() {
       // A fresh page starts a new client session after consent has been withdrawn.
-      if (window.__dgAnalyticsStarted && window[optOut]) {
+      if (tagStarted && window[optOut]) {
         window.location.reload();
         return;
       }
-      if (window.__dgAnalyticsStarted) return;
+      if (tagStarted) return;
 
       window[optOut] = false;
-      window.__dgAnalyticsStarted = true;
+      tagStarted = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() {
         // Preserve the command format used by Google's gtag snippet.
@@ -100,7 +101,7 @@ const es = lang === 'es';
 
     function applyChoice(choice) {
       panel.hidden = Boolean(choice);
-      if (choice === 'reject') {
+      if (choice !== 'accept') {
         window[optOut] = true;
         for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
           const expired = `${name}=; Max-Age=0; Path=/`;
