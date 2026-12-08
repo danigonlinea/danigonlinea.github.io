@@ -6,10 +6,10 @@ Daniel requested Google Analytics to understand site traffic. The site is a stat
 
 ## Decision
 
-Production builds with `PUBLIC_GA_MEASUREMENT_ID` load Google Analytics 4 directly via `gtag.js` after the visitor accepts analytics cookies. Both choices have the same prominence, expire after 180 days, and can be changed from the footer. When there is no valid acceptance, the site disables GA collection (`ga-disable-*`), skips loading the tag, and deletes GA cookies on this host. Google signals and ad personalization are disabled.
+Load Google Analytics 4 directly via `gtag.js` using measurement ID `G-RPLLFYRWRR` in production builds (omitted in local development and builds without `PUBLIC_GA_MEASUREMENT_ID`). Tracking starts immediately on page load in `<head>` for new and accepting visitors, while keeping the bilingual cookie panel and footer control visible so visitors can opt out at any time. Both choices have the same prominence, expire after 180 days, and can be changed from the footer. Rejection disables GA collection (`ga-disable-*`), prevents `gtag.js` from loading on subsequent visits, and deletes GA cookies on this host. Keep Google signals and ad personalization disabled.
 
 ## Consequences
 
-GA4 reports cover visitors who accepted analytics cookies. To verify the tag on a new browser session, accept analytics cookies and check GA4 Realtime. Search Console ownership verification uses the HTML verification file, independently of the analytics tag.
+GA4 receives page views from the first visit without requiring a prior modal click, and Google's tag verifier can detect `gtag.js` directly. Because analytics cookies are set before explicit opt-in, this operates as opt-out rather than strict EU/AEPD opt-in; revisiting strict opt-in or Advanced Consent Mode (`analytics_storage: 'denied'` by default) remains a single-component change. Self-hosted fonts still require no requests to Google.
 
 See the [Google consent mode documentation](https://developers.google.com/tag-platform/security/concepts/consent-mode) and the [AEPD cookie guide](https://www.aepd.es/guias/guia-cookies.pdf).

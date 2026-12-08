@@ -100,7 +100,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={t.locale} />
-    <meta property="og:locale:alternate" content={t.altLocale} />
+    {hasTranslation && <meta property="og:locale:alternate" content={t.altLocale} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content={`@${SITE.handle}`} />
@@ -127,6 +127,43 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
           : 'dark';
       })();
     </script>
+
+    <!-- Google Analytics 4: active on entry unless visitor opted out -->
+    {analyticsId && <script is:inline define:vars={{ analyticsId }}>
+      (function () {
+        const storageKey = 'dg-analytics-consent';
+        let choice;
+        try {
+          const [saved, expiry] = (localStorage.getItem(storageKey) ?? '').split(':');
+          if (Date.now() < Number(expiry) && (saved === 'accept' || saved === 'reject')) {
+            choice = saved;
+          }
+        } catch {}
+        if (choice === 'reject') {
+          window[`ga-disable-${analyticsId}`] = true;
+          return;
+        }
+        window[`ga-disable-${analyticsId}`] = false;
+        window.__dgAnalyticsStarted = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() {
+          // Preserve the command format used by Google's gtag snippet.
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', analyticsId, {
+          cookie_expires: 180 * 24 * 60 * 60,
+          cookie_update: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsId}`;
+        document.head.append(tag);
+      })();
+    </script>}
 
     <style is:global>
       @media (prefers-reduced-motion: no-preference) {

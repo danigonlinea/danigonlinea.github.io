@@ -37,8 +37,8 @@ npm test               # Playwright behavioral, reflow (320-1920px), 200% zoom, 
 ### Google Analytics 4
 
 1. Create a GA4 property and a Web data stream for `https://danigonlinea.github.io`. Its measurement ID is `G-RPLLFYRWRR`. [Google Analytics setup](https://support.google.com/analytics/answer/14183469).
-2. Set the repository variable `PUBLIC_GA_MEASUREMENT_ID` to the measurement ID. The site loads the Google tag (`gtag.js`) directly after the visitor accepts analytics cookies. Google signals and ad personalization are disabled. An empty repository variable keeps analytics disabled.
-3. After the approved deployment, open the site, accept analytics cookies, and check **Reports → Realtime** for the visit. The bilingual cookie control also lets visitors revoke consent in the footer.
+2. Set the repository variable `PUBLIC_GA_MEASUREMENT_ID` to the measurement ID. The site currently loads the Google tag (`gtag.js`) on entry in browsers that have not rejected analytics cookies. Google signals and ad personalization are disabled. An empty repository variable keeps analytics disabled.
+3. After deployment, open the site in a new browser session and check **Reports → Realtime** for the visit. Visitors can reject analytics cookies in the bilingual cookie panel or change their choice from the footer.
 
 The pull request workflow uses a dummy ID and Playwright intercepts the Google tag request. To exercise that build locally, run `PUBLIC_GA_MEASUREMENT_ID=G-TEST123456 npm run build` and `PUBLIC_GA_MEASUREMENT_ID=G-TEST123456 npm test`.
 
