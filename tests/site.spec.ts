@@ -30,6 +30,7 @@ for (const [template, ...routes] of TEMPLATES) {
       expect(response?.status(), route).toBe(template === '404' ? 404 : 200);
       if (template === '404') {
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+        await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveCount(0);
       }
       const html = page.locator('html');
       const isSpanish = route.startsWith('/es/');

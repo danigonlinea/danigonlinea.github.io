@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../../data/site';
-import { stripLangFromId, UI } from '../../i18n/ui';
+import { getLocalizedPath, stripLangFromId, UI } from '../../i18n/ui';
 
 export async function GET(context: APIContext) {
   const workEntries = (
@@ -29,7 +29,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: UI.es.rssTitle,
     description: UI.es.defaultDescription,
-    site: context.site ?? SITE.url,
+    site: new URL(getLocalizedPath('/', 'es'), context.site ?? SITE.url),
     items,
     customData: '<language>es-es</language>',
   });
