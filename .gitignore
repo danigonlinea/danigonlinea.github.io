@@ -29,6 +29,9 @@ pnpm-debug.log*
 # local private analytics snapshots & dashboard
 .analytics/
 
+# local job search notes
+jobs/
+
 # macOS-specific files
 .DS_Store
 
