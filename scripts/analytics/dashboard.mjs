@@ -267,6 +267,17 @@ export function analyzeSnapshot(snapshot) {
         }))
         .sort((a, b) => b.sessions - a.sessions)
         .slice(0, 10),
+      prodPageGeo: (snapshot.ga4?.prodPageGeo?.rows ?? [])
+        .map((r) => ({
+          pagePath: r.dimensionValues?.[0]?.value ?? '/',
+          country: r.dimensionValues?.[1]?.value ?? '(not set)',
+          city: r.dimensionValues?.[2]?.value ?? '(not set)',
+          users: num(r.metricValues?.[0]?.value),
+          sessions: num(r.metricValues?.[1]?.value),
+          views: num(r.metricValues?.[2]?.value),
+        }))
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 30),
     },
     gsc: {
       clicks: gscClicks,
@@ -380,6 +391,15 @@ export function buildDashboardMarkdown(snapshots) {
           (s) => `| ${s.source} | ${s.sessions} | ${pct(s.engagementRate)} |`,
         )
       : ['| _(no production sources in window)_ | 0 | 0.0% |']),
+    '',
+    '| Page | Country | City | Users | Views | Sessions |',
+    '| --- | --- | --- | ---: | ---: | ---: |',
+    ...(latest.ga4.prodPageGeo.length > 0
+      ? latest.ga4.prodPageGeo.map(
+          (g) =>
+            `| \`${g.pagePath}\` | ${g.country} | ${g.city} | ${g.users} | ${g.views} | ${g.sessions} |`,
+        )
+      : ['| _(no production geo data in window)_ | — | — | 0 | 0 | 0 |']),
     '',
     '## Search Console Breakdown (Latest Snapshot)',
     '',

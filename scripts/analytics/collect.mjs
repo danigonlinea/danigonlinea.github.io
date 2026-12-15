@@ -177,6 +177,7 @@ async function main() {
     ga4Totals,
     ga4ByHostPageSource,
     ga4ProdCountries,
+    ga4ProdPageGeo,
     ga4ProdDevices,
     gscSitemaps,
     gscTotals,
@@ -224,6 +225,16 @@ async function main() {
       metrics: [{ name: 'activeUsers' }, { name: 'sessions' }],
       orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
       limit: 20,
+    }),
+    runGa4(token, {
+      dateRanges: [{ startDate: `${DAYS}daysAgo`, endDate: 'today' }],
+      dimensionFilter: {
+        filter: { fieldName: 'hostName', stringFilter: { value: CANONICAL_HOST } },
+      },
+      dimensions: [{ name: 'pagePath' }, { name: 'country' }, { name: 'city' }],
+      metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }],
+      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
+      limit: 200,
     }),
     runGa4(token, {
       dateRanges: [{ startDate: `${DAYS}daysAgo`, endDate: 'today' }],
@@ -279,6 +290,7 @@ async function main() {
       totals: ga4Totals,
       byHostPageSource: ga4ByHostPageSource,
       prodCountries: ga4ProdCountries,
+      prodPageGeo: ga4ProdPageGeo,
       prodDevices: ga4ProdDevices,
     },
     gsc: {
