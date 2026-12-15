@@ -13,7 +13,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
-  structuredData?: Record<string, unknown>;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
   lang?: Lang;
   hasTranslation?: boolean;
   noIndex?: boolean;
@@ -41,8 +41,18 @@ const enUrl = new URL(enPath, SITE.url).toString();
 const esUrl = new URL(esPath, SITE.url).toString();
 const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
 const personLd = getPersonJsonLd(lang);
-const jsonLdPayload = structuredData ? [personLd, structuredData] : personLd;
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: ['en', 'es'],
+};
+const jsonLdPayload = structuredData
+  ? [websiteLd, personLd, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
+  : [websiteLd, personLd];
 const analyticsId = import.meta.env.PROD ? import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() : '';
+const analyticsHost = new URL(SITE.url).hostname;
 if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
   throw new Error('PUBLIC_GA_MEASUREMENT_ID must be a Google Analytics measurement ID (G-…).');
 }
@@ -65,6 +75,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
       </>
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={t.rssTitle} href={t.rssHref} />
 
     <!-- Preload critical display and body font subsets -->
@@ -128,9 +139,10 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
       })();
     </script>
 
-    <!-- Google Analytics 4: active on entry unless visitor opted out -->
-    {analyticsId && <script is:inline define:vars={{ analyticsId }}>
+    <!-- Google Analytics 4: active on entry unless visitor opted out (production host only) -->
+    {analyticsId && <script is:inline define:vars={{ analyticsId, analyticsHost }}>
       (function () {
+        if (window.location.hostname !== analyticsHost) return;
         const storageKey = 'dg-analytics-consent';
         let choice;
         try {
@@ -191,7 +203,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
         )}
       </SiteFooter>
     </div>
-    {analyticsId && <AnalyticsConsent {analyticsId} {lang} />}
+    {analyticsId && <AnalyticsConsent {analyticsId} {analyticsHost} {lang} />}
 
     <!-- Theme toggle, homepage back/forward scroll restoration, and anchor focus management -->
     <script is:inline>

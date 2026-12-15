@@ -39,19 +39,58 @@ const copy =
         readBlog: 'Read the blog →',
       };
 
-const articleJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: entry.data.title,
-  description: entry.data.summary,
-  author: {
-    '@type': 'Person',
-    name: SITE.name,
-    url: SITE.url,
+const workUrl = new URL(`${prefix}/work/${slug}/`, SITE.url).toString();
+const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
+
+const articleJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.summary,
+    image: ogImageUrl,
+    author: {
+      '@type': 'Person',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': workUrl,
+    },
+    inLanguage: lang,
+    url: workUrl,
   },
-  inLanguage: lang,
-  url: new URL(`${prefix}/work/${slug}/`, SITE.url).toString(),
-};
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE.name,
+        item: new URL(`${prefix}/`, SITE.url).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: lang === 'es' ? 'Proyectos' : 'Work',
+        item: new URL(workAnchor, SITE.url).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: entry.data.title,
+        item: workUrl,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout

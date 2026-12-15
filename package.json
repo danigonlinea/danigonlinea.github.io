@@ -15,6 +15,9 @@
     "format:check": "prettier --check .",
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "analytics:sync": "node scripts/analytics/collect.mjs && node scripts/analytics/dashboard.mjs && node scripts/analytics/verify.mjs",
+    "analytics:dashboard": "node scripts/analytics/dashboard.mjs",
+    "analytics:verify": "node scripts/analytics/verify.mjs",
     "test": "playwright test",
     "astro": "astro"
   },

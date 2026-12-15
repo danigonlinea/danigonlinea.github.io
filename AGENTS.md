@@ -72,7 +72,12 @@ This repository hosts Daniel González's personal engineering platform (_Enginee
 - `npm run lint` — ESLint across Astro and TypeScript files
 - `npm run format:check` — Prettier formatting verification
 - `npm run check:links` — Internal broken-link verification on `dist/`
+- `npm run analytics:sync` — Capture local GA4 + Search Console snapshot (`.analytics/`), regenerate dashboard, and verify reconciliation
 - `npm test` — Playwright behavioral, navigation, responsive reflow (320–1920px), and `@axe-core/playwright` WCAG 2.2 AA checks in dark & light themes
+
+### Weekly Analytics Cadence
+
+- At the start of a new session in this repo, check the latest `YYYY-MM-DD.json` file in `.analytics/snapshots/` (local-only, gitignored). If no snapshot exists or the latest one is older than 7 days, proactively tell Daniel how many days ago the last snapshot ran and offer to run `npm run analytics:sync` now.
 
 ### Test policy
 

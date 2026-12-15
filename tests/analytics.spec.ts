@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 const measurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim();
+const productionOrigin = 'https://danigonlinea.github.io';
 
-test('analytics tracks on entry, remembers choices, and stops on rejection', async ({
+test('analytics stays inactive on non-production hosts and tracks properly on production host', async ({
   page,
   context,
+  baseURL,
 }) => {
   const tagRequests: string[] = [];
   await page.route('https://www.googletagmanager.com/**', (route) => {
@@ -12,16 +14,33 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
     return route.fulfill({ contentType: 'application/javascript', body: '' });
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  // Non-production hosts (localhost / 127.0.0.1 / Lighthouse CI) must never fire GA4 hits.
   await page.goto('/');
   const panel = page.getByRole('region', { name: 'Analytics cookies' });
+  const settingsButton = page.getByRole('button', { name: 'Cookie settings' });
 
   if (!measurementId) {
     await expect(panel).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Cookie settings' })).toHaveCount(0);
+    await expect(settingsButton).toHaveCount(0);
     expect(tagRequests).toEqual([]);
     return;
   }
 
+  await expect(panel).toBeHidden();
+  await expect(settingsButton).toBeHidden();
+  expect(tagRequests).toEqual([]);
+
+  // Serve the compiled local dist/ under the production origin to test the real GA4 consent flow.
+  const localOrigin = baseURL ?? 'http://127.0.0.1:4399';
+  await page.route(`${productionOrigin}/**`, async (route) => {
+    const incoming = new URL(route.request().url());
+    const localUrl = new URL(incoming.pathname + incoming.search, localOrigin).toString();
+    const response = await route.fetch({ url: localUrl });
+    await route.fulfill({ response });
+  });
+
+  await page.goto(`${productionOrigin}/`);
   const googleTag = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
   await expect(panel).toBeVisible();
   await expect.poll(() => tagRequests).toEqual([googleTag]);
@@ -42,7 +61,7 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
 
   const cookieNames = ['_ga', `_ga_${measurementId.slice(2)}`];
   await context.addCookies(
-    cookieNames.map((name) => ({ name, value: 'test', url: new URL('/', page.url()).href })),
+    cookieNames.map((name) => ({ name, value: 'test', url: `${productionOrigin}/` })),
   );
   await panel.getByRole('button', { name: 'Reject analytics cookies' }).click();
   expect(await page.evaluate((id) => Reflect.get(window, `ga-disable-${id}`), measurementId)).toBe(
@@ -50,7 +69,7 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
   );
   expect(await context.cookies()).toEqual([]);
 
-  await page.goto('/es');
+  await page.goto(`${productionOrigin}/es/`);
   const spanishPanel = page.getByRole('region', { name: 'Cookies de analítica' });
   await expect(spanishPanel).toBeHidden();
   expect(tagRequests).toEqual([googleTag]);
@@ -68,7 +87,7 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
   await expect(spanishPanel).toBeHidden();
 
   await context.addCookies(
-    cookieNames.map((name) => ({ name, value: 'test', url: new URL('/', page.url()).href })),
+    cookieNames.map((name) => ({ name, value: 'test', url: `${productionOrigin}/` })),
   );
   await settings.click();
   await spanishPanel.getByRole('button', { name: 'Rechazar cookies de analítica' }).click();
@@ -77,7 +96,7 @@ test('analytics tracks on entry, remembers choices, and stops on rejection', asy
     true,
   );
   expect(await context.cookies()).toEqual([]);
-  await page.goto('/blog');
+  await page.goto(`${productionOrigin}/blog/`);
   await expect(panel).toBeHidden();
   expect(tagRequests).toEqual([googleTag, googleTag, googleTag]);
 });

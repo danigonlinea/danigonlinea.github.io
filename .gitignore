@@ -26,6 +26,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local private analytics snapshots & dashboard
+.analytics/
+
 # macOS-specific files
 .DS_Store
 
