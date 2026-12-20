@@ -13,6 +13,9 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   lang?: Lang;
   hasTranslation?: boolean;
@@ -25,6 +28,9 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  tags,
   structuredData,
   hasTranslation = true,
   noIndex = false,
@@ -112,6 +118,14 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={t.locale} />
     {hasTranslation && <meta property="og:locale:alternate" content={t.altLocale} />}
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
+    {ogType === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+    )}
+    {ogType === 'article' && <meta property="article:author" content={SITE.name} />}
+    {ogType === 'article' && tags?.map((tag) => <meta property="article:tag" content={tag} />)}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content={`@${SITE.handle}`} />

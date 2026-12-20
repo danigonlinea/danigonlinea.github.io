@@ -1,5 +1,5 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { stripLangFromId, UI, type Lang } from '../i18n/ui';
@@ -16,6 +16,19 @@ const workAnchor = lang === 'en' ? '/#work' : '/es/#work';
 const slug = stripLangFromId(entry.id);
 const { Content } = await render(entry);
 
+const relatedWork = (
+  await getCollection(
+    'work',
+    ({ data, id }) => data.published && data.lang === lang && id !== entry.id,
+  )
+)
+  .sort(
+    (a, b) =>
+      Number(b.data.category === entry.data.category) -
+        Number(a.data.category === entry.data.category) || a.data.order - b.data.order,
+  )
+  .slice(0, 2);
+
 const copy =
   lang === 'es'
     ? {
@@ -24,6 +37,7 @@ const copy =
         roleLabel: 'MI ROL',
         teamLabel: 'CONTEXTO',
         statusLabel: 'ESTADO',
+        relatedHeading: 'Más proyectos destacados',
         navAria: 'Navegación de casos de estudio',
         allWork: '← Todos los proyectos',
         readBlog: 'Leer el blog →',
@@ -34,6 +48,7 @@ const copy =
         roleLabel: 'MY ROLE',
         teamLabel: 'CONTEXT',
         statusLabel: 'STATUS',
+        relatedHeading: 'More selected work',
         navAria: 'Case study navigation',
         allWork: '← All selected work',
         readBlog: 'Read the blog →',
@@ -145,6 +160,28 @@ const articleJsonLd = [
       </div>
     </div>
 
+    {relatedWork.length > 0 && (
+      <section class="related-band" aria-labelledby="related-work-heading">
+        <h2 id="related-work-heading" class="related-heading mono">
+          {copy.relatedHeading}
+        </h2>
+        <ul class="related-list">
+          {relatedWork.map((rel) => {
+            const relSlug = stripLangFromId(rel.id);
+            return (
+              <li class="related-item">
+                <a class="related-link" href={`${prefix}/work/${relSlug}/`}>
+                  <span class="related-title">{rel.data.title}</span>
+                  <span class="related-desc muted">{rel.data.summary}</span>
+                  <span class="related-meta mono muted">{rel.data.period}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
     <nav class="case-footer" aria-label={copy.navAria}>
       <a href={workAnchor}>{copy.allWork}</a>
       <a href={`${prefix}/blog/`}>{copy.readBlog}</a>
@@ -229,6 +266,68 @@ const articleJsonLd = [
   .case-content {
     padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
     padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .related-band {
+    border-top: 1px solid var(--border);
+    padding: clamp(2rem, 4vw, 3rem) var(--pad-x);
+  }
+
+  .related-heading {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .related-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .related-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .related-item:last-child {
+    border-bottom: 0;
+  }
+
+  .related-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 1rem 0;
+    text-decoration: none;
+    color: var(--fg);
+  }
+
+  .related-link:hover .related-title {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .related-title {
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .related-desc {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    max-width: 66ch;
+  }
+
+  .related-meta {
+    font-size: var(--text-xs);
+    margin-top: 0.15rem;
   }
 
   .case-footer {

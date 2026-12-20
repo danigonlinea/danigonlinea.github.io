@@ -18,6 +18,7 @@
     "analytics:sync": "node scripts/analytics/collect.mjs && node scripts/analytics/dashboard.mjs && node scripts/analytics/verify.mjs",
     "analytics:dashboard": "node scripts/analytics/dashboard.mjs",
     "analytics:verify": "node scripts/analytics/verify.mjs",
+    "seo:indexnow": "node scripts/seo/ping-indexnow.mjs",
     "test": "playwright test",
     "astro": "astro"
   },

@@ -1,5 +1,5 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { stripLangFromId, type Lang } from '../i18n/ui';
@@ -15,11 +15,28 @@ const workAnchor = lang === 'en' ? '/#work' : '/es/#work';
 const slug = stripLangFromId(post.id);
 const { Content } = await render(post);
 
+const currentTags = new Set(post.data.tags.map((tag) => tag.toLowerCase()));
+const relatedPosts = (
+  await getCollection('blog', ({ data, id }) => !data.draft && data.lang === lang && id !== post.id)
+)
+  .map((candidate) => ({
+    candidate,
+    shared: candidate.data.tags.filter((tag) => currentTags.has(tag.toLowerCase())).length,
+  }))
+  .sort(
+    (a, b) =>
+      b.shared - a.shared ||
+      b.candidate.data.publishedAt.valueOf() - a.candidate.data.publishedAt.valueOf(),
+  )
+  .slice(0, 3)
+  .map(({ candidate }) => candidate);
+
 const copy =
   lang === 'es'
     ? {
         backLink: '← Volver al Blog',
         ariaTags: 'Temas del artículo',
+        relatedHeading: 'Artículos relacionados',
         navAria: 'Navegación del artículo',
         allPosts: '← Todos los artículos',
         exploreWork: 'Explorar proyectos →',
@@ -27,6 +44,7 @@ const copy =
     : {
         backLink: '← Back to Blog',
         ariaTags: 'Article topics',
+        relatedHeading: 'Related articles',
         navAria: 'Post navigation',
         allPosts: '← All blog posts',
         exploreWork: 'Explore selected work →',
@@ -93,6 +111,9 @@ const articleJsonLd = [
   title={post.data.title}
   description={post.data.description}
   ogType="article"
+  publishedTime={post.data.publishedAt}
+  modifiedTime={post.data.updatedAt ?? post.data.publishedAt}
+  tags={post.data.tags}
   structuredData={articleJsonLd}
   lang={lang}
 >
@@ -124,6 +145,30 @@ const articleJsonLd = [
         <Content />
       </div>
     </div>
+
+    {relatedPosts.length > 0 && (
+      <section class="related-band" aria-labelledby="related-posts-heading">
+        <h2 id="related-posts-heading" class="related-heading mono">
+          {copy.relatedHeading}
+        </h2>
+        <ul class="related-list">
+          {relatedPosts.map((rel) => {
+            const relSlug = stripLangFromId(rel.id);
+            return (
+              <li class="related-item">
+                <a class="related-link" href={`${prefix}/blog/${relSlug}/`}>
+                  <span class="related-title">{rel.data.title}</span>
+                  <span class="related-desc muted">{rel.data.description}</span>
+                  <span class="related-meta mono muted">
+                    {rel.data.publishedAt.toISOString().slice(0, 10)} · {rel.data.readingTime}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
 
     <nav class="post-footer" aria-label={copy.navAria}>
       <a href={`${prefix}/blog/`}>{copy.allPosts}</a>
@@ -187,6 +232,68 @@ const articleJsonLd = [
   .post-content {
     padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
     padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .related-band {
+    border-top: 1px solid var(--border);
+    padding: clamp(2rem, 4vw, 3rem) var(--pad-x);
+  }
+
+  .related-heading {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .related-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .related-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .related-item:last-child {
+    border-bottom: 0;
+  }
+
+  .related-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 1rem 0;
+    text-decoration: none;
+    color: var(--fg);
+  }
+
+  .related-link:hover .related-title {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .related-title {
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .related-desc {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    max-width: 66ch;
+  }
+
+  .related-meta {
+    font-size: var(--text-xs);
+    margin-top: 0.15rem;
   }
 
   .post-footer {
