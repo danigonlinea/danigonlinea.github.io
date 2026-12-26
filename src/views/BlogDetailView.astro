@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { stripLangFromId, type Lang } from '../i18n/ui';
+import { getReadingTime } from '../utils/readingTime';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -129,7 +130,7 @@ const articleJsonLd = [
           {post.data.publishedAt.toISOString().slice(0, 10)}
         </time>
         <span>·</span>
-        <span>{post.data.readingTime}</span>
+        <span>{getReadingTime(post, lang)}</span>
       </div>
       {post.data.tags.length > 0 && (
         <ul class="tag-list" aria-label={copy.ariaTags}>
@@ -160,7 +161,7 @@ const articleJsonLd = [
                   <span class="related-title">{rel.data.title}</span>
                   <span class="related-desc muted">{rel.data.description}</span>
                   <span class="related-meta mono muted">
-                    {rel.data.publishedAt.toISOString().slice(0, 10)} · {rel.data.readingTime}
+                    {rel.data.publishedAt.toISOString().slice(0, 10)} · {getReadingTime(rel, lang)}
                   </span>
                 </a>
               </li>

@@ -5,6 +5,7 @@ import SystemLoopDiagram from '../components/SystemLoopDiagram.astro';
 import SocialLinksList from '../components/SocialLinksList.astro';
 import { SITE, SOCIAL_LINKS } from '../data/site';
 import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+import { getReadingTime } from '../utils/readingTime';
 
 interface Props {
   lang: Lang;
@@ -495,7 +496,7 @@ const copy =
               <time datetime={post.data.publishedAt.toISOString()}>
                 {post.data.publishedAt.toISOString().slice(0, 10)}
               </time>
-              <span>{post.data.readingTime}</span>
+              <span>{getReadingTime(post, lang)}</span>
             </div>
 
             <div class="post-main">

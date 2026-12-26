@@ -2,7 +2,6 @@
 title: 'Auditing and debloating a Samsung Galaxy A52s 5G over Wireless ADB'
 description: 'How to diagnose memory pressure, swap thrashing, and background bloatware on an older Samsung Galaxy A52s 5G using Wireless ADB, without root or data loss.'
 publishedAt: 2026-12-15
-readingTime: '8 min read'
 tags: ['Android', 'ADB', 'Samsung', 'Performance', 'Debugging']
 draft: false
 lang: 'en'

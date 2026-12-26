@@ -2,7 +2,6 @@
 title: 'Cómo auditar y limpiar un Samsung Galaxy A52s 5G por Wireless ADB'
 description: 'Proceso real para diagnosticar saturación de RAM, swap agresivo y bloatware en un Samsung Galaxy A52s 5G antiguo usando Wireless ADB, sin root ni pérdida de datos.'
 publishedAt: 2026-12-15
-readingTime: '8 min de lectura'
 tags: ['Android', 'ADB', 'Samsung', 'Rendimiento', 'Debugging']
 draft: false
 lang: 'es'

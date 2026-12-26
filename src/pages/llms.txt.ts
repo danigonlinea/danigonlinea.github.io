@@ -16,12 +16,25 @@ export const GET: APIRoute = async () => {
   enWork.sort((a, b) => a.data.order - b.data.order);
   esWork.sort((a, b) => a.data.order - b.data.order);
 
+  const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+  const postDate = (post: (typeof enPosts)[number]) =>
+    isoDate(post.data.updatedAt ?? post.data.publishedAt);
+  const workDate = (entry: (typeof enWork)[number]) =>
+    isoDate(entry.data.updatedAt ?? entry.data.publishedAt);
+  const allDates = [...enPosts, ...esPosts, ...enWork, ...esWork].flatMap((entry) => [
+    entry.data.publishedAt,
+    entry.data.updatedAt ?? entry.data.publishedAt,
+  ]);
+  const lastUpdated = isoDate(new Date(Math.max(...allDates.map((date) => date.valueOf()))));
+
   const lines = [
     `# ${SITE.name}`,
     '',
     `> ${SITE.brandLine} ${SITE.supportingLine}`,
     '',
     `${SITE.role} based in ${SITE.location}. Bilingual engineering site (English and Spanish) covering software architecture, design systems, Spec-Driven Development, web accessibility, verification, and AI harness engineering.`,
+    '',
+    `Last updated: ${lastUpdated}. Dates in parentheses are the last update (YYYY-MM-DD).`,
     '',
     '## Main Pages',
     '',
@@ -37,28 +50,28 @@ export const GET: APIRoute = async () => {
     '',
     ...enPosts.map(
       (post) =>
-        `- [${post.data.title}](${SITE.url}/blog/${stripLangFromId(post.id)}/): ${post.data.description}`,
+        `- [${post.data.title}](${SITE.url}/blog/${stripLangFromId(post.id)}/) (${postDate(post)}): ${post.data.description}`,
     ),
     '',
     '## Artículos (ES)',
     '',
     ...esPosts.map(
       (post) =>
-        `- [${post.data.title}](${SITE.url}/es/blog/${stripLangFromId(post.id)}/): ${post.data.description}`,
+        `- [${post.data.title}](${SITE.url}/es/blog/${stripLangFromId(post.id)}/) (${postDate(post)}): ${post.data.description}`,
     ),
     '',
     '## Selected Work (EN)',
     '',
     ...enWork.map(
       (entry) =>
-        `- [${entry.data.title}](${SITE.url}/work/${stripLangFromId(entry.id)}/): ${entry.data.summary}`,
+        `- [${entry.data.title}](${SITE.url}/work/${stripLangFromId(entry.id)}/) (${workDate(entry)}): ${entry.data.summary}`,
     ),
     '',
     '## Proyectos destacados (ES)',
     '',
     ...esWork.map(
       (entry) =>
-        `- [${entry.data.title}](${SITE.url}/es/work/${stripLangFromId(entry.id)}/): ${entry.data.summary}`,
+        `- [${entry.data.title}](${SITE.url}/es/work/${stripLangFromId(entry.id)}/) (${workDate(entry)}): ${entry.data.summary}`,
     ),
     '',
     '## Profiles',

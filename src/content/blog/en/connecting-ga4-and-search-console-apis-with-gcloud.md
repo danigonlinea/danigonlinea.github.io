@@ -2,7 +2,6 @@
 title: 'Connecting GA4 and Google Search Console APIs with gcloud: a practical setup'
 description: 'A direct, step-by-step guide to pulling raw Google Analytics 4, Search Console, and URL Inspection data with gcloud and Node.js, avoiding common authentication traps.'
 publishedAt: 2026-12-15
-readingTime: '6 min read'
 tags: ['Google Analytics', 'Search Console', 'gcloud', 'SEO', 'Automation']
 draft: false
 lang: 'en'
