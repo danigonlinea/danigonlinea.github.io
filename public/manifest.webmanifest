@@ -1,0 +1,21 @@
+{
+  "name": "Daniel González — Engineering beyond code.",
+  "short_name": "Daniel González",
+  "description": "Engineering beyond code. Senior Software Engineer building systems that enable people, teams, and AI agents to deliver better software.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b0d",
+  "theme_color": "#090b0d",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
