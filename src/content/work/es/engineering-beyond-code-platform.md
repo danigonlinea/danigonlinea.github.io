@@ -7,6 +7,7 @@ teamContext: 'Proyecto personal con apoyo de IA'
 category: 'agentic-workflows'
 practiceStatus: 'established'
 order: 5
+publishedAt: 2026-11-29
 published: true
 lang: 'es'
 ---

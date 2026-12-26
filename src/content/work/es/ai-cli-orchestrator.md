@@ -7,6 +7,7 @@ teamContext: 'Proyecto personal'
 category: 'automation'
 practiceStatus: 'experimental'
 order: 4
+publishedAt: 2026-11-29
 published: true
 lang: 'es'
 ---

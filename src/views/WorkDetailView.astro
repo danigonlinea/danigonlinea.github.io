@@ -80,6 +80,8 @@ const articleJsonLd = [
     },
     inLanguage: lang,
     url: workUrl,
+    datePublished: entry.data.publishedAt.toISOString(),
+    dateModified: (entry.data.updatedAt ?? entry.data.publishedAt).toISOString(),
   },
   {
     '@context': 'https://schema.org',
@@ -112,6 +114,8 @@ const articleJsonLd = [
   title={entry.data.title}
   description={entry.data.summary}
   ogType="article"
+  publishedTime={entry.data.publishedAt}
+  modifiedTime={entry.data.updatedAt ?? entry.data.publishedAt}
   structuredData={articleJsonLd}
   lang={lang}
 >

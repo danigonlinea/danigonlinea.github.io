@@ -13,6 +13,8 @@ const work = defineCollection({
     category: z.enum(['design-systems', 'harness-context', 'agentic-workflows', 'automation']),
     practiceStatus: z.enum(['established', 'experimental']),
     order: z.number().int(),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
     published: z.boolean().default(true),
     lang: z.enum(['en', 'es']).default('en'),
   }),

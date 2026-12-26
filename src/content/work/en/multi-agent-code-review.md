@@ -7,6 +7,7 @@ teamContext: 'Personal project'
 category: 'agentic-workflows'
 practiceStatus: 'experimental'
 order: 3
+publishedAt: 2026-11-29
 published: true
 lang: 'en'
 ---
