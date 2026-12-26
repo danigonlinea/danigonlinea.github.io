@@ -50,10 +50,15 @@ const personLd = getPersonJsonLd(lang);
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
   name: SITE.name,
   url: SITE.url,
   inLanguage: ['en', 'es'],
 };
+const ogImageAlt =
+  lang === 'es'
+    ? 'Daniel González — Ingeniería más allá del código.'
+    : 'Daniel González — Engineering beyond code.';
 const jsonLdPayload = structuredData
   ? [websiteLd, personLd, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
   : [websiteLd, personLd];
@@ -69,6 +74,9 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090b0d" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     {noIndex ? (
@@ -111,8 +119,10 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={t.locale} />
     {hasTranslation && <meta property="og:locale:alternate" content={t.altLocale} />}
     {ogType === 'article' && publishedTime && (
@@ -130,6 +140,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Structured Data -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />

@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+import { countWords } from '../utils/readingTime';
 
 interface Props {
   entry: CollectionEntry<'work'>;
@@ -65,14 +66,23 @@ const articleJsonLd = [
     description: entry.data.summary,
     image: ogImageUrl,
     author: {
-      '@type': 'Person',
-      name: SITE.name,
-      url: SITE.url,
+      '@id': `${SITE.url}/#person`,
     },
     publisher: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: SITE.name,
       url: SITE.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: ogImageUrl,
+      },
+    },
+    wordCount: countWords(entry.body),
+    articleSection: t.categories[entry.data.category] ?? entry.data.category,
+    isPartOf: {
+      '@type': 'CollectionPage',
+      '@id': new URL(workAnchor, SITE.url).toString(),
+      name: lang === 'es' ? 'Proyectos destacados' : 'Selected work',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
