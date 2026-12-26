@@ -8,7 +8,9 @@
         "http://localhost/blog/index.html",
         "http://localhost/es/blog/index.html",
         "http://localhost/blog/debloating-samsung-galaxy-wireless-adb/index.html",
-        "http://localhost/es/blog/debloating-samsung-galaxy-wireless-adb/index.html"
+        "http://localhost/es/blog/debloating-samsung-galaxy-wireless-adb/index.html",
+        "http://localhost/work/watson-token-architecture-ci/index.html",
+        "http://localhost/es/work/watson-token-architecture-ci/index.html"
       ],
       "numberOfRuns": 3
     },

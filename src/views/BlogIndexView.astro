@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+import { getReadingTime } from '../utils/readingTime';
 
 interface Props {
   lang: Lang;
@@ -177,7 +178,7 @@ const blogIndexJsonLd = [
               <time datetime={post.data.publishedAt.toISOString()}>
                 {post.data.publishedAt.toISOString().slice(0, 10)}
               </time>
-              <span>{post.data.readingTime}</span>
+              <span>{getReadingTime(post, lang)}</span>
             </div>
 
             <div class="post-body">

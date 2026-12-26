@@ -2,7 +2,6 @@
 title: 'Cómo construí esta web con IA: revisión adversarial, prompts y las decisiones que tuve que corregir'
 description: 'Desglose detallado de cómo reconstruí danigonlinea.github.io en Astro usando Claude Opus 5.5 y Gemini 4 Neon: revisión adversarial del prompt, extractos reales, errores detectados automáticamente y decisiones humanas que cambiaron el resultado.'
 publishedAt: 2026-11-29
-readingTime: '7 min de lectura'
 tags: ['Flujos agénticos', 'Harness Engineering', 'Astro', 'Accesibilidad']
 draft: false
 lang: 'es'

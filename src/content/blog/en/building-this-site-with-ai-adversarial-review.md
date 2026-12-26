@@ -2,7 +2,6 @@
 title: 'How I built this website with AI: adversarial review, prompts, and the decisions I overruled'
 description: 'A detailed breakdown of rebuilding danigonlinea.github.io in Astro with Claude Opus 5.5 and Gemini 4 Neon: adversarial prompt review, real kickoff prompts, automated catches, and the moments where human judgment had to step in.'
 publishedAt: 2026-11-29
-readingTime: '7 min read'
 tags: ['Agentic Workflows', 'Harness Engineering', 'Astro', 'Accessibility']
 draft: false
 lang: 'en'
