@@ -1,6 +1,8 @@
+import { createHash } from 'node:crypto';
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const DIST_DIR = path.resolve('dist');
 const PORT = Number(process.env.PORT ?? 4321);
@@ -21,6 +23,12 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.ico': 'image/x-icon',
 };
+
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.xml', '.txt']);
+
+// Mirrors the production split: hashed build assets and fonts are immutable,
+// HTML and feeds are revalidated on every request.
+const IMMUTABLE_PREFIXES = ['/_astro/', '/fonts/'];
 
 async function resolveFile(urlPath) {
   const clean = decodeURIComponent(urlPath.split('?')[0]);
@@ -43,20 +51,49 @@ async function resolveFile(urlPath) {
   return null;
 }
 
+function cacheControlFor(urlPath) {
+  const pathname = new URL(urlPath, 'http://localhost').pathname;
+  return IMMUTABLE_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+    ? 'public, max-age=31536000, immutable'
+    : 'no-cache';
+}
+
+function send(req, res, status, body, urlPath, ext) {
+  const compress = /\bgzip\b/.test(req.headers['accept-encoding'] ?? '') && COMPRESSIBLE.has(ext);
+  const payload = compress ? gzipSync(body) : body;
+  const etag = `"${createHash('sha256').update(body).digest('base64url').slice(0, 16)}"`;
+  const cacheControl = cacheControlFor(urlPath);
+
+  if (status === 200 && req.headers['if-none-match'] === etag) {
+    res.writeHead(304, { ETag: etag, 'Cache-Control': cacheControl });
+    res.end();
+    return;
+  }
+
+  const headers = {
+    'Content-Type': MIME_TYPES[ext] ?? 'application/octet-stream',
+    'Cache-Control': cacheControl,
+    ETag: etag,
+    Vary: 'Accept-Encoding',
+    'Content-Length': payload.byteLength,
+  };
+  if (compress) headers['Content-Encoding'] = 'gzip';
+  res.writeHead(status, headers);
+  res.end(payload);
+}
+
 const server = http.createServer(async (req, res) => {
-  const filePath = await resolveFile(req.url ?? '/');
+  const urlPath = req.url ?? '/';
+  const filePath = await resolveFile(urlPath);
   if (filePath) {
-    const ext = path.extname(filePath);
     const body = await readFile(filePath);
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] ?? 'application/octet-stream' });
-    res.end(body);
+    send(req, res, 200, body, urlPath, path.extname(filePath));
     return;
   }
 
   try {
     const notFound = await readFile(path.join(DIST_DIR, '404.html'));
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(notFound);
+    send(req, res, 404, notFound, '/404.html', '.html');
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
