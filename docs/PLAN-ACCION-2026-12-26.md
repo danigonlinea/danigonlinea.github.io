@@ -1,9 +1,9 @@
 # Plan de acción — 2026-12-26
 
-Repo: `danigonlinea.github.io` @ `master` `2d3fe85`. Inventario fuente: `docs/audits/2026-12-21-performance-visibility-audit.md` (IDs PERF/SEO/CONT/OFF).
+Repo: `danigonlinea.github.io` @ `master` `7b6abf1`. Inventario fuente: `docs/audits/2026-12-21-performance-visibility-audit.md` (IDs PERF/SEO/CONT/OFF).
 Estado base medido hoy: `npm run lint` 0 errores · `npm run check` 0 errores · `npm run build` 25 páginas + placeholder guard OK · `npm run check:links` 27 HTML OK · `npm test` 12/12.
 
-## Hecho en esta sesión (rama `feat/seo-perf-quick-wins`)
+## Hecho — fase 1 (PR #13, mergeado y desplegado)
 
 - [x] `docs/audits/` commiteado y formateado con Prettier (antes rompía `npm run format:check`).
 - [x] SEO-03: `public/robots.txt` declara solo `sitemap-index.xml`.
@@ -11,15 +11,19 @@ Estado base medido hoy: `npm run lint` 0 errores · `npm run check` 0 errores ·
 - [x] PERF-02 + PERF-06: fuera el preload de `jetbrains-mono-latin.woff2` (31,3 KB fuera del critical path); quedan 2 preloads (Schibsted, Public Sans) y el comentario ya es exacto. HTML home 39.943 → 39.962 B.
 - [x] PERF-13 (parcial): `lighthouserc.json` añade el artículo más pesado (debloat EN/ES, 63,5 KB HTML); 6 URLs en el gate. CI verde (PR #13): las 6 URLs 100/100/100/100, LCP mediano 1,5-1,7 s, CLS 0, TBT 0 ms.
 
+## Hecho — fase 2 (PRs abiertos, CI verde)
+
+- [x] Dependabot (PR #14): override `css-select@^7.0.0` → `domutils@4.1.2`; `npm audit` 0 vulnerabilidades (antes 2 alertas, high + medium).
+- [x] SEO-05/06/27 (PR #15): `work` con `publishedAt: 2026-11-29` (fecha del commit `f0b56fb`, sin inventar) + `updatedAt` opcional; sitemap 24/24 URLs con `lastmod`; `datePublished`/`dateModified` en JSON-LD y OG de los 10 casos; RSS EN/ES 10/10 ítems con `pubDate` y `categories`.
+- [x] PERF-09 (PR #16): `scripts/serve-dist.mjs` con gzip (home 39.962 → 9.819 B), ETag/304 y `Cache-Control` (immutable en `/_astro/` y `/fonts/`).
+- [x] PERF-01 (PR #17): `inlineStylesheets: 'always'`; en CI las 6 URLs pasan de 6-7 a 5 peticiones y `render-blocking-resources` de 248-453 ms a 0 ms, todas 100/100/100/100; HTML home 39.962 → 65.857 B raw (14.704 B gzip).
+
 ## Siguiente — seguro, sin aprobación editorial
 
-1. PERF-01 `inlineStylesheets: 'always'` en `astro.config.mjs`: medir con CPU libre (hoy load avg 13,5 por otro worker; LH home osciló 87-99 y TBT 0-500 ms, no fiable).
-2. PERF-09: gzip/ETag en `scripts/serve-dist.mjs` para que Lighthouse local no marque avisos fantasma.
-3. SEO-05/06: fecha (`publishedAt`/`updatedAt`) en `src/content.config.ts` del collection `work` y lastmod en sus 10 URLs (hoy sitemap 24 URLs, solo 14 con lastmod).
-4. SEO-27/28: RSS con `pubDate` en los 5 work, barras finales y `content:encoded`.
-5. CONT-06: fechas en `llms.txt`; CONT-09: derivar `readingTime` del wordcount.
-6. PERF-13 resto: añadir el caso de estudio a LHCI cuando se confirme score ≥95 estable en CI.
-7. OFF-07: incluir `scripts/seo/ping-indexnow.mjs` en el job deploy de `ci.yml`.
+1. SEO-28: RSS con `content:encoded` (HTML renderizado de cada post).
+2. CONT-06: fechas en `llms.txt`; CONT-09: derivar `readingTime` del wordcount.
+3. PERF-13 resto: añadir el caso de estudio a LHCI (en local osciló 81-98 por carga de CPU; validar en runner de CI).
+4. OFF-07: incluir `scripts/seo/ping-indexnow.mjs` en el job deploy de `ci.yml`.
 
 ## Requiere aprobación de Daniel (copy o decisión)
 
