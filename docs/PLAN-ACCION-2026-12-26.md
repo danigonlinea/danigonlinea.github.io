@@ -9,7 +9,7 @@ Estado base medido hoy: `npm run lint` 0 errores · `npm run check` 0 errores ·
 - [x] SEO-03: `public/robots.txt` declara solo `sitemap-index.xml`.
 - [x] SEO-24 + SEO-20 parcial: `<meta name="robots" content="max-image-preview:large, max-snippet:-1">` en páginas indexables (404 mantiene `noindex`) y `twitter:site`.
 - [x] PERF-02 + PERF-06: fuera el preload de `jetbrains-mono-latin.woff2` (31,3 KB fuera del critical path); quedan 2 preloads (Schibsted, Public Sans) y el comentario ya es exacto. HTML home 39.943 → 39.962 B.
-- [x] PERF-13 (parcial): `lighthouserc.json` añade el artículo más pesado (debloat EN/ES, 63,5 KB HTML); 6 URLs en el gate.
+- [x] PERF-13 (parcial): `lighthouserc.json` añade el artículo más pesado (debloat EN/ES, 63,5 KB HTML); 6 URLs en el gate. CI verde (PR #13): las 6 URLs 100/100/100/100, LCP mediano 1,5-1,7 s, CLS 0, TBT 0 ms.
 
 ## Siguiente — seguro, sin aprobación editorial
 
