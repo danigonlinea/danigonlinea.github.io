@@ -1,4 +1,6 @@
-export type Lang = 'en' | 'es';
+export const LANGUAGES = ['en', 'es'] as const;
+
+export type Lang = (typeof LANGUAGES)[number];
 
 export const DEFAULT_LANG: Lang = 'en';
 
@@ -7,7 +9,8 @@ export function getAltLang(lang: Lang): Lang {
 }
 
 export function stripLangFromId(id: string): string {
-  return id.replace(/^(en|es)\//, '');
+  const prefix = LANGUAGES.find((lang) => id.startsWith(`${lang}/`));
+  return prefix ? id.slice(prefix.length + 1) : id;
 }
 
 export function normalizePath(path: string): string {
@@ -19,12 +22,21 @@ export function normalizePath(path: string): string {
 export function getLocalizedPath(path: string, targetLang: Lang): string {
   const normalized = normalizePath(path);
   if (normalized === '/404' || normalized === '/404.html') {
-    return targetLang === 'en' ? '/' : '/es/';
+    return targetLang === DEFAULT_LANG ? '/' : `/${targetLang}/`;
   }
-  const withoutEs =
-    normalized === '/es' ? '/' : normalized.startsWith('/es/') ? normalized.slice(3) : normalized;
 
-  const localized = targetLang === 'en' ? withoutEs : `/es${withoutEs}`;
+  let base = normalized;
+  for (const lang of LANGUAGES) {
+    if (lang === DEFAULT_LANG) continue;
+    if (base === `/${lang}`) {
+      base = '/';
+    } else if (base.startsWith(`/${lang}/`)) {
+      base = base.slice(lang.length + 1);
+    }
+  }
+
+  const localized =
+    targetLang === DEFAULT_LANG ? base : base === '/' ? `/${targetLang}/` : `/${targetLang}${base}`;
   return localized.endsWith('/') ? localized : `${localized}/`;
 }
 
