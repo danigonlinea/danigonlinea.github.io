@@ -62,12 +62,15 @@ export function getPersonJsonLd(lang: Lang = 'en') {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${SITE.url}/#person`,
     name: SITE.name,
     url: new URL(getLocalizedPath('/', lang), SITE.url).href,
     jobTitle: SITE.role,
+    email: SITE.publicEmail,
     worksFor: {
       '@type': 'Organization',
       name: SITE.company,
+      url: 'https://www.docplanner.com',
     },
     homeLocation: {
       '@type': 'Country',

@@ -6,7 +6,14 @@ import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getPersonJsonLd, SITE } from '../data/site';
-import { getLocalizedPath, normalizePath, UI, type Lang } from '../i18n/ui';
+import {
+  DEFAULT_LANG,
+  getLocalizedPath,
+  LANGUAGES,
+  normalizePath,
+  UI,
+  type Lang,
+} from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -44,19 +51,28 @@ const fullTitle =
   titleOverride ?? (title ? `${title} — ${SITE.name}` : `${SITE.name} — ${t.brandLine}`);
 const normalizedPath = normalizePath(canonicalPath);
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
-const enPath = getLocalizedPath(normalizedPath, 'en');
-const esPath = getLocalizedPath(normalizedPath, 'es');
-const enUrl = new URL(enPath, SITE.url).toString();
-const esUrl = new URL(esPath, SITE.url).toString();
+const alternates = LANGUAGES.map((altLang) => ({
+  lang: altLang,
+  url: new URL(getLocalizedPath(normalizedPath, altLang), SITE.url).toString(),
+}));
+const defaultAlternateUrl = new URL(
+  getLocalizedPath(normalizedPath, DEFAULT_LANG),
+  SITE.url,
+).toString();
 const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
 const personLd = getPersonJsonLd(lang);
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
   name: SITE.name,
   url: SITE.url,
   inLanguage: ['en', 'es'],
 };
+const ogImageAlt =
+  lang === 'es'
+    ? 'Daniel González — Ingeniería más allá del código.'
+    : 'Daniel González — Engineering beyond code.';
 const jsonLdPayload = structuredData
   ? [websiteLd, personLd, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
   : [websiteLd, personLd];
@@ -72,6 +88,9 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090b0d" media="(prefers-color-scheme: dark)" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     {noIndex ? (
@@ -82,9 +101,10 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <link rel="canonical" href={canonicalUrl} />
     {hasTranslation && (
       <>
-        <link rel="alternate" hreflang="en" href={enUrl} />
-        <link rel="alternate" hreflang="es" href={esUrl} />
-        <link rel="alternate" hreflang="x-default" href={enUrl} />
+        {alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.lang} href={alt.url} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={defaultAlternateUrl} />
       </>
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -114,8 +134,10 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={t.locale} />
     {hasTranslation && <meta property="og:locale:alternate" content={t.altLocale} />}
     {ogType === 'article' && publishedTime && (
@@ -133,6 +155,7 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Structured Data -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />

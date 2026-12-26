@@ -1,4 +1,5 @@
 import { defineCollection } from 'astro:content';
+import { LANGUAGES } from './i18n/ui';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -17,7 +18,7 @@ const work = defineCollection({
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     published: z.boolean().default(true),
-    lang: z.enum(['en', 'es']).default('en'),
+    lang: z.enum(LANGUAGES).default('en'),
   }),
 });
 
@@ -31,7 +32,7 @@ const blog = defineCollection({
     updatedAt: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    lang: z.enum(['en', 'es']).default('en'),
+    lang: z.enum(LANGUAGES).default('en'),
   }),
 });
 

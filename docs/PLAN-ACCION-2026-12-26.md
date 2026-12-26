@@ -25,23 +25,24 @@ Estado base medido hoy: `npm run lint` 0 errores · `npm run check` 0 errores ·
 - [x] PERF-13 resto: LHCI con 8 URLs (home, blog index, artículo debloat y caso Watson, EN/ES); CI verde en este PR: 8/8 URLs 100/100/100/100, LCP mediano 1,5-1,66 s, TBT 0 ms.
 - [x] OFF-07: paso `Notify IndexNow` tras el deploy en `ci.yml` (`continue-on-error: true` para no tumbar el deploy si IndexNow falla).
 
-## Siguiente — seguro, sin aprobación editorial
+## Hecho — fase 4 (decisión del dueño; PRs #20, #21 y #22)
 
-Sin ítems seguros pendientes en el inventario; solo quedan los de aprobación humana de abajo.
+- [x] PR #20 — SEO-20/21/22/23/25: `Person` y `WebSite` con `@id`, `email` y `worksFor.url`; `Article.author` por `@id`; `publisher` `Organization` con logo, `wordCount`, `articleSection` e `isPartOf`; `ProfilePage` en la home; `theme-color` claro/oscuro, `manifest.webmanifest` e iconos PNG 192/512 (`scripts/generate-icons.mjs`); `og:image:type`, `og:image:alt` y `twitter:image:alt`.
+- [x] PR #21 — SEO-15/16/17/18 + SEO-08/10/09: 16 `<title>` reescritos con `seoTitle` opcional y 16 meta descriptions reescritas; auditoría de `dist/` con 0 títulos >60 y 0 descripciones fuera de 140-155 en páginas indexables; home con `titleOverride` y blog index con descriptor; nuevos hubs `/work/` y `/es/work/` (`WorkIndexView`) y `/about/` y `/es/about/` (`AboutView`); nav, breadcrumb, CTA y 404 apuntan a los hubs; tests Playwright de 14 casos con hubs.
+- [x] PR #22 — ADR 0007 (`docs/adr/0007-german-locale-architecture.md`) e infraestructura de locales: `LANGUAGES`, `Lang` derivado, schema `lang: z.enum(LANGUAGES)`, `hreflang` iterado en `BaseLayout` y `createRssFeed(lang, context)`; la salida EN/ES no cambia.
 
-## Requiere aprobación de Daniel (copy o decisión)
+## Siguiente — fase 5 (alemán y restos)
 
-- SEO-15/16/17/18: 16 de 27 HTML con `<title>` > 60 chars y 16 con meta description > 160 chars (home 209, artículos hasta 263). Reescribir títulos/descripciones es copy publicado.
-- SEO-08/10: crear `/work/` y `/about/` (EN/ES) como hubs indexados y corregir enlaces a `/#work`.
+1. `/de`: `UI.de`, `copy` alemán en las 6 vistas, rutas `/de`, selector de 3 idiomas (fase 2 del ADR 0007).
+2. Traducción DE de los 5 artículos y 5 casos de estudio (~7.000 palabras), sitemap con locales DE, `llms.txt`, tests y LHCI (`de`) (fase 3 del ADR).
+3. SEO-11 diferido con recomendación: 20 tags únicos por idioma sobre 5 posts, todos con 1 solo post; crear 40 páginas de un post va contra "ship density, not empty shells". Retomar cuando algún tag tenga >= 3 posts.
+4. SEO-19 diferido con recomendación: OG por página con satori/resvg exige fuentes TTF/OTF (el repo solo tiene `.woff2`); requiere decidir dependencias o generación con navegador en build.
+
+## Requiere aprobación de Daniel (decisión)
+
 - SEO-14 / CONT-01: 6 temas del backlog editorial en `CONTENT.md` (0 publicados; 5 artículos y 5 casos por idioma hoy).
-- SEO-11/19/21/22/23/25: tags navegables, OG por página, JSON-LD Person `@id`/ProfilePage, manifest/theme-color.
-- OFF-01: dominio propio (decisión de marca; hoy `danigonlinea.github.io`, 1 impresión GSC en 28 días).
-- Idioma: el sitio solo tiene `en`/`es` en `astro.config.mjs`, `content.config.ts` y rutas. La regla ES+EN+DE exige ADR + rutas `/de`; no hay contenido nuevo en esta sesión, así que no se implementa sin decisión.
-
-## Bloqueos humanos (GSC / cuentas)
-
-- SEO-01/02/04: solicitar indexación de 24 URLs y reenviar sitemap en Search Console (capturas).
-- OFF-08: verificar Bing Webmaster Tools. OFF-04: URL en bios. OFF-02/03/05/06: backlinks/syndication.
+- OFF-01: dominio propio (decisión de marca; el dueño lo deja para otro día).
+- SEO-01/02/04 y OFF-08: indexación en GSC y alta en Bing Webmaster Tools (humano).
 
 ## Nota
 

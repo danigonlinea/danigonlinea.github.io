@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SystemLoopDiagram from '../components/SystemLoopDiagram.astro';
 import SocialLinksList from '../components/SocialLinksList.astro';
 import { SITE, SOCIAL_LINKS } from '../data/site';
-import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+import { getLocalizedPath, stripLangFromId, UI, type Lang } from '../i18n/ui';
 import { getReadingTime } from '../utils/readingTime';
 
 interface Props {
@@ -14,6 +14,17 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI[lang];
 const prefix = lang === 'en' ? '' : '/es';
+const profilePageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(getLocalizedPath('/', lang), SITE.url).toString(),
+  name: SITE.name,
+  description: UI[lang].defaultDescription,
+  inLanguage: lang,
+  mainEntity: {
+    '@id': `${SITE.url}/#person`,
+  },
+};
 
 const perspectiveSources = {
   productivity: 'https://doi.org/10.1287/mnsc.2025.00535',
@@ -305,7 +316,7 @@ const copy =
       };
 ---
 
-<BaseLayout lang={lang} titleOverride={t.homeTitle}>
+<BaseLayout lang={lang} titleOverride={t.homeTitle} structuredData={profilePageJsonLd}>
   <!-- 1. IDENTITY & ONLINE CV HEADER -->
   <section class="profile-hero band" aria-labelledby="hero-heading">
     <div class="hero-intro">

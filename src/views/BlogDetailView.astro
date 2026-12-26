@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 import { stripLangFromId, type Lang } from '../i18n/ui';
-import { getReadingTime } from '../utils/readingTime';
+import { countWords, getReadingTime } from '../utils/readingTime';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -64,14 +64,25 @@ const articleJsonLd = [
     datePublished: post.data.publishedAt.toISOString(),
     dateModified: (post.data.updatedAt ?? post.data.publishedAt).toISOString(),
     author: {
-      '@type': 'Person',
-      name: SITE.name,
-      url: SITE.url,
+      '@id': `${SITE.url}/#person`,
     },
     publisher: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: SITE.name,
       url: SITE.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: ogImageUrl,
+      },
+    },
+    wordCount: countWords(post.body),
+    articleSection:
+      post.data.tags[0] ?? (lang === 'es' ? 'Ingeniería de software' : 'Software engineering'),
+    isPartOf: {
+      '@type': 'Blog',
+      '@id': new URL(`${prefix}/blog/#blog`, SITE.url).toString(),
+      name: 'Blog',
+      url: new URL(`${prefix}/blog/`, SITE.url).toString(),
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
