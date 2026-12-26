@@ -22,7 +22,7 @@ Estado base medido hoy: `npm run lint` 0 errores · `npm run check` 0 errores ·
 
 - [x] SEO-28: RSS EN/ES con `content:encoded` renderizado (10/10 ítems: 5 artículos + 5 casos de estudio).
 - [x] CONT-06: `llms.txt` con `Last updated: 2026-12-15` y fecha por entrada (20/20); CONT-09: `readingTime` derivado del body a 200 palabras/minuto y campo eliminado del schema y del frontmatter.
-- [x] PERF-13 resto: LHCI con 8 URLs (home, blog index, artículo debloat y caso Watson, EN/ES).
+- [x] PERF-13 resto: LHCI con 8 URLs (home, blog index, artículo debloat y caso Watson, EN/ES); CI verde en este PR: 8/8 URLs 100/100/100/100, LCP mediano 1,5-1,66 s, TBT 0 ms.
 - [x] OFF-07: paso `Notify IndexNow` tras el deploy en `ci.yml` (`continue-on-error: true` para no tumbar el deploy si IndexNow falla).
 
 ## Siguiente — seguro, sin aprobación editorial
