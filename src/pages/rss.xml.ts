@@ -17,11 +17,13 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.publishedAt,
+      categories: post.data.tags,
       link: `/blog/${stripLangFromId(post.id)}`,
     })),
     ...workEntries.map((study) => ({
       title: `Case Study: ${study.data.title}`,
       description: study.data.summary,
+      pubDate: study.data.publishedAt,
       link: `/work/${stripLangFromId(study.id)}`,
     })),
   ];

@@ -51,6 +51,39 @@ function buildBlogLastmodMap() {
 
 const blogLastmod = buildBlogLastmodMap();
 
+function buildWorkLastmodMap() {
+  const map = new Map();
+
+  for (const lang of ['en', 'es']) {
+    const dir = path.resolve('src/content/work', lang);
+    if (!existsSync(dir)) continue;
+
+    for (const file of readdirSync(dir)) {
+      if (!file.endsWith('.md')) continue;
+      const content = readFileSync(path.join(dir, file), 'utf8');
+      const fm = content.match(/^---\n([\s\S]*?)\n---/);
+      if (!fm) continue;
+      const publishedMatch = fm[1].match(/^published:\s*false$/m);
+      if (publishedMatch) continue;
+
+      const updated = fm[1].match(/^updatedAt:\s*['\"]?([^\n'\"]+)['\"]?$/m)?.[1]?.trim();
+      const published = fm[1].match(/^publishedAt:\s*['\"]?([^\n'\"]+)['\"]?$/m)?.[1]?.trim();
+      const rawDate = updated || published;
+      if (!rawDate) continue;
+
+      const parsed = new Date(rawDate);
+      if (Number.isNaN(parsed.valueOf())) continue;
+      const slug = file.replace(/\.md$/, '');
+      const route = lang === 'en' ? `/work/${slug}/` : `/es/work/${slug}/`;
+      map.set(route, parsed.toISOString());
+    }
+  }
+
+  return map;
+}
+
+const workLastmod = buildWorkLastmodMap();
+
 export default defineConfig({
   site: 'https://danigonlinea.github.io',
   output: 'static',
@@ -81,7 +114,9 @@ export default defineConfig({
         },
       },
       serialize(item) {
-        const lastmod = blogLastmod.get(new URL(item.url).pathname);
+        const lastmod =
+          blogLastmod.get(new URL(item.url).pathname) ??
+          workLastmod.get(new URL(item.url).pathname);
         if (lastmod) {
           item.lastmod = lastmod;
         }

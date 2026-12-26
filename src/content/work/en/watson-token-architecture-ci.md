@@ -7,6 +7,7 @@ teamContext: 'Docplanner design system team'
 category: 'design-systems'
 practiceStatus: 'established'
 order: 1
+publishedAt: 2026-11-29
 published: true
 lang: 'en'
 ---
