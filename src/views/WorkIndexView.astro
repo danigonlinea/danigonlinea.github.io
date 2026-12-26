@@ -1,0 +1,218 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { stripLangFromId, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const prefix = lang === 'en' ? '' : '/es';
+const entries = (
+  await getCollection('work', ({ data }) => data.published && data.lang === lang)
+).sort((a, b) => a.data.order - b.data.order);
+
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Proyectos y casos de estudio',
+        description:
+          'Casos de estudio de Daniel González sobre sistemas de diseño, harness engineering con IA, revisión de código, orquestación de agentes y esta web.',
+        heading: 'Proyectos y casos de estudio',
+        lead: 'Casos de estudio breves sobre problemas reales de ingeniería: qué había que resolver, las restricciones, mi papel frente al del equipo, decisiones y qué se comprobó.',
+        ariaCaseStudies: 'Casos de estudio',
+        roleLabel: 'MI ROL',
+        readCaseStudy: 'Leer el caso de estudio →',
+      }
+    : {
+        title: 'Selected work and case studies',
+        description:
+          'Case studies by Daniel González on design systems, AI harness engineering, code review, agent orchestration and building this bilingual website.',
+        heading: 'Selected work and case studies',
+        lead: 'Short case studies about real engineering problems: what needed solving, the constraints, my role versus the team’s, the decisions, and what was verified.',
+        ariaCaseStudies: 'Case studies',
+        roleLabel: 'MY ROLE',
+        readCaseStudy: 'Read the case study →',
+      };
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.heading,
+  description: copy.description,
+  url: new URL(`${prefix}/work/`, SITE.url).toString(),
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: entries.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.data.title,
+      url: new URL(`${prefix}/work/${stripLangFromId(entry.id)}/`, SITE.url).toString(),
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  structuredData={collectionJsonLd}
+  lang={lang}
+>
+  <section class="band page-head">
+    <h1>{copy.heading}</h1>
+    <p class="page-lead">{copy.lead}</p>
+  </section>
+
+  <section class="band band-panel work-band" aria-label={copy.ariaCaseStudies}>
+    <div class="work-list">
+      {entries.map((entry) => {
+        const slug = stripLangFromId(entry.id);
+        return (
+          <article class="work-row">
+            <div class="work-meta mono">
+              <span>{entry.data.period}</span>
+              <span>{t.categories[entry.data.category] ?? entry.data.category}</span>
+              <span
+                class:list={[
+                  'tag',
+                  entry.data.practiceStatus === 'established'
+                    ? 'tag-established'
+                    : 'tag-experimental',
+                ]}
+              >
+                {t.practiceStatus[entry.data.practiceStatus] ?? entry.data.practiceStatus}
+              </span>
+            </div>
+
+            <div class="work-main">
+              <h2>
+                <a href={`${prefix}/work/${slug}/`}>{entry.data.title}</a>
+              </h2>
+              <p class="work-summary">{entry.data.summary}</p>
+              <dl class="work-facts">
+                <dt class="mono">{copy.roleLabel}</dt>
+                <dd>{entry.data.role}</dd>
+              </dl>
+              <p class="work-cta">
+                <a href={`${prefix}/work/${slug}/`}>{copy.readCaseStudy}</a>
+              </p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .page-lead {
+    margin-top: 0.9rem;
+    color: var(--fg-secondary);
+    max-width: 62ch;
+  }
+
+  .work-band {
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-list {
+    display: grid;
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem 2.5rem;
+    padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-row:last-child {
+    border-bottom: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .work-row {
+      grid-template-columns: clamp(11rem, 22%, 15rem) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .work-main {
+    min-width: 0;
+  }
+
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .work-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .work-main h2 {
+    font-size: 1.25rem;
+  }
+
+  .work-main h2 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .work-main h2 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .work-summary {
+    margin-top: 0.65rem;
+    color: var(--fg-secondary);
+  }
+
+  .work-facts {
+    margin: 1rem 0 0;
+  }
+
+  .work-facts dt {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .work-facts dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--fg-secondary);
+  }
+
+  .work-cta {
+    margin-top: 1.1rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .work-cta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>

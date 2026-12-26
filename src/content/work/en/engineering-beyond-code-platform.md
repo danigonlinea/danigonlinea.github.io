@@ -1,6 +1,6 @@
 ---
 title: 'Building this bilingual website'
-summary: 'I rebuilt my portfolio in English and Spanish and used the project to try a development process where AI-assisted changes go through browser tests and human review.'
+summary: 'I rebuilt my portfolio in English and Spanish and tested a workflow where AI-assisted changes pass browser tests, accessibility checks and human review.'
 period: '2026'
 role: 'Chose the direction, wrote the content and reviewed the build'
 teamContext: 'Personal project built with AI assistance'

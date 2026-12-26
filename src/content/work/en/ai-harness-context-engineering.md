@@ -1,6 +1,6 @@
 ---
 title: 'Setting up my AI coding tools'
-summary: 'I reviewed what my AI coding assistants could do and built a way to keep project decisions and notes available between sessions.'
+summary: 'I reviewed what my AI coding assistants could do and built a way to keep project decisions, context and notes reliably available between sessions.'
 period: '2026'
 role: 'Designed and maintain the setup'
 teamContext: 'Personal project'

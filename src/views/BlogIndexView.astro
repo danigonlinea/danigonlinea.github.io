@@ -20,9 +20,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lan
 const copy =
   lang === 'es'
     ? {
-        title: 'Blog',
+        title: 'Ingeniería de software, arquitectura e IA',
         description:
-          'Blog técnico de Daniel González sobre ingeniería de software, arquitectura frontend, sistemas de diseño, harness y context engineering, accesibilidad web y agentes de código.',
+          'Notas de ingeniería de Daniel González sobre arquitectura, sistemas de diseño, accesibilidad web, verificación y trabajo con agentes de código con IA.',
         heading: 'Blog',
         lead: 'Notas y artículos nacidos del trabajo real de ingeniería: arquitectura frontend, sistemas de diseño, harness y context engineering, accesibilidad, verificación y trabajo con agentes de código.',
         ariaPublished: 'Artículos publicados',
@@ -64,9 +64,9 @@ const copy =
         ],
       }
     : {
-        title: 'Blog',
+        title: 'Software engineering, architecture & AI',
         description:
-          'Technical blog by Daniel González covering software engineering, frontend architecture, design systems, harness and context engineering, web accessibility, and working with AI coding agents.',
+          'Engineering notes by Daniel González on software architecture, design systems, web accessibility, verification and working with AI coding agents.',
         heading: 'Blog',
         lead: 'Notes and articles from real engineering work—covering frontend architecture, design systems, harness and context engineering, accessibility, verification, and how I work with AI coding agents.',
         ariaPublished: 'Published articles',

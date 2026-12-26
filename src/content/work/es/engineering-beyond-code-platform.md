@@ -1,6 +1,6 @@
 ---
 title: 'Cómo construí este sitio bilingüe'
-summary: 'Reconstruí mi portafolio en español e inglés y aproveché el proyecto para probar una forma de trabajar en la que los cambios hechos con ayuda de IA pasan por pruebas en el navegador y revisión humana.'
+summary: 'Reconstruí mi portafolio en español e inglés y probé un flujo donde los cambios con IA pasan pruebas en navegador, accesibilidad y revisión humana.'
 period: '2026'
 role: 'Dirección del proyecto, redacción y revisión técnica'
 teamContext: 'Proyecto personal con apoyo de IA'

@@ -10,6 +10,7 @@ import { getLocalizedPath, normalizePath, UI, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
+  titleOverride?: string;
   description?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
@@ -24,6 +25,7 @@ interface Props {
 
 const {
   title,
+  titleOverride,
   lang = 'en',
   description,
   canonicalPath = Astro.url.pathname,
@@ -38,7 +40,8 @@ const {
 
 const t = UI[lang];
 const metaDescription = description ?? t.defaultDescription;
-const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${t.brandLine}`;
+const fullTitle =
+  titleOverride ?? (title ? `${title} — ${SITE.name}` : `${SITE.name} — ${t.brandLine}`);
 const normalizedPath = normalizePath(canonicalPath);
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
 const enPath = getLocalizedPath(normalizedPath, 'en');

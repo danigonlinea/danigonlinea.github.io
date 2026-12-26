@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinksList from '../components/SocialLinksList.astro';
+import { SITE } from '../data/site';
+import { getLocalizedPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const prefix = lang === 'en' ? '' : '/es';
+
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Sobre mí — Senior Software Engineer',
+        description:
+          'Sobre Daniel González, Senior Software Engineer en España: arquitectura multi-equipo, sistemas de diseño, SDD, harness engineering y verificación.',
+        heading: 'Sobre mí',
+        lead: 'Soy Daniel González, ingeniero de software con experiencia en frontend y UI/UX. Hoy aporto valor más allá de escribir código: arquitectura multi-equipo, gestión técnica de proyectos, Spec-Driven Development y harness engineering para que personas y agentes de IA entreguen software bien hecho.',
+        body: 'Trabajo desde España en inglés y español. Valoro los equipos que comunican sus decisiones con claridad y comprueban que el software funciona en la práctica.',
+        highlightsHeading: 'Cómo trabajo',
+        highlights: [
+          'Prevengo fallos con arquitectura limpia, especificaciones SDD y pruebas reales en navegador en lugar de apagar incendios.',
+          'Trabajo con Diseño para que la biblioteca de componentes responda a las necesidades de los equipos de producto.',
+          'Uso agentes de IA con permisos acotados y compruebo sus cambios con pruebas en el navegador y controles de integración continua.',
+        ],
+        factsHeading: 'PERFIL Y CONTACTO',
+        roleLabel: 'TÍTULO PROFESIONAL',
+        roleValue: SITE.role,
+        stackLabel: 'STACK MODERNO (2026)',
+        stackValue:
+          'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Accesibilidad web',
+        modeLabel: 'UBICACIÓN E IDIOMAS',
+        modeValue: 'España · Inglés y español',
+        workLink: 'Ver proyectos y casos de estudio →',
+        blogLink: 'Leer el blog →',
+      }
+    : {
+        title: 'About — Senior Software Engineer',
+        description:
+          'About Daniel González, Senior Software Engineer in Spain: multi-team architecture, design systems, Spec-Driven Development and AI harness engineering.',
+        heading: 'About',
+        lead: 'I am Daniel González, a software engineer with a background in frontend and UI/UX. Today I bring leverage well beyond writing code: multi-team architecture, technical project management, Spec-Driven Development, and AI harness engineering—with high standards for work done right.',
+        body: 'I work from Spain in English and Spanish. I value teams that communicate decisions clearly and check how software works in practice.',
+        highlightsHeading: 'How I work',
+        highlights: [
+          'Prevent problems early with clean architecture, written SDD specs, and real browser tests instead of firefighting.',
+          'Work with Design to make sure the component library serves product teams’ needs.',
+          'Use AI agents with scoped permissions and check their changes with browser tests and continuous integration.',
+        ],
+        factsHeading: 'PROFILE & CONTACT',
+        roleLabel: 'PROFESSIONAL TITLE',
+        roleValue: SITE.role,
+        stackLabel: 'MODERN STACK (2026)',
+        stackValue:
+          'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Web accessibility',
+        modeLabel: 'LOCATION & LANGUAGES',
+        modeValue: 'Spain · English & Spanish',
+        workLink: 'See selected work →',
+        blogLink: 'Read the blog →',
+      };
+
+const profilePageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(getLocalizedPath('/about/', lang), SITE.url).toString(),
+  name: `${SITE.name} — ${copy.heading}`,
+  description: copy.description,
+  inLanguage: lang,
+  mainEntity: {
+    '@id': `${SITE.url}/#person`,
+  },
+};
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  structuredData={profilePageJsonLd}
+  lang={lang}
+>
+  <section class="band page-head">
+    <h1>{copy.heading}</h1>
+  </section>
+
+  <section class="band about-band">
+    <div class="about-grid">
+      <div class="about-copy">
+        <p class="about-lead">{copy.lead}</p>
+        <p class="about-body">{copy.body}</p>
+        <h2 class="highlights-heading">{copy.highlightsHeading}</h2>
+        <ul class="about-list">
+          {copy.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p class="about-links">
+          <a href={`${prefix}/work/`}>{copy.workLink}</a>
+          <a href={`${prefix}/blog/`}>{copy.blogLink}</a>
+        </p>
+      </div>
+
+      <aside class="about-panel" aria-label={copy.factsHeading}>
+        <h2 class="rail-title mono">{copy.factsHeading}</h2>
+        <dl class="facts-dl">
+          <div>
+            <dt class="mono">{copy.roleLabel}</dt>
+            <dd>{copy.roleValue}</dd>
+          </div>
+          <div>
+            <dt class="mono">{copy.stackLabel}</dt>
+            <dd>{copy.stackValue}</dd>
+          </div>
+          <div>
+            <dt class="mono">{copy.modeLabel}</dt>
+            <dd>{copy.modeValue}</dd>
+          </div>
+        </dl>
+        <div class="about-social">
+          <SocialLinksList lang={lang} />
+        </div>
+        {SITE.publicEmail && (
+          <p class="about-email mono">
+            <a href={`mailto:${SITE.publicEmail}`}>{SITE.publicEmail}</a>
+          </p>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .about-band {
+    padding-top: 1.5rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem 3rem;
+  }
+
+  @media (min-width: 58rem) {
+    .about-grid {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+  }
+
+  .about-copy {
+    min-width: 0;
+  }
+
+  .about-lead {
+    margin-top: 1rem;
+    font-size: var(--text-lg);
+    color: var(--fg);
+    max-width: 58ch;
+  }
+
+  .about-body {
+    margin-top: 0.9rem;
+    color: var(--fg-secondary);
+    max-width: 58ch;
+  }
+
+  .highlights-heading {
+    margin-top: 1.6rem;
+    font-size: 1.125rem;
+  }
+
+  .about-list {
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.65rem;
+    color: var(--fg-secondary);
+    max-width: 58ch;
+  }
+
+  .about-links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-weight: 500;
+  }
+
+  .about-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .about-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  .rail-title {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+
+  .facts-dl {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .facts-dl dt {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .facts-dl dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--fg-secondary);
+  }
+
+  .about-social {
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .about-email {
+    margin-top: 1rem;
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+  }
+</style>
