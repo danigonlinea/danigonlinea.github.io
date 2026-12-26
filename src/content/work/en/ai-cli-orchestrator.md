@@ -1,6 +1,7 @@
 ---
 title: 'A tool for coordinating AI coding assistants'
-summary: 'I built a prototype to keep track of tasks assigned to different coding assistants and review their work before combining changes.'
+seoTitle: 'Coordinating AI coding assistants'
+summary: 'I built a prototype to track tasks assigned to several AI coding assistants, compare their output and review the work before merging any change.'
 period: '2025–2026'
 role: 'Designed and built the prototype'
 teamContext: 'Personal project'

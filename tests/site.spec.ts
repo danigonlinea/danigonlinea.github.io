@@ -9,6 +9,8 @@ const TEMPLATES = [
   ['blog index', '/blog/', '/es/blog/'],
   ['article', ARTICLE, `/es${ARTICLE}`],
   ['case study', CASE_STUDY, `/es${CASE_STUDY}`],
+  ['work hub', '/work/', '/es/work/'],
+  ['about hub', '/about/', '/es/about/'],
   ['404', '/missing-page'],
 ] as const;
 

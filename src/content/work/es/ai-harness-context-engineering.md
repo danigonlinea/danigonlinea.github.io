@@ -1,5 +1,6 @@
 ---
 title: 'Cómo organizo mis herramientas de programación con IA'
+seoTitle: 'Cómo organizo mis herramientas de IA'
 summary: 'Revisé qué podían hacer mis asistentes de programación con IA y preparé una forma de conservar las decisiones y notas de cada proyecto entre sesiones.'
 period: '2026'
 role: 'Diseño y mantenimiento de la configuración'

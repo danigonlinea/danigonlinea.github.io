@@ -1,5 +1,6 @@
 ---
 title: 'Una herramienta para coordinar asistentes de programación con IA'
+seoTitle: 'Coordinar asistentes de código con IA'
 summary: 'Construí un prototipo para seguir las tareas asignadas a distintos asistentes de programación y revisar su trabajo antes de integrar los cambios.'
 period: '2025–2026'
 role: 'Diseño y desarrollo del prototipo'

@@ -1,5 +1,6 @@
 ---
 title: 'Un experimento de revisión de código con IA'
+seoTitle: 'Revisión de código con IA: experimento'
 summary: 'Probé a dar preguntas concretas a asistentes de IA para revisar cambios de código y contrasté sus comentarios con el código y su comportamiento.'
 period: '2025–2026'
 role: 'Diseño y ejecución del experimento'

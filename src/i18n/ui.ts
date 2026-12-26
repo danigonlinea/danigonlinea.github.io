@@ -51,14 +51,15 @@ export const UI = {
     supportingLine:
       'Building systems that enable people, teams, and AI agents to deliver better software.',
     defaultDescription:
-      'Daniel González — Senior Software Engineer focused on Architecture, Technical Project Management, Cross-Team Delivery, Spec-Driven Development (SDD), Design Systems, and AI Harness Engineering. Based in Spain.',
+      'Daniel González — Senior Software Engineer focused on software architecture, design systems, accessibility, verification and AI harness engineering. Spain.',
+    homeTitle: 'Daniel González — Senior Software Engineer, Architecture, AI',
     location: 'Spain',
     navAriaLabel: 'Primary',
     nav: [
       { label: 'Experience', href: '/#experience' },
-      { label: 'Work', href: '/#work' },
+      { label: 'Work', href: '/work/' },
       { label: 'Blog', href: '/#blog' },
-      { label: 'About', href: '/#about' },
+      { label: 'About', href: '/about/' },
     ],
     theme: {
       lightLabel: 'Light',
@@ -104,14 +105,15 @@ export const UI = {
     supportingLine:
       'Diseñando sistemas que permiten a personas, equipos y agentes de IA entregar mejor software.',
     defaultDescription:
-      'Daniel González — Senior Software Engineer con experiencia en arquitectura, gestión técnica de proyectos, colaboración entre equipos, Spec-Driven Development (SDD), sistemas de diseño y harness engineering. Desde España.',
+      'Daniel González — Senior Software Engineer centrado en arquitectura, sistemas de diseño, accesibilidad, verificación y harness engineering con IA. España.',
+    homeTitle: 'Daniel González — Senior Software Engineer, Arquitectura, IA',
     location: 'España',
     navAriaLabel: 'Navegación principal',
     nav: [
       { label: 'Experiencia', href: '/es/#experience' },
-      { label: 'Proyectos', href: '/es/#work' },
+      { label: 'Proyectos', href: '/es/work/' },
       { label: 'Blog', href: '/es/#blog' },
-      { label: 'Sobre mí', href: '/es/#about' },
+      { label: 'Sobre mí', href: '/es/about/' },
     ],
     theme: {
       lightLabel: 'Claro',

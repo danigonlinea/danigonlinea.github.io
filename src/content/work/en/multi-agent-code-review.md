@@ -1,6 +1,6 @@
 ---
 title: 'Experimenting with AI-assisted code review'
-summary: 'I tried giving AI assistants specific questions about a change and checked their comments against the code and its behavior.'
+summary: 'I tested giving AI assistants specific questions about a change and checked their comments against the real code, tests and observable behavior.'
 period: '2025–2026'
 role: 'Designed and ran the experiment'
 teamContext: 'Personal project'
