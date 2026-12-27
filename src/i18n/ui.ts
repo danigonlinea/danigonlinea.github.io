@@ -1,11 +1,11 @@
-export const LANGUAGES = ['en', 'es'] as const;
+export const LANGUAGES = ['en', 'es', 'de'] as const;
 
 export type Lang = (typeof LANGUAGES)[number];
 
 export const DEFAULT_LANG: Lang = 'en';
 
-export function getAltLang(lang: Lang): Lang {
-  return lang === 'en' ? 'es' : 'en';
+export function getAltLangs(lang: Lang): Lang[] {
+  return LANGUAGES.filter((candidate) => candidate !== lang);
 }
 
 export function stripLangFromId(id: string): string {
@@ -68,12 +68,13 @@ export const UI = {
       toDarkAria: 'Switch to dark theme',
     },
     langSwitch: {
-      label: 'ES',
-      ariaLabel: 'ES — Cambiar a español',
+      code: 'EN',
+      name: 'English',
+      ariaLabel: 'EN — Switch to English',
     },
     opensInNewTab: ' (opens in a new tab)',
     footer: {
-      locationAndLanguages: 'Spain · English & Spanish',
+      locationAndLanguages: 'Spain · English, Spanish & German',
       navHeading: 'Navigation',
       home: 'Home',
       allBlog: 'All blog posts',
@@ -82,7 +83,7 @@ export const UI = {
       elsewhereHeading: 'Elsewhere',
       email: 'Email',
       bottomLeft: 'Built with Astro · Self-hosted fonts',
-      bottomRight: 'Web accessibility · Dark & Light themes · EN / ES',
+      bottomRight: 'Web accessibility · Dark & Light themes · EN / ES / DE',
     },
     categories: {
       'design-systems': 'Design Systems',
@@ -122,12 +123,13 @@ export const UI = {
       toDarkAria: 'Cambiar a tema oscuro',
     },
     langSwitch: {
-      label: 'EN',
-      ariaLabel: 'EN — Switch to English',
+      code: 'ES',
+      name: 'Español',
+      ariaLabel: 'ES — Cambiar a español',
     },
     opensInNewTab: ' (se abre en una nueva pestaña)',
     footer: {
-      locationAndLanguages: 'España · Inglés y español',
+      locationAndLanguages: 'España · Inglés, español y alemán',
       navHeading: 'Navegación',
       home: 'Inicio',
       allBlog: 'Todos los artículos',
@@ -136,7 +138,7 @@ export const UI = {
       elsewhereHeading: 'Perfiles',
       email: 'Correo',
       bottomLeft: 'Construido con Astro · Fuentes autoalojadas',
-      bottomRight: 'Accesibilidad web · Temas oscuro y claro · EN / ES',
+      bottomRight: 'Accesibilidad web · Temas oscuro y claro · EN / ES / DE',
     },
     categories: {
       'design-systems': 'Sistemas de diseño',
@@ -147,6 +149,61 @@ export const UI = {
     practiceStatus: {
       established: 'consolidado',
       experimental: 'experimental',
+    } as Record<string, string>,
+  },
+  de: {
+    locale: 'de_DE',
+    altLocale: 'en_US',
+    rssHref: '/de/rss.xml',
+    rssTitle: 'Daniel González — Blog & Projekte',
+    skipToMain: 'Zum Hauptinhalt springen',
+    brandLine: 'Engineering über den Code hinaus.',
+    supportingLine:
+      'Systeme bauen, mit denen Menschen, Teams und KI-Agenten bessere Software liefern.',
+    defaultDescription:
+      'Daniel González — Senior Software Engineer für Architektur, Designsysteme, Barrierefreiheit, Verifikation und KI-Harness-Engineering. Spanien.',
+    homeTitle: 'Daniel González — Senior Software Engineer, Architektur, KI',
+    location: 'Spanien',
+    navAriaLabel: 'Hauptnavigation',
+    nav: [
+      { label: 'Erfahrung', href: '/de/#experience' },
+      { label: 'Projekte', href: '/de/work/' },
+      { label: 'Blog', href: '/de/#blog' },
+      { label: 'Über mich', href: '/de/about/' },
+    ],
+    theme: {
+      lightLabel: 'Hell',
+      darkLabel: 'Dunkel',
+      toLightAria: 'Hell — Theme aktivieren',
+      toDarkAria: 'Dunkel — Theme aktivieren',
+    },
+    langSwitch: {
+      code: 'DE',
+      name: 'Deutsch',
+      ariaLabel: 'DE — Zu Deutsch wechseln',
+    },
+    opensInNewTab: ' (öffnet in einem neuen Tab)',
+    footer: {
+      locationAndLanguages: 'Spanien · Englisch, Spanisch & Deutsch',
+      navHeading: 'Navigation',
+      home: 'Start',
+      allBlog: 'Alle Blogartikel',
+      allBlogHref: '/de/blog/',
+      rss: 'RSS-Feed',
+      elsewhereHeading: 'Profile',
+      email: 'E-Mail',
+      bottomLeft: 'Erstellt mit Astro · Selbst gehostete Schriften',
+      bottomRight: 'Barrierefreiheit · Dunkles & helles Theme · EN / ES / DE',
+    },
+    categories: {
+      'design-systems': 'Designsysteme',
+      'harness-context': 'KI-Werkzeuge',
+      'agentic-workflows': 'Arbeit mit KI',
+      automation: 'Automatisierung',
+    } as Record<string, string>,
+    practiceStatus: {
+      established: 'etabliert',
+      experimental: 'experimentell',
     } as Record<string, string>,
   },
 } as const;

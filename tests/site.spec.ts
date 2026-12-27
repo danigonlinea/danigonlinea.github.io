@@ -5,12 +5,12 @@ const ARTICLE = '/blog/spec-driven-development-design-system-components-figma/';
 const CASE_STUDY = '/work/watson-token-architecture-ci/';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const TEMPLATES = [
-  ['home', '/', '/es/'],
-  ['blog index', '/blog/', '/es/blog/'],
-  ['article', ARTICLE, `/es${ARTICLE}`],
-  ['case study', CASE_STUDY, `/es${CASE_STUDY}`],
-  ['work hub', '/work/', '/es/work/'],
-  ['about hub', '/about/', '/es/about/'],
+  ['home', '/', '/es/', '/de/'],
+  ['blog index', '/blog/', '/es/blog/', '/de/blog/'],
+  ['article', ARTICLE, `/es${ARTICLE}`, `/de${ARTICLE}`],
+  ['case study', CASE_STUDY, `/es${CASE_STUDY}`, `/de${CASE_STUDY}`],
+  ['work hub', '/work/', '/es/work/', '/de/work/'],
+  ['about hub', '/about/', '/es/about/', '/de/about/'],
   ['404', '/missing-page'],
 ] as const;
 
@@ -20,6 +20,11 @@ async function expectNoHorizontalOverflow(page: Page) {
     return document.documentElement.scrollWidth - document.documentElement.clientWidth;
   });
   expect(overflow, `${page.url()} at ${page.viewportSize()?.width}px`).toBeLessThanOrEqual(1);
+}
+
+async function selectLanguage(page: Page, targetName: RegExp) {
+  await page.locator('[data-lang-menu] > summary').click();
+  await page.locator('[data-lang-menu]').getByRole('link', { name: targetName }).click();
 }
 
 for (const [template, ...routes] of TEMPLATES) {
@@ -35,8 +40,8 @@ for (const [template, ...routes] of TEMPLATES) {
         await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveCount(0);
       }
       const html = page.locator('html');
-      const isSpanish = route.startsWith('/es/');
-      await expect(html).toHaveAttribute('lang', isSpanish ? 'es' : 'en');
+      const expectedLang = route.startsWith('/es/') ? 'es' : route.startsWith('/de/') ? 'de' : 'en';
+      await expect(html).toHaveAttribute('lang', expectedLang);
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
       for (const colorScheme of ['dark', 'light'] as const) {
         await page.emulateMedia({ colorScheme });
@@ -55,20 +60,55 @@ test('language switch and canonical URLs agree for the same article', async ({ p
     'href',
     new RegExp(`^https://[^/]+${ARTICLE}$`),
   );
-  await expect(page.locator('link[hreflang="es"]')).toHaveAttribute(
-    'href',
-    new RegExp(`/es${ARTICLE}$`),
-  );
-
-  await page.getByRole('link', { name: /Cambiar a español/ }).click();
-  await expect(page).toHaveURL(new RegExp(`/es${ARTICLE}$`));
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
     'href',
     new RegExp(`^https://[^/]+${ARTICLE}$`),
   );
+  await expect(page.locator('link[hreflang="es"]')).toHaveAttribute(
+    'href',
+    new RegExp(`/es${ARTICLE}$`),
+  );
+  await expect(page.locator('link[hreflang="de"]')).toHaveAttribute(
+    'href',
+    new RegExp(`/de${ARTICLE}$`),
+  );
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
+    'href',
+    new RegExp(`^https://[^/]+${ARTICLE}$`),
+  );
 
-  await page.getByRole('link', { name: /Switch to English/ }).click();
+  // Escape closes the language menu and returns focus to its summary trigger.
+  const trigger = page.locator('[data-lang-menu] > summary');
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-lang-menu]')).toHaveAttribute('open', '');
+  await expect(
+    page.locator('[data-lang-menu]').getByRole('link', { name: /EN\s+English/ }),
+  ).toHaveAttribute('aria-current', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-lang-menu]')).not.toHaveAttribute('open', '');
+  await expect(trigger).toBeFocused();
+
+  await selectLanguage(page, /ES\s+Español/);
+  await expect(page).toHaveURL(new RegExp(`/es${ARTICLE}$`));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('link[hreflang="de"]')).toHaveAttribute(
+    'href',
+    new RegExp(`/de${ARTICLE}$`),
+  );
+
+  await selectLanguage(page, /DE\s+Deutsch/);
+  await expect(page).toHaveURL(new RegExp(`/de${ARTICLE}$`));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'de_DE');
+  await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveCount(2);
+  // Desktop width shows the theme label text, catching WCAG 2.5.3 mismatches hidden at 320px.
+  const { violations: desktopDeViolations } = await new AxeBuilder({ page })
+    .withTags(WCAG_TAGS)
+    .analyze();
+  expect(desktopDeViolations, `/de${ARTICLE} desktop`).toEqual([]);
+
+  await selectLanguage(page, /EN\s+English/);
   await expect(page).toHaveURL(new URL(ARTICLE, page.url()).href);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
@@ -125,8 +165,12 @@ test('theme starts from the system preference and a manual choice survives a rel
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
 
-  await page.getByRole('link', { name: /Cambiar a español/ }).click();
+  await selectLanguage(page, /ES\s+Español/);
   await expect(page).toHaveURL(/\/es\/$/);
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+
+  await selectLanguage(page, /DE\s+Deutsch/);
+  await expect(page).toHaveURL(/\/de\/$/);
   await expect(html).toHaveAttribute('data-theme', 'dark');
 });
 
@@ -139,7 +183,7 @@ test('skip link moves keyboard focus to the main content', async ({ page }) => {
 });
 
 test('home reflows at header breakpoints, wide screens, and 200% text size', async ({ page }) => {
-  for (const home of ['/', '/es/']) {
+  for (const home of ['/', '/es/', '/de/']) {
     await page.goto(home);
 
     for (const width of [375, 390, 768, 832, 1024, 1440, 1920]) {
@@ -167,5 +211,10 @@ test.describe('without JavaScript', () => {
 
     await page.emulateMedia({ colorScheme: 'dark' });
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(9, 11, 13)');
+
+    // Language selector works natively via <details> without JavaScript.
+    await selectLanguage(page, /DE\s+Deutsch/);
+    await expect(page).toHaveURL(/\/de\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   });
 });

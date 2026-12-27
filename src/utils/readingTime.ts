@@ -10,5 +10,7 @@ export function countWords(body: string | undefined): number {
 /** Derives reading time from the entry body so it stays accurate after edits. */
 export function getReadingTime(entry: CollectionEntry<'blog'>, lang: Lang): string {
   const minutes = Math.max(1, Math.round(countWords(entry.body) / WORDS_PER_MINUTE));
-  return lang === 'es' ? `${minutes} min de lectura` : `${minutes} min read`;
+  if (lang === 'es') return `${minutes} min de lectura`;
+  if (lang === 'de') return `${minutes} Min. Lesezeit`;
+  return `${minutes} min read`;
 }

@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const prefix = lang === 'en' ? '' : '/es';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 
 const copy =
   lang === 'es'
@@ -37,30 +37,55 @@ const copy =
         workLink: 'Ver proyectos y casos de estudio →',
         blogLink: 'Leer el blog →',
       }
-    : {
-        title: 'About — Senior Software Engineer',
-        description:
-          'About Daniel González, Senior Software Engineer in Spain: multi-team architecture, design systems, Spec-Driven Development and AI harness engineering.',
-        heading: 'About',
-        lead: 'I am Daniel González, a software engineer with a background in frontend and UI/UX. Today I bring leverage well beyond writing code: multi-team architecture, technical project management, Spec-Driven Development, and AI harness engineering—with high standards for work done right.',
-        body: 'I work from Spain in English and Spanish. I value teams that communicate decisions clearly and check how software works in practice.',
-        highlightsHeading: 'How I work',
-        highlights: [
-          'Prevent problems early with clean architecture, written SDD specs, and real browser tests instead of firefighting.',
-          'Work with Design to make sure the component library serves product teams’ needs.',
-          'Use AI agents with scoped permissions and check their changes with browser tests and continuous integration.',
-        ],
-        factsHeading: 'PROFILE & CONTACT',
-        roleLabel: 'PROFESSIONAL TITLE',
-        roleValue: SITE.role,
-        stackLabel: 'MODERN STACK (2026)',
-        stackValue:
-          'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Web accessibility',
-        modeLabel: 'LOCATION & LANGUAGES',
-        modeValue: 'Spain · English & Spanish',
-        workLink: 'See selected work →',
-        blogLink: 'Read the blog →',
-      };
+    : lang === 'de'
+      ? {
+          title: 'Über mich — Senior Software Engineer',
+          description:
+            'Über Daniel González, Senior Software Engineer in Spanien: Architektur für mehrere Teams, Designsysteme, Spec-Driven Development und KI-Engineering.',
+          heading: 'Über mich',
+          lead: 'Ich bin Daniel González, Software Engineer mit Hintergrund in Frontend und UI/UX. Heute bringe ich Wirkung über das reine Schreiben von Code hinaus ein: teamübergreifende Architektur, technisches Projektmanagement, Spec-Driven Development und KI-Harness-Engineering.',
+          body: 'Ich arbeite aus Spanien auf Englisch, Spanisch und Deutsch. Ich schätze Teams, die Entscheidungen klar kommunizieren und in der Praxis prüfen, ob Software funktioniert.',
+          highlightsHeading: 'Wie ich arbeite',
+          highlights: [
+            'Probleme frühzeitig durch saubere Architektur, schriftliche SDD-Spezifikationen und echte Browsertests verhindern statt Brände zu löschen.',
+            'Eng mit Design zusammenarbeiten, damit die Komponentenbibliothek die Anforderungen der Produktteams erfüllt.',
+            'KI-Agenten mit begrenzten Berechtigungen einsetzen und Änderungen durch Browsertests und CI-Prüfungen absichern.',
+          ],
+          factsHeading: 'PROFIL & KONTAKT',
+          roleLabel: 'BERUFSBEZEICHNUNG',
+          roleValue: SITE.role,
+          stackLabel: 'AKTUELLER STACK (2026)',
+          stackValue:
+            'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Barrierefreiheit',
+          modeLabel: 'STANDORT & SPRACHEN',
+          modeValue: 'Spanien · Englisch, Spanisch & Deutsch',
+          workLink: 'Ausgewählte Projekte ansehen →',
+          blogLink: 'Blog lesen →',
+        }
+      : {
+          title: 'About — Senior Software Engineer',
+          description:
+            'About Daniel González, Senior Software Engineer in Spain: multi-team architecture, design systems, Spec-Driven Development and AI harness engineering.',
+          heading: 'About',
+          lead: 'I am Daniel González, a software engineer with a background in frontend and UI/UX. Today I bring leverage well beyond writing code: multi-team architecture, technical project management, Spec-Driven Development, and AI harness engineering—with high standards for work done right.',
+          body: 'I work from Spain in English and Spanish. I value teams that communicate decisions clearly and check how software works in practice.',
+          highlightsHeading: 'How I work',
+          highlights: [
+            'Prevent problems early with clean architecture, written SDD specs, and real browser tests instead of firefighting.',
+            'Work with Design to make sure the component library serves product teams’ needs.',
+            'Use AI agents with scoped permissions and check their changes with browser tests and continuous integration.',
+          ],
+          factsHeading: 'PROFILE & CONTACT',
+          roleLabel: 'PROFESSIONAL TITLE',
+          roleValue: SITE.role,
+          stackLabel: 'MODERN STACK (2026)',
+          stackValue:
+            'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Web accessibility',
+          modeLabel: 'LOCATION & LANGUAGES',
+          modeValue: 'Spain · English & Spanish',
+          workLink: 'See selected work →',
+          blogLink: 'Read the blog →',
+        };
 
 const profilePageJsonLd = {
   '@context': 'https://schema.org',

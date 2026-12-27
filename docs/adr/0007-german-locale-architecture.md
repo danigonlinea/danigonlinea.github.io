@@ -1,6 +1,6 @@
 # ADR 0007 — German Locale (`/de`) Architecture
 
-- **Status:** Accepted (infrastructure); German content translation pending
+- **Status:** Accepted (implemented on `feat/de-locale`; pending Daniel's editorial review before merge)
 - **Date:** 2026-12-26
 - **Related:** [ADR 0005](0005-bilingual-en-es-architecture.md)
 
@@ -30,5 +30,5 @@ The site ships English (`/`) and Spanish (`/es/`) as paired Markdown collections
 - **Trade-offs:** German roughly triples Markdown maintenance (10 files per locale, ~7,000 words translated from English) and every shared view must carry German `copy`. A three-way language switch adds one control to the header on small screens, so reflow at 320px must be re-checked.
 - **Rollout:**
   1. **Done:** locale registry, schema enum, `BaseLayout` alternates loop and `createRssFeed` factory are locale-driven and output for EN/ES is unchanged.
-  2. **Pending:** German `UI` and view copy, German routes, three-way language switch.
-  3. **Pending:** translate 5 articles + 5 case studies into German, add sitemap locales/lastmod, update `llms.txt`, tests and LHCI URLs.
+  2. **Done (pending editorial review):** German `UI`, view copy, German routes, three-way `<details>` language selector.
+  3. **Done (pending editorial review):** 5 articles + 5 case studies translated into German, sitemap locales/lastmod, `llms.txt`, Playwright tests, and LHCI URLs (10 URLs).

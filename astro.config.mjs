@@ -5,10 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 function buildBlogLastmodMap() {
   const map = new Map();
-  let latestEn = null;
-  let latestEs = null;
+  const latestByLang = new Map();
 
-  for (const lang of ['en', 'es']) {
+  for (const lang of ['en', 'es', 'de']) {
     const dir = path.resolve('src/content/blog', lang);
     if (!existsSync(dir)) continue;
 
@@ -29,21 +28,18 @@ function buildBlogLastmodMap() {
       if (Number.isNaN(parsed.valueOf())) continue;
       const iso = parsed.toISOString();
       const slug = file.replace(/\.md$/, '');
-      const route = lang === 'en' ? `/blog/${slug}/` : `/es/blog/${slug}/`;
+      const route = lang === 'en' ? `/blog/${slug}/` : `/${lang}/blog/${slug}/`;
       map.set(route, iso);
 
-      if (lang === 'en' && (!latestEn || iso > latestEn)) latestEn = iso;
-      if (lang === 'es' && (!latestEs || iso > latestEs)) latestEs = iso;
+      const currentLatest = latestByLang.get(lang);
+      if (!currentLatest || iso > currentLatest) latestByLang.set(lang, iso);
     }
   }
 
-  if (latestEn) {
-    map.set('/', latestEn);
-    map.set('/blog/', latestEn);
-  }
-  if (latestEs) {
-    map.set('/es/', latestEs);
-    map.set('/es/blog/', latestEs);
+  for (const [lang, latest] of latestByLang) {
+    const prefix = lang === 'en' ? '' : `/${lang}`;
+    map.set(`${prefix}/`, latest);
+    map.set(`${prefix}/blog/`, latest);
   }
 
   return map;
@@ -54,7 +50,7 @@ const blogLastmod = buildBlogLastmodMap();
 function buildWorkLastmodMap() {
   const map = new Map();
 
-  for (const lang of ['en', 'es']) {
+  for (const lang of ['en', 'es', 'de']) {
     const dir = path.resolve('src/content/work', lang);
     if (!existsSync(dir)) continue;
 
@@ -74,7 +70,7 @@ function buildWorkLastmodMap() {
       const parsed = new Date(rawDate);
       if (Number.isNaN(parsed.valueOf())) continue;
       const slug = file.replace(/\.md$/, '');
-      const route = lang === 'en' ? `/work/${slug}/` : `/es/work/${slug}/`;
+      const route = lang === 'en' ? `/work/${slug}/` : `/${lang}/work/${slug}/`;
       map.set(route, parsed.toISOString());
     }
   }
@@ -90,7 +86,7 @@ export default defineConfig({
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'es'],
+    locales: ['en', 'es', 'de'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -111,6 +107,7 @@ export default defineConfig({
         locales: {
           en: 'en',
           es: 'es',
+          de: 'de',
         },
       },
       serialize(item) {

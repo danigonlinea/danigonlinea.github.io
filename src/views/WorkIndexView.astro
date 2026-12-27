@@ -10,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = UI[lang];
-const prefix = lang === 'en' ? '' : '/es';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 const entries = (
   await getCollection('work', ({ data }) => data.published && data.lang === lang)
 ).sort((a, b) => a.data.order - b.data.order);
@@ -27,16 +27,27 @@ const copy =
         roleLabel: 'MI ROL',
         readCaseStudy: 'Leer el caso de estudio →',
       }
-    : {
-        title: 'Selected work and case studies',
-        description:
-          'Case studies by Daniel González on design systems, AI harness engineering, code review, agent orchestration and building this bilingual website.',
-        heading: 'Selected work and case studies',
-        lead: 'Short case studies about real engineering problems: what needed solving, the constraints, my role versus the team’s, the decisions, and what was verified.',
-        ariaCaseStudies: 'Case studies',
-        roleLabel: 'MY ROLE',
-        readCaseStudy: 'Read the case study →',
-      };
+    : lang === 'de'
+      ? {
+          title: 'Projekte und Fallstudien',
+          description:
+            'Fallstudien von Daniel González zu Designsystemen, KI-Harness-Engineering, Code-Review, Agenten-Orchestrierung und dem Aufbau dieser Webplattform.',
+          heading: 'Projekte und Fallstudien',
+          lead: 'Kurze Fallstudien zu realen Engineering-Problemen: was gelöst werden musste, welche Rahmenbedingungen galten, meine Rolle im Vergleich zum Team, Entscheidungen und was verifiziert wurde.',
+          ariaCaseStudies: 'Fallstudien',
+          roleLabel: 'MEINE ROLLE',
+          readCaseStudy: 'Fallstudie lesen →',
+        }
+      : {
+          title: 'Selected work and case studies',
+          description:
+            'Case studies by Daniel González on design systems, AI harness engineering, code review, agent orchestration and building this bilingual website.',
+          heading: 'Selected work and case studies',
+          lead: 'Short case studies about real engineering problems: what needed solving, the constraints, my role versus the team’s, the decisions, and what was verified.',
+          ariaCaseStudies: 'Case studies',
+          roleLabel: 'MY ROLE',
+          readCaseStudy: 'Read the case study →',
+        };
 
 const collectionJsonLd = {
   '@context': 'https://schema.org',

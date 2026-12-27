@@ -59,6 +59,9 @@ const defaultAlternateUrl = new URL(
   getLocalizedPath(normalizedPath, DEFAULT_LANG),
   SITE.url,
 ).toString();
+const altLocales = LANGUAGES.filter((altLang) => altLang !== lang).map(
+  (altLang) => UI[altLang].locale,
+);
 const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
 const personLd = getPersonJsonLd(lang);
 const websiteLd = {
@@ -67,12 +70,14 @@ const websiteLd = {
   '@id': `${SITE.url}/#website`,
   name: SITE.name,
   url: SITE.url,
-  inLanguage: ['en', 'es'],
+  inLanguage: [...LANGUAGES],
 };
 const ogImageAlt =
   lang === 'es'
     ? 'Daniel González — Ingeniería más allá del código.'
-    : 'Daniel González — Engineering beyond code.';
+    : lang === 'de'
+      ? 'Daniel González — Engineering über den Code hinaus.'
+      : 'Daniel González — Engineering beyond code.';
 const jsonLdPayload = structuredData
   ? [websiteLd, personLd, ...(Array.isArray(structuredData) ? structuredData : [structuredData])]
   : [websiteLd, personLd];
@@ -139,7 +144,8 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={t.locale} />
-    {hasTranslation && <meta property="og:locale:alternate" content={t.altLocale} />}
+    {hasTranslation &&
+      altLocales.map((altLocale) => <meta property="og:locale:alternate" content={altLocale} />)}
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime.toISOString()} />
     )}
@@ -236,7 +242,11 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
       <SiteFooter lang={lang}>
         {analyticsId && (
           <button type="button" id="cookie-settings" aria-controls="analytics-consent" hidden>
-            {lang === 'es' ? 'Preferencias de cookies' : 'Cookie settings'}
+            {lang === 'es'
+              ? 'Preferencias de cookies'
+              : lang === 'de'
+                ? 'Cookie-Einstellungen'
+                : 'Cookie settings'}
           </button>
         )}
       </SiteFooter>
@@ -290,12 +300,21 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
           });
         }
 
-        // Persist homepage scroll position when leaving `/` or `/es` for an internal route,
+        // Persist homepage scroll position when leaving `/`, `/es`, or `/de` for an internal route,
         // and restore it ONLY on browser back/forward return (never overriding explicit logo clicks).
         const path = window.location.pathname.replace(/\/+$/, '') || '/';
         const isHome =
-          path === '/' || path === '/index.html' || path === '/es' || path === '/es/index.html';
-        const scrollKey = path.startsWith('/es') ? 'dg-home-scroll-es' : 'dg-home-scroll';
+          path === '/' ||
+          path === '/index.html' ||
+          path === '/es' ||
+          path === '/es/index.html' ||
+          path === '/de' ||
+          path === '/de/index.html';
+        const scrollKey = path.startsWith('/es')
+          ? 'dg-home-scroll-es'
+          : path.startsWith('/de')
+            ? 'dg-home-scroll-de'
+            : 'dg-home-scroll';
 
         document.addEventListener('click', function (ev) {
           const target = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
@@ -305,11 +324,14 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
             href === '/' ||
             href === '/index.html' ||
             href === '/es' ||
-            href === '/es/index.html'
+            href === '/es/index.html' ||
+            href === '/de' ||
+            href === '/de/index.html'
           ) {
             try {
               sessionStorage.removeItem('dg-home-scroll');
               sessionStorage.removeItem('dg-home-scroll-es');
+              sessionStorage.removeItem('dg-home-scroll-de');
             } catch {}
             return;
           }
@@ -317,7 +339,8 @@ if (analyticsId && !/^G-[A-Z0-9]+$/.test(analyticsId)) {
             isHome &&
             href.startsWith('/') &&
             !href.startsWith('/#') &&
-            !href.startsWith('/es/#')
+            !href.startsWith('/es/#') &&
+            !href.startsWith('/de/#')
           ) {
             try {
               sessionStorage.setItem(scrollKey, String(window.scrollY));

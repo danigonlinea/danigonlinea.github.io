@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../data/site';
-import { getAltLang, getLocalizedPath, normalizePath, UI, type Lang } from '../i18n/ui';
+import { getLocalizedPath, LANGUAGES, normalizePath, UI, type Lang } from '../i18n/ui';
 
 interface Props {
   currentPath: string;
@@ -11,20 +11,37 @@ const { currentPath, lang = 'en' } = Astro.props;
 const t = UI[lang];
 const homeHref = getLocalizedPath('/', lang);
 const isHome = currentPath === normalizePath(homeHref);
-const altLang = getAltLang(lang);
-const altHref = getLocalizedPath(currentPath, altLang);
+const languageOptions = LANGUAGES.map((optionLang) => ({
+  lang: optionLang,
+  code: UI[optionLang].langSwitch.code,
+  name: UI[optionLang].langSwitch.name,
+  href: getLocalizedPath(currentPath, optionLang),
+  active: optionLang === lang,
+}));
+const langMenuLabel =
+  lang === 'es'
+    ? ' — Seleccionar idioma'
+    : lang === 'de'
+      ? ' — Sprache wählen'
+      : ' — Select language';
 
 function isCurrent(href: string): boolean {
   if (href.endsWith('#blog')) {
     return (
       currentPath === '/blog' ||
       currentPath.startsWith('/blog/') ||
-      currentPath === '/es/blog' ||
-      currentPath.startsWith('/es/blog/')
+      LANGUAGES.some(
+        (locale) =>
+          locale !== 'en' &&
+          (currentPath === `/${locale}/blog` || currentPath.startsWith(`/${locale}/blog/`)),
+      )
     );
   }
   if (href.endsWith('#work')) {
-    return currentPath.startsWith('/work/') || currentPath.startsWith('/es/work/');
+    return (
+      currentPath.startsWith('/work/') ||
+      LANGUAGES.some((locale) => locale !== 'en' && currentPath.startsWith(`/${locale}/work/`))
+    );
   }
   if (href.includes('#')) return false;
   const path = normalizePath(href);
@@ -53,15 +70,42 @@ function isCurrent(href: string): boolean {
     </nav>
 
     <div class="header-controls">
-      <a
-        class="control-btn lang-switch"
-        href={altHref}
-        hreflang={altLang}
-        lang={altLang}
-        aria-label={t.langSwitch.ariaLabel}
-      >
-        {t.langSwitch.label}
-      </a>
+      <details class="lang-menu" data-lang-menu>
+        <summary class="control-btn lang-trigger">
+          <span>{t.langSwitch.code}</span>
+          <span class="sr-only">{langMenuLabel}</span>
+          <svg
+            class="icon-chevron"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <ul class="lang-list">
+          {languageOptions.map((option) => (
+            <li>
+              <a
+                class="lang-option"
+                href={option.href}
+                hreflang={option.lang}
+                lang={option.lang}
+                aria-current={option.active ? 'true' : undefined}
+              >
+                <span class="lang-code">{option.code}</span>
+                <span class="lang-name">{option.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <button
         type="button"
@@ -110,6 +154,26 @@ function isCurrent(href: string): boolean {
     </div>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-lang-menu]');
+  const trigger = menu?.querySelector<HTMLElement>('summary');
+
+  if (menu && trigger) {
+    document.addEventListener('click', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        trigger.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
@@ -287,6 +351,85 @@ function isCurrent(href: string): boolean {
       min-width: 2.5rem;
       padding: 0.45rem 0.7rem;
     }
+  }
+
+  .lang-menu {
+    position: relative;
+  }
+
+  .lang-trigger {
+    list-style: none;
+    gap: 0.3rem;
+  }
+
+  .lang-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .icon-chevron {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .lang-menu[open] .icon-chevron {
+    transform: rotate(180deg);
+  }
+
+  .lang-list {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    z-index: 60;
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+    min-width: 9.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .lang-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-sm);
+    color: var(--fg-secondary);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .lang-option:hover {
+    background: var(--bg-subtle);
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .lang-option[aria-current='true'] {
+    color: var(--fg);
+    font-weight: 600;
+    background: var(--accent-tint);
+  }
+
+  .lang-option[aria-current='true']::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    bottom: 0.45rem;
+    width: 2px;
+    background: var(--accent);
+  }
+
+  .lang-code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    min-width: 1.5rem;
   }
 
   .theme-toggle[hidden] {

@@ -8,6 +8,7 @@ import { renderEntriesToHtml } from './rssContent';
 const FEED_COPY: Record<Lang, { caseStudy: string; language: string }> = {
   en: { caseStudy: 'Case Study', language: 'en-us' },
   es: { caseStudy: 'Caso de estudio', language: 'es-es' },
+  de: { caseStudy: 'Fallstudie', language: 'de-de' },
 };
 
 /** Builds the RSS feed for a locale; add a FEED_COPY entry and a route file for each new language. */

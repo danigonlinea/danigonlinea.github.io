@@ -11,7 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = UI[lang];
-const prefix = lang === 'en' ? '' : '/es';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang)).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
@@ -63,48 +63,92 @@ const copy =
           },
         ],
       }
-    : {
-        title: 'Software engineering, architecture & AI',
-        description:
-          'Engineering notes by Daniel González on software architecture, design systems, web accessibility, verification and working with AI coding agents.',
-        heading: 'Blog',
-        lead: 'Notes and articles from real engineering work—covering frontend architecture, design systems, harness and context engineering, accessibility, verification, and how I work with AI coding agents.',
-        ariaPublished: 'Published articles',
-        ariaTags: 'Article topics',
-        upcomingHeading: 'Topics in preparation',
-        upcomingBefore:
-          'Ideas I plan to write up next as time and firsthand evidence allow. Subscribe via ',
-        upcomingAfter: ' for updates.',
-        upcomingTopics: [
-          {
-            title: 'What software engineering looks like now: where I focus my time today',
-            focus: 'Software Engineering · Now',
-          },
-          {
-            title:
-              'Harness engineering & context engineering: why mechanical guardrails beat longer prompts',
-            focus: 'Harness Engineering · AI Systems',
-          },
-          {
-            title:
-              'Three-tier design tokens (core, semantic, component): lessons from decoupling Watson',
-            focus: 'Design Systems · Architecture',
-          },
-          {
-            title: 'When product designers ship working prototypes with Claude Code',
-            focus: 'Design & Engineering Collaboration',
-          },
-          {
-            title:
-              'Written technical proposals, baselines, and cross-team alignment on the Staff track',
-            focus: 'Technical Leadership · Project Management',
-          },
-          {
-            title: 'Adversarial web accessibility auditing: what automated checks still miss',
-            focus: 'Accessibility · CI/CD',
-          },
-        ],
-      };
+    : lang === 'de'
+      ? {
+          title: 'Softwareentwicklung, Architektur & KI',
+          description:
+            'Technische Artikel von Daniel González über Architektur, Designsysteme, Barrierefreiheit im Web, Verifikation und Arbeit mit KI-Coding-Agenten.',
+          heading: 'Blog',
+          lead: 'Notizen und Artikel aus der praktischen Ingenieurarbeit: Frontend-Architektur, Designsysteme, Harness- und Context-Engineering, Barrierefreiheit, Verifikation und Arbeit mit KI-Coding-Agenten.',
+          ariaPublished: 'Veröffentlichte Artikel',
+          ariaTags: 'Artikelthemen',
+          upcomingHeading: 'Themen in Vorbereitung',
+          upcomingBefore:
+            'Ideen, die ich als Nächstes mit eigener Praxiserfahrung aufschreiben möchte. Abonniere den ',
+          upcomingAfter: '-Feed für Updates.',
+          upcomingTopics: [
+            {
+              title: 'Wie Softwareentwicklung heute aussieht: Worauf ich meine Zeit konzentriere',
+              focus: 'Softwareentwicklung · Aktuell',
+            },
+            {
+              title:
+                'Harness Engineering & Context Engineering: Warum mechanische Leitplanken längere Prompts schlagen',
+              focus: 'Harness Engineering · KI-Systeme',
+            },
+            {
+              title:
+                'Dreistufige Design Tokens (Core, Semantic, Component): Lehren aus der Entkopplung von Watson',
+              focus: 'Designsysteme · Architektur',
+            },
+            {
+              title: 'Wenn Produktdesigner mit Claude Code funktionierende Prototypen bauen',
+              focus: 'Zusammenarbeit Design & Engineering',
+            },
+            {
+              title:
+                'Schriftliche technische Vorschläge, Ausgangswerte und teamübergreifende Abstimmung',
+              focus: 'Technische Leitung · Projektmanagement',
+            },
+            {
+              title:
+                'Kritisches Barrierefreiheits-Audit im Web: Was automatisierte Prüfungen noch übersehen',
+              focus: 'Barrierefreiheit · CI/CD',
+            },
+          ],
+        }
+      : {
+          title: 'Software engineering, architecture & AI',
+          description:
+            'Engineering notes by Daniel González on software architecture, design systems, web accessibility, verification and working with AI coding agents.',
+          heading: 'Blog',
+          lead: 'Notes and articles from real engineering work—covering frontend architecture, design systems, harness and context engineering, accessibility, verification, and how I work with AI coding agents.',
+          ariaPublished: 'Published articles',
+          ariaTags: 'Article topics',
+          upcomingHeading: 'Topics in preparation',
+          upcomingBefore:
+            'Ideas I plan to write up next as time and firsthand evidence allow. Subscribe via ',
+          upcomingAfter: ' for updates.',
+          upcomingTopics: [
+            {
+              title: 'What software engineering looks like now: where I focus my time today',
+              focus: 'Software Engineering · Now',
+            },
+            {
+              title:
+                'Harness engineering & context engineering: why mechanical guardrails beat longer prompts',
+              focus: 'Harness Engineering · AI Systems',
+            },
+            {
+              title:
+                'Three-tier design tokens (core, semantic, component): lessons from decoupling Watson',
+              focus: 'Design Systems · Architecture',
+            },
+            {
+              title: 'When product designers ship working prototypes with Claude Code',
+              focus: 'Design & Engineering Collaboration',
+            },
+            {
+              title:
+                'Written technical proposals, baselines, and cross-team alignment on the Staff track',
+              focus: 'Technical Leadership · Project Management',
+            },
+            {
+              title: 'Adversarial web accessibility auditing: what automated checks still miss',
+              focus: 'Accessibility · CI/CD',
+            },
+          ],
+        };
 const blogUrl = new URL(`${prefix}/blog/`, SITE.url).toString();
 const blogIndexJsonLd = [
   {
