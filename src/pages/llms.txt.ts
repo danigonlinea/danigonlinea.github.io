@@ -43,7 +43,7 @@ export const GET: APIRoute = async () => {
     '',
     `- [Home (EN)](${SITE.url}/)`,
     `- [Inicio (ES)](${SITE.url}/es/)`,
-    `- [Start (DE)](${SITE.url}/de/)`,
+    `- [Startseite (DE)](${SITE.url}/de/)`,
     `- [Work (EN)](${SITE.url}/work/)`,
     `- [Proyectos (ES)](${SITE.url}/es/work/)`,
     `- [Projekte (DE)](${SITE.url}/de/work/)`,

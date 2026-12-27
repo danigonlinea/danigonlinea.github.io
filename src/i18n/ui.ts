@@ -186,7 +186,7 @@ export const UI = {
     footer: {
       locationAndLanguages: 'Spanien · Englisch, Spanisch & Deutsch',
       navHeading: 'Navigation',
-      home: 'Start',
+      home: 'Startseite',
       allBlog: 'Alle Blogartikel',
       allBlogHref: '/de/blog/',
       rss: 'RSS-Feed',
