@@ -13,7 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = UI[lang];
-const prefix = lang === 'en' ? '' : '/es';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 const profilePageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -181,139 +181,280 @@ const copy =
           modeValue: 'España · Inglés y español',
         },
       }
-    : {
-        summary:
-          'I work with product teams on software architecture, design systems, and verifying AI-generated code.',
-        quickLinksAria: 'Contact profiles',
-        dossierAria: 'Curriculum vitae summary',
-        dossier: {
-          productLabel: 'CORE DOMAIN',
-          productValue: 'Design System — component platform, 3-tier tokens, GitHub Actions CI/CD',
-          depthLabel: 'SCOPE & LEVERAGE',
-          depthValue:
-            'Multi-Team Architecture · Technical Project Management · Spec-Driven Development (SDD) · Production Reliability & Web Accessibility · AI Harness Engineering',
-          directionLabel: 'LOCATION & LANGUAGES',
-          directionValue: 'Spain · English & Spanish',
-        },
-        experienceHeading: 'Experience',
-        experienceLead:
-          'Where my engineering background and current scope come from—focused on technical direction, production excellence, end-to-end automation, and enabling multiple teams beyond individual features.',
-        cvRailStatus: 'Current role',
-        cvRailLocation: 'Spain',
-        precursive: {
-          status: 'Sep 2015 – Jul 2021',
-          title: 'Frontend Developer',
-          subtitle: 'Project and resource management software built on Salesforce',
-          highlights: [
+    : lang === 'de'
+      ? {
+          summary:
+            'Ich arbeite mit Produktteams an Softwarearchitektur, Designsystemen und der Verifikation von KI-generiertem Code.',
+          quickLinksAria: 'Kontaktprofile',
+          dossierAria: 'Kurzprofil und Lebenslauf',
+          dossier: {
+            productLabel: 'KERNBEREICH',
+            productValue:
+              'Designsystem — Komponentenplattform, dreistufige Design Tokens und CI/CD in GitHub Actions',
+            depthLabel: 'WIRKUNGSBEREICH',
+            depthValue:
+              'Teamübergreifende Architektur · Technisches Projektmanagement · Spec-Driven Development (SDD) · Zuverlässigkeit & Barrierefreiheit · KI-Harness-Engineering',
+            directionLabel: 'STANDORT & SPRACHEN',
+            directionValue: 'Spanien · Englisch, Spanisch & Deutsch',
+          },
+          experienceHeading: 'Erfahrung',
+          experienceLead:
+            'Mein beruflicher Hintergrund und aktueller Wirkungsbereich: technische Ausrichtung, Produktionsqualität, durchgängige Automatisierung und Befähigung mehrerer Teams über einzelne Features hinaus.',
+          cvRailStatus: 'Aktuelle Rolle',
+          cvRailLocation: 'Spanien',
+          precursive: {
+            status: 'Sep 2015 – Jul 2021',
+            title: 'Frontend-Entwickler',
+            subtitle: 'Projekt- und Ressourcenmanagement-Software auf Basis von Salesforce',
+            highlights: [
+              {
+                strong: 'Web- und Mobile-Entwicklung.',
+                text: ' Ich entwickelte Funktionen für die Web- und Mobile-Anwendungen von Precursive. Dabei arbeitete ich mit React, Redux und Redux-Saga im Web, mit React Native und Expo mobil sowie mit Lightning Web Components und Salesforce DX auf der Plattform.',
+              },
+              {
+                strong: 'Produktdesign.',
+                text: ' Ich unterstützte die Gestaltung von Oberflächen in Figma und deren Umsetzung nach den Mustern des Salesforce Lightning Design System (SLDS).',
+              },
+              {
+                strong: 'Code-Review und Qualität.',
+                text: ' Ich prüfte Code-Änderungen, unterstützte die Qualitätssicherung und arbeitete mit Jest-Unit-Tests sowie Continuous Integration in Bitbucket Pipelines.',
+              },
+            ],
+          },
+          cvSub: 'Kernmitglied im Watson-Designsystem-Team',
+          cvHighlights: [
             {
-              strong: 'Web and mobile development.',
-              text: ' I developed features for Precursive’s web and mobile apps. I worked with React, Redux, and Redux-Saga on the web, React Native and Expo on mobile, and Lightning Web Components and Salesforce DX on the platform.',
+              strong: 'Domänenarchitektur & Befähigung mehrerer Teams:',
+              text: ' Ich half dabei, visuelles Styling in Watson (2022) über Core-, Semantic- und Component-Tokens von der Komponentenlogik zu entkoppeln, und entwerfe abwärtskompatible TypeScript/React-APIs, damit Produktteams ohne lokale Workarounds skalieren können.',
             },
             {
-              strong: 'Product design.',
-              text: ' I helped design interfaces in Figma and implement them using Salesforce Lightning Design System (SLDS) patterns.',
+              strong: 'Produktionsqualität — Zuverlässigkeit, Performance & Barrierefreiheit:',
+              text: ' Probleme systematisch verhindern statt Brände zu löschen: Ich betrachte Barrierefreiheit im Web und Web-Performance als prüfbare Verträge und auditiere automatisierte Testsuiten gezielt auf übersprungene Regeln, Themes, Viewports und Lücken in der CI.',
             },
             {
-              strong: 'Code review and quality.',
-              text: ' I reviewed code changes, contributed to quality assurance, and worked with Jest unit tests and continuous integration in Bitbucket Pipelines.',
+              strong: 'Durchgängige DevEx- & CI/CD-Automatisierung über Repositories hinweg:',
+              text: ' Ich erkenne wiederkehrende manuelle Arbeit zwischen Repositories und beseitige sie durch deterministische GitHub-Actions-Pipelines (Asset-Verteilung, automatische Doku-Synchronisation und Pflege von Abhängigkeiten).',
+            },
+            {
+              strong: 'Ausrichtung des Designsystems & Zusammenarbeit mit Design:',
+              text: ' Ich arbeite eng mit Senior-Designern im Designsystem-Team und im Produktdesign zusammen, um die Richtung des Systems und das Komponentenangebot für Produktteams abzustimmen. Ich schreibe technische Vorschläge sowie SDD-Spezifikationen mit Ausgangswerten und Aufwänden und überführe KI-Prototypen in die modulare Architektur.',
+            },
+            {
+              strong: 'KI-Plugin für das Designsystem (geplant):',
+              text: ' Wir planen, wiederverwendbare Anweisungen für Agenten (Skills) in einem Plugin zu bündeln und über das Model Context Protocol (MCP) Zugriff auf die Grundlagen und Richtlinien des Designsystems zu geben. Ziel ist es, dass Agenten Komponenten bauen und vor allem interaktive Produktprototypen entlang der Systemregeln und Barrierefreiheitsvorgaben zusammensetzen.',
             },
           ],
-        },
-        cvSub: 'Core member, Watson Design System team',
-        cvHighlights: [
-          {
-            strong: 'Domain architecture & multi-team enablement:',
-            text: ' Helped decouple visual styling from component logic in Watson (2022) via core, semantic, and component tokens, and design backward-compatible TypeScript/React component APIs that let consuming product teams scale without local workarounds.',
-          },
-          {
-            strong: 'Production excellence — reliability, performance & web accessibility:',
-            text: ' Prevent problems systematically rather than firefighting regressions: treat web accessibility and web performance as enforceable component contracts, and audit automated accessibility suites adversarially to catch skipped rules, themes, viewports, and CI gate loopholes.',
-          },
-          {
-            strong: 'End-to-end DevEx & cross-repo CI/CD automation:',
-            text: ' Proactively identify recurring manual toil across repositories and eliminate it end-to-end through deterministic GitHub Actions pipelines (asset propagation, automated CI-to-docs synchronization, and dependency maintenance).',
-          },
-          {
-            strong: 'Design system direction & partnership with Design:',
-            text: ' I work closely with senior designers on the design system team and with senior product designers to agree on the system’s direction and which components we offer product teams. I write technical proposals and SDD specs with baselines and costs, and adapt AI-built prototypes to the system’s modular architecture.',
-          },
-          {
-            strong: 'AI plugin for the design system (planned):',
-            text: ' We plan to package reusable instructions for agents (skills) in a plugin and use the Model Context Protocol (MCP) to give agents access to the design system’s foundations and guidelines. The goal is to help agents build components and, above all, assemble interactive product prototypes that follow the design foundations and web accessibility guidelines.',
-          },
-        ],
-        depthHeading: 'Areas of depth',
-        depthCards: [
-          {
-            title: 'Architecture & design systems',
-            text: 'TypeScript and React component platforms, three-tier design tokens, and backward-compatible APIs shared across multiple product teams.',
-          },
-          {
-            title: 'Production quality, performance & web accessibility',
-            text: 'Preventing bugs before release: Core Web Vitals, Playwright behavioral/E2E tests, deterministic CI gates, and adversarial accessibility audits.',
-          },
-          {
-            title: 'Technical project leadership & cross-team delivery',
-            text: 'Planning roadmaps around dependencies, leading working sessions with Design, Product, and Engineering, and communicating decisions to the teams involved.',
-          },
-          {
-            title: 'AI harness, Spec-Driven & context engineering',
-            text: 'Mechanical guardrails (permissions, hooks, MCP), Spec-Driven Development from Figma to verified code, and structured context systems that make AI agents reliable.',
-          },
-        ],
-        workHeading: 'Selected work',
-        workLead:
-          'My work on a shared design system, personal projects with AI assistants, and how I built this site.',
-        workRoleLabel: 'My contribution',
-        readCaseStudy: 'View project →',
-        perspectiveHeading: 'How I see software engineering today',
-        perspectiveLead:
-          'AI lets us try some ideas sooner. In a shared design system, engineering judgment goes into deciding what belongs in the system, how it fits the architecture, and what we need to check before shipping.',
-        points: [
-          {
-            title: 'Prototype early and design for multiple teams',
-            text: 'A prototype that Design built with AI let us try an idea before deciding how to integrate it. In the library, we separated how components look from how they behave so we could change styles without touching the logic product teams rely on. Across three field experiments, developers with access to an AI code completion tool completed more tasks overall.',
-            source: { href: perspectiveSources.productivity, label: 'Study in Management Science' },
-          },
-          {
-            title: 'Give the agent a plan, context, and guardrails',
-            text: 'I start with a specification for the expected behavior and give the agent the repository context and permissions it needs. I keep guiding it during implementation and update the plan when I learn something new. Before I start, I use tools that question the plan to surface open decisions.',
-            source: { href: perspectiveSources.planning, label: 'Matt Pocock’s grill-me' },
-          },
-          {
-            title: 'Verify behavior and learn from failures',
-            text: 'I’ve seen an agent change unit tests and leave the suite green while the expected behavior was still missing. That’s why I prioritize behavioral tests, end-to-end flows, and accessibility checks in the browser. Human review remains part of my process. On one project at OpenAI, agents took on almost all code review through repeated rounds of feedback and fixes.',
-            source: {
-              href: perspectiveSources.agentReview,
-              label: 'OpenAI’s harness engineering case study',
+          depthHeading: 'Schwerpunkte',
+          depthCards: [
+            {
+              title: 'Architektur & Designsysteme',
+              text: 'Komponentenplattformen in TypeScript und React, dreistufige Design Tokens und abwärtskompatible APIs für mehrere Produktteams.',
             },
+            {
+              title: 'Produktionsqualität, Performance & Barrierefreiheit',
+              text: 'Fehler vor dem Release verhindern: Core Web Vitals, verhaltens- und E2E-Tests mit Playwright, deterministische CI-Gates und kritische Barrierefreiheits-Audits.',
+            },
+            {
+              title: 'Technische Projektleitung & teamübergreifende Lieferung',
+              text: 'Planung von Roadmaps entlang von Abhängigkeiten, Moderation von Arbeitssitzungen mit Design, Produkt und Engineering sowie klare Kommunikation von Entscheidungen.',
+            },
+            {
+              title: 'KI-Harness, Spec-Driven & Context Engineering',
+              text: 'Mechanische Leitplanken (Berechtigungen, Hooks, MCP), Spec-Driven Development von Figma bis zu verifiziertem Code und strukturierte Kontextsysteme für verlässliche KI-Agenten.',
+            },
+          ],
+          workHeading: 'Ausgewählte Projekte',
+          workLead:
+            'Meine Arbeit an einem gemeinsamen Designsystem, eigene Projekte mit KI-Assistenten und der Aufbau dieser Website.',
+          workRoleLabel: 'Mein Beitrag',
+          readCaseStudy: 'Projekt ansehen →',
+          perspectiveHeading: 'Wie ich Softwareentwicklung heute sehe',
+          perspectiveLead:
+            'KI lässt uns manche Ideen früher ausprobieren. In einem gemeinsamen Designsystem liegt das technische Urteil darin zu entscheiden, was ins System gehört, wie es zur Architektur passt und was wir vor der Auslieferung prüfen müssen.',
+          points: [
+            {
+              title: 'Früh testen und für mehrere Teams entwerfen',
+              text: 'Ein Prototyp, den das Design-Team mit KI gebaut hat, half uns, eine Idee zu testen, bevor wir über die Integration entschieden. In der Bibliothek trennen wir Darstellung und Verhalten, sodass wir Stile ändern können, ohne die Logik der Produktteams anzufassen. In drei Feldexperimenten erledigten Entwickler mit Zugang zu KI-Autovervollständigung insgesamt mehr Aufgaben.',
+              source: {
+                href: perspectiveSources.productivity,
+                label: 'Studie in Management Science',
+              },
+            },
+            {
+              title: 'Dem Agenten Plan, Kontext und Grenzen geben',
+              text: 'Ich starte mit einer Spezifikation des erwarteten Verhaltens und gebe dem Agenten den nötigen Repository-Kontext und eng gefasste Berechtigungen. Während der Umsetzung steuere ich nach und passe den Plan an neue Erkenntnisse an. Vorab helfen mir Werkzeuge, die den Plan hinterfragen, um offene Entscheidungen sichtbar zu machen.',
+              source: { href: perspectiveSources.planning, label: 'grill-me von Matt Pocock' },
+            },
+            {
+              title: 'Verhalten verifizieren und aus Fehlern lernen',
+              text: 'Ich habe erlebt, dass ein Agent Unit-Tests anpasste und die Suite grün ließ, obwohl das erwartete Verhalten fehlte. Deshalb setze ich auf Verhaltenstests, End-to-End-Abläufe und Barrierefreiheitsprüfungen im Browser. Menschliches Review bleibt Teil meines Prozesses. In einem OpenAI-Projekt übernahmen Agenten durch wiederholte Feedback- und Korrekturschleifen fast das gesamte Code-Review.',
+              source: {
+                href: perspectiveSources.agentReview,
+                label: 'Harness-Engineering-Fallstudie von OpenAI',
+              },
+            },
+          ],
+          blogHeading: 'Aktuelle Blogartikel',
+          blogLead:
+            'Praxisnahe Notizen zu Spec-Driven Development, Arbeit mit KI-Agenten, Verifikation und Designsystemen.',
+          viewAllPostsCta: 'Alle Blogartikel ansehen →',
+          aboutHeading: 'Über mich & Kontakt',
+          aboutP1:
+            'Ich bin Daniel González, Software Engineer mit Hintergrund in Frontend und UI/UX. Heute bringe ich Wirkung über das reine Schreiben von Code hinaus ein: teamübergreifende Architektur, technisches Projektmanagement, Spec-Driven Development und KI-Harness-Engineering.',
+          aboutP2:
+            'Ich arbeite aus Spanien auf Englisch, Spanisch und Deutsch. Ich schätze Teams, die Entscheidungen klar kommunizieren und in der Praxis prüfen, ob Software funktioniert.',
+          aboutHighlights: [
+            'Probleme frühzeitig durch saubere Architektur, schriftliche SDD-Spezifikationen und echte Browsertests verhindern statt Brände zu löschen.',
+            'Eng mit Design zusammenarbeiten, damit die Komponentenbibliothek die Anforderungen der Produktteams erfüllt.',
+            'KI-Agenten mit begrenzten Berechtigungen einsetzen und Änderungen durch Browsertests und CI-Prüfungen absichern.',
+          ],
+          factsHeading: 'PROFIL & KONTAKT',
+          facts: {
+            roleLabel: 'BERUFSBEZEICHNUNG',
+            roleValue: SITE.role,
+            stackLabel: 'AKTUELLER STACK (2026)',
+            stackValue:
+              'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Barrierefreiheit',
+            modeLabel: 'STANDORT & SPRACHEN',
+            modeValue: 'Spanien · Englisch, Spanisch & Deutsch',
           },
-        ],
-        blogHeading: 'Latest from the blog',
-        blogLead:
-          'Practical notes on Spec-Driven Development, building with AI agents, verification, and design systems.',
-        viewAllPostsCta: 'View all blog posts →',
-        aboutHeading: 'About & contact',
-        aboutP1:
-          'I am Daniel González, a software engineer with a background in frontend and UI/UX. Today I bring leverage well beyond writing code: multi-team architecture, technical project management, Spec-Driven Development, and AI harness engineering—with high standards for work done right.',
-        aboutP2:
-          'I work from Spain in English and Spanish. I value teams that communicate decisions clearly and check how software works in practice.',
-        aboutHighlights: [
-          'Prevent problems early with clean architecture, written SDD specs, and real browser tests instead of firefighting.',
-          'Work with Design to make sure the component library serves product teams’ needs.',
-          'Use AI agents with scoped permissions and check their changes with browser tests and continuous integration.',
-        ],
-        factsHeading: 'PROFILE & CONTACT',
-        facts: {
-          roleLabel: 'PROFESSIONAL TITLE',
-          roleValue: SITE.role,
-          stackLabel: 'MODERN STACK (2026)',
-          stackValue:
-            'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Web accessibility',
-          modeLabel: 'LOCATION & LANGUAGES',
-          modeValue: 'Spain · English & Spanish',
-        },
-      };
+        }
+      : {
+          summary:
+            'I work with product teams on software architecture, design systems, and verifying AI-generated code.',
+          quickLinksAria: 'Contact profiles',
+          dossierAria: 'Curriculum vitae summary',
+          dossier: {
+            productLabel: 'CORE DOMAIN',
+            productValue: 'Design System — component platform, 3-tier tokens, GitHub Actions CI/CD',
+            depthLabel: 'SCOPE & LEVERAGE',
+            depthValue:
+              'Multi-Team Architecture · Technical Project Management · Spec-Driven Development (SDD) · Production Reliability & Web Accessibility · AI Harness Engineering',
+            directionLabel: 'LOCATION & LANGUAGES',
+            directionValue: 'Spain · English & Spanish',
+          },
+          experienceHeading: 'Experience',
+          experienceLead:
+            'Where my engineering background and current scope come from—focused on technical direction, production excellence, end-to-end automation, and enabling multiple teams beyond individual features.',
+          cvRailStatus: 'Current role',
+          cvRailLocation: 'Spain',
+          precursive: {
+            status: 'Sep 2015 – Jul 2021',
+            title: 'Frontend Developer',
+            subtitle: 'Project and resource management software built on Salesforce',
+            highlights: [
+              {
+                strong: 'Web and mobile development.',
+                text: ' I developed features for Precursive’s web and mobile apps. I worked with React, Redux, and Redux-Saga on the web, React Native and Expo on mobile, and Lightning Web Components and Salesforce DX on the platform.',
+              },
+              {
+                strong: 'Product design.',
+                text: ' I helped design interfaces in Figma and implement them using Salesforce Lightning Design System (SLDS) patterns.',
+              },
+              {
+                strong: 'Code review and quality.',
+                text: ' I reviewed code changes, contributed to quality assurance, and worked with Jest unit tests and continuous integration in Bitbucket Pipelines.',
+              },
+            ],
+          },
+          cvSub: 'Core member, Watson Design System team',
+          cvHighlights: [
+            {
+              strong: 'Domain architecture & multi-team enablement:',
+              text: ' Helped decouple visual styling from component logic in Watson (2022) via core, semantic, and component tokens, and design backward-compatible TypeScript/React component APIs that let consuming product teams scale without local workarounds.',
+            },
+            {
+              strong: 'Production excellence — reliability, performance & web accessibility:',
+              text: ' Prevent problems systematically rather than firefighting regressions: treat web accessibility and web performance as enforceable component contracts, and audit automated accessibility suites adversarially to catch skipped rules, themes, viewports, and CI gate loopholes.',
+            },
+            {
+              strong: 'End-to-end DevEx & cross-repo CI/CD automation:',
+              text: ' Proactively identify recurring manual toil across repositories and eliminate it end-to-end through deterministic GitHub Actions pipelines (asset propagation, automated CI-to-docs synchronization, and dependency maintenance).',
+            },
+            {
+              strong: 'Design system direction & partnership with Design:',
+              text: ' I work closely with senior designers on the design system team and with senior product designers to agree on the system’s direction and which components we offer product teams. I write technical proposals and SDD specs with baselines and costs, and adapt AI-built prototypes to the system’s modular architecture.',
+            },
+            {
+              strong: 'AI plugin for the design system (planned):',
+              text: ' We plan to package reusable instructions for agents (skills) in a plugin and use the Model Context Protocol (MCP) to give agents access to the design system’s foundations and guidelines. The goal is to help agents build components and, above all, assemble interactive product prototypes that follow the design foundations and web accessibility guidelines.',
+            },
+          ],
+          depthHeading: 'Areas of depth',
+          depthCards: [
+            {
+              title: 'Architecture & design systems',
+              text: 'TypeScript and React component platforms, three-tier design tokens, and backward-compatible APIs shared across multiple product teams.',
+            },
+            {
+              title: 'Production quality, performance & web accessibility',
+              text: 'Preventing bugs before release: Core Web Vitals, Playwright behavioral/E2E tests, deterministic CI gates, and adversarial accessibility audits.',
+            },
+            {
+              title: 'Technical project leadership & cross-team delivery',
+              text: 'Planning roadmaps around dependencies, leading working sessions with Design, Product, and Engineering, and communicating decisions to the teams involved.',
+            },
+            {
+              title: 'AI harness, Spec-Driven & context engineering',
+              text: 'Mechanical guardrails (permissions, hooks, MCP), Spec-Driven Development from Figma to verified code, and structured context systems that make AI agents reliable.',
+            },
+          ],
+          workHeading: 'Selected work',
+          workLead:
+            'My work on a shared design system, personal projects with AI assistants, and how I built this site.',
+          workRoleLabel: 'My contribution',
+          readCaseStudy: 'View project →',
+          perspectiveHeading: 'How I see software engineering today',
+          perspectiveLead:
+            'AI lets us try some ideas sooner. In a shared design system, engineering judgment goes into deciding what belongs in the system, how it fits the architecture, and what we need to check before shipping.',
+          points: [
+            {
+              title: 'Prototype early and design for multiple teams',
+              text: 'A prototype that Design built with AI let us try an idea before deciding how to integrate it. In the library, we separated how components look from how they behave so we could change styles without touching the logic product teams rely on. Across three field experiments, developers with access to an AI code completion tool completed more tasks overall.',
+              source: {
+                href: perspectiveSources.productivity,
+                label: 'Study in Management Science',
+              },
+            },
+            {
+              title: 'Give the agent a plan, context, and guardrails',
+              text: 'I start with a specification for the expected behavior and give the agent the repository context and permissions it needs. I keep guiding it during implementation and update the plan when I learn something new. Before I start, I use tools that question the plan to surface open decisions.',
+              source: { href: perspectiveSources.planning, label: 'Matt Pocock’s grill-me' },
+            },
+            {
+              title: 'Verify behavior and learn from failures',
+              text: 'I’ve seen an agent change unit tests and leave the suite green while the expected behavior was still missing. That’s why I prioritize behavioral tests, end-to-end flows, and accessibility checks in the browser. Human review remains part of my process. On one project at OpenAI, agents took on almost all code review through repeated rounds of feedback and fixes.',
+              source: {
+                href: perspectiveSources.agentReview,
+                label: 'OpenAI’s harness engineering case study',
+              },
+            },
+          ],
+          blogHeading: 'Latest from the blog',
+          blogLead:
+            'Practical notes on Spec-Driven Development, building with AI agents, verification, and design systems.',
+          viewAllPostsCta: 'View all blog posts →',
+          aboutHeading: 'About & contact',
+          aboutP1:
+            'I am Daniel González, a software engineer with a background in frontend and UI/UX. Today I bring leverage well beyond writing code: multi-team architecture, technical project management, Spec-Driven Development, and AI harness engineering—with high standards for work done right.',
+          aboutP2:
+            'I work from Spain in English and Spanish. I value teams that communicate decisions clearly and check how software works in practice.',
+          aboutHighlights: [
+            'Prevent problems early with clean architecture, written SDD specs, and real browser tests instead of firefighting.',
+            'Work with Design to make sure the component library serves product teams’ needs.',
+            'Use AI agents with scoped permissions and check their changes with browser tests and continuous integration.',
+          ],
+          factsHeading: 'PROFILE & CONTACT',
+          facts: {
+            roleLabel: 'PROFESSIONAL TITLE',
+            roleValue: SITE.role,
+            stackLabel: 'MODERN STACK (2026)',
+            stackValue:
+              'TypeScript · React · Claude Code · MCP · Spec-Driven Development (SDD) · Playwright · GitHub Actions · Design Tokens · Web accessibility',
+            modeLabel: 'LOCATION & LANGUAGES',
+            modeValue: 'Spain · English & Spanish',
+          },
+        };
 ---
 
 <BaseLayout lang={lang} titleOverride={t.homeTitle} structuredData={profilePageJsonLd}>

@@ -8,7 +8,42 @@ interface Props {
 }
 
 const { analyticsId, analyticsHost, lang } = Astro.props;
-const es = lang === 'es';
+const copy =
+  lang === 'es'
+    ? {
+        title: 'Cookies de analítica',
+        body: 'Google Analytics usa cookies para medir las visitas y las páginas consultadas.',
+        retention:
+          'Las cookies y tu elección duran hasta 180 días. Puedes cambiarla en el pie de página.',
+        privacy: 'Cómo usa Google estos datos',
+        acceptAria: 'Aceptar cookies de analítica',
+        accept: 'Aceptar',
+        rejectAria: 'Rechazar cookies de analítica',
+        reject: 'Rechazar',
+      }
+    : lang === 'de'
+      ? {
+          title: 'Analyse-Cookies',
+          body: 'Google Analytics verwendet Cookies, um Besuche und Seitenaufrufe zu messen.',
+          retention:
+            'Cookies und deine Auswahl gelten bis zu 180 Tage. Du kannst sie in der Fußzeile ändern.',
+          privacy: 'Wie Google diese Daten verwendet',
+          acceptAria: 'Analyse-Cookies akzeptieren',
+          accept: 'Akzeptieren',
+          rejectAria: 'Analyse-Cookies ablehnen',
+          reject: 'Ablehnen',
+        }
+      : {
+          title: 'Analytics cookies',
+          body: 'Google Analytics uses cookies to measure visits and page views.',
+          retention:
+            'Cookies and your choice last up to 180 days. Change your choice in the footer.',
+          privacy: 'How Google uses this data',
+          acceptAria: 'Accept analytics cookies',
+          accept: 'Accept',
+          rejectAria: 'Reject analytics cookies',
+          reject: 'Reject',
+        };
 ---
 
 <section
@@ -19,35 +54,19 @@ const es = lang === 'es';
   hidden
 >
   <p id="analytics-consent-title" tabindex="-1">
-    {es ? 'Cookies de analítica' : 'Analytics cookies'}
+    {copy.title}
   </p>
+  <p>{copy.body}</p>
   <p>
-    {es
-      ? 'Google Analytics usa cookies para medir las visitas y las páginas consultadas.'
-      : 'Google Analytics uses cookies to measure visits and page views.'}
-  </p>
-  <p>
-    {es
-      ? 'Las cookies y tu elección duran hasta 180 días. Puedes cambiarla en el pie de página.'
-      : 'Cookies and your choice last up to 180 days. Change your choice in the footer.'}{' '}
-    <a href={`https://policies.google.com/technologies/partner-sites?hl=${lang}`}>
-      {es ? 'Cómo usa Google estos datos' : 'How Google uses this data'}
-    </a>
+    {copy.retention}{' '}
+    <a href={`https://policies.google.com/technologies/partner-sites?hl=${lang}`}>{copy.privacy}</a>
   </p>
   <div class="analytics-actions">
-    <button
-      type="button"
-      data-choice="accept"
-      aria-label={es ? 'Aceptar cookies de analítica' : 'Accept analytics cookies'}
-    >
-      {es ? 'Aceptar' : 'Accept'}
+    <button type="button" data-choice="accept" aria-label={copy.acceptAria}>
+      {copy.accept}
     </button>
-    <button
-      type="button"
-      data-choice="reject"
-      aria-label={es ? 'Rechazar cookies de analítica' : 'Reject analytics cookies'}
-    >
-      {es ? 'Rechazar' : 'Reject'}
+    <button type="button" data-choice="reject" aria-label={copy.rejectAria}>
+      {copy.reject}
     </button>
   </div>
 </section>

@@ -78,7 +78,7 @@ export function getPersonJsonLd(lang: Lang = 'en') {
     },
     description: copy.defaultDescription,
     sameAs: SOCIAL_LINKS.map((link) => link.href),
-    knowsLanguage: ['en', 'es'],
+    knowsLanguage: ['en', 'es', 'de'],
     knowsAbout: [
       'Software Architecture',
       'Technical Project Management',
@@ -93,7 +93,11 @@ export function getPersonJsonLd(lang: Lang = 'en') {
       'TypeScript',
       'React',
       'Web Performance',
-      lang === 'es' ? 'Accesibilidad web' : 'Web accessibility',
+      lang === 'es'
+        ? 'Accesibilidad web'
+        : lang === 'de'
+          ? 'Barrierefreiheit im Web'
+          : 'Web accessibility',
       'Playwright E2E Testing',
       'GitHub Actions CI/CD',
     ],

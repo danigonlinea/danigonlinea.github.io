@@ -96,6 +96,11 @@ test('analytics stays inactive on non-production hosts and tracks properly on pr
     true,
   );
   expect(await context.cookies()).toEqual([]);
+  await page.goto(`${productionOrigin}/de/`);
+  const germanPanel = page.getByRole('region', { name: 'Analyse-Cookies' });
+  await expect(germanPanel).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Cookie-Einstellungen' })).toBeVisible();
+
   await page.goto(`${productionOrigin}/blog/`);
   await expect(panel).toBeHidden();
   expect(tagRequests).toEqual([googleTag, googleTag, googleTag]);

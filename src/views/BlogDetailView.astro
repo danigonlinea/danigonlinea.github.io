@@ -11,8 +11,8 @@ interface Props {
 }
 
 const { post, lang } = Astro.props;
-const prefix = lang === 'en' ? '' : '/es';
-const workAnchor = lang === 'en' ? '/work/' : '/es/work/';
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const workAnchor = `${prefix}/work/`;
 const slug = stripLangFromId(post.id);
 const { Content } = await render(post);
 
@@ -42,14 +42,23 @@ const copy =
         allPosts: '← Todos los artículos',
         exploreWork: 'Explorar proyectos →',
       }
-    : {
-        backLink: '← Back to Blog',
-        ariaTags: 'Article topics',
-        relatedHeading: 'Related articles',
-        navAria: 'Post navigation',
-        allPosts: '← All blog posts',
-        exploreWork: 'Explore selected work →',
-      };
+    : lang === 'de'
+      ? {
+          backLink: '← Zurück zum Blog',
+          ariaTags: 'Artikelthemen',
+          relatedHeading: 'Ähnliche Artikel',
+          navAria: 'Artikelnavigation',
+          allPosts: '← Alle Blogartikel',
+          exploreWork: 'Ausgewählte Projekte ansehen →',
+        }
+      : {
+          backLink: '← Back to Blog',
+          ariaTags: 'Article topics',
+          relatedHeading: 'Related articles',
+          navAria: 'Post navigation',
+          allPosts: '← All blog posts',
+          exploreWork: 'Explore selected work →',
+        };
 
 const postUrl = new URL(`${prefix}/blog/${slug}/`, SITE.url).toString();
 const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
@@ -77,7 +86,12 @@ const articleJsonLd = [
     },
     wordCount: countWords(post.body),
     articleSection:
-      post.data.tags[0] ?? (lang === 'es' ? 'Ingeniería de software' : 'Software engineering'),
+      post.data.tags[0] ??
+      (lang === 'es'
+        ? 'Ingeniería de software'
+        : lang === 'de'
+          ? 'Softwareentwicklung'
+          : 'Software engineering'),
     isPartOf: {
       '@type': 'Blog',
       '@id': new URL(`${prefix}/blog/#blog`, SITE.url).toString(),

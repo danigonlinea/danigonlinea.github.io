@@ -12,8 +12,8 @@ interface Props {
 
 const { entry, lang } = Astro.props;
 const t = UI[lang];
-const prefix = lang === 'en' ? '' : '/es';
-const workAnchor = lang === 'en' ? '/work/' : '/es/work/';
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const workAnchor = `${prefix}/work/`;
 const slug = stripLangFromId(entry.id);
 const { Content } = await render(entry);
 
@@ -43,17 +43,29 @@ const copy =
         allWork: '← Todos los proyectos',
         readBlog: 'Leer el blog →',
       }
-    : {
-        backLink: '← Back to selected work',
-        periodLabel: 'PERIOD',
-        roleLabel: 'MY ROLE',
-        teamLabel: 'CONTEXT',
-        statusLabel: 'STATUS',
-        relatedHeading: 'More selected work',
-        navAria: 'Case study navigation',
-        allWork: '← All selected work',
-        readBlog: 'Read the blog →',
-      };
+    : lang === 'de'
+      ? {
+          backLink: '← Zurück zu den Projekten',
+          periodLabel: 'ZEITRAUM',
+          roleLabel: 'MEINE ROLLE',
+          teamLabel: 'KONTEXT',
+          statusLabel: 'STATUS',
+          relatedHeading: 'Weitere Projekte',
+          navAria: 'Fallstudien-Navigation',
+          allWork: '← Alle Projekte',
+          readBlog: 'Blog lesen →',
+        }
+      : {
+          backLink: '← Back to selected work',
+          periodLabel: 'PERIOD',
+          roleLabel: 'MY ROLE',
+          teamLabel: 'CONTEXT',
+          statusLabel: 'STATUS',
+          relatedHeading: 'More selected work',
+          navAria: 'Case study navigation',
+          allWork: '← All selected work',
+          readBlog: 'Read the blog →',
+        };
 
 const workUrl = new URL(`${prefix}/work/${slug}/`, SITE.url).toString();
 const ogImageUrl = new URL('/og-default.png', SITE.url).toString();
@@ -82,7 +94,12 @@ const articleJsonLd = [
     isPartOf: {
       '@type': 'CollectionPage',
       '@id': new URL(workAnchor, SITE.url).toString(),
-      name: lang === 'es' ? 'Proyectos destacados' : 'Selected work',
+      name:
+        lang === 'es'
+          ? 'Proyectos destacados'
+          : lang === 'de'
+            ? 'Ausgewählte Projekte'
+            : 'Selected work',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -106,7 +123,7 @@ const articleJsonLd = [
       {
         '@type': 'ListItem',
         position: 2,
-        name: lang === 'es' ? 'Proyectos' : 'Work',
+        name: lang === 'es' ? 'Proyectos' : lang === 'de' ? 'Projekte' : 'Work',
         item: new URL(workAnchor, SITE.url).toString(),
       },
       {

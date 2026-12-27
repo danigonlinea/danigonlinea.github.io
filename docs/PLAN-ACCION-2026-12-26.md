@@ -31,15 +31,24 @@ Estado base medido hoy: `npm run lint` 0 errores · `npm run check` 0 errores ·
 - [x] PR #21 — SEO-15/16/17/18 + SEO-08/10/09: 16 `<title>` reescritos con `seoTitle` opcional y 16 meta descriptions reescritas; auditoría de `dist/` con 0 títulos >60 y 0 descripciones fuera de 140-155 en páginas indexables; home con `titleOverride` y blog index con descriptor; nuevos hubs `/work/` y `/es/work/` (`WorkIndexView`) y `/about/` y `/es/about/` (`AboutView`); nav, breadcrumb, CTA y 404 apuntan a los hubs; tests Playwright de 14 casos con hubs.
 - [x] PR #22 — ADR 0007 (`docs/adr/0007-german-locale-architecture.md`) e infraestructura de locales: `LANGUAGES`, `Lang` derivado, schema `lang: z.enum(LANGUAGES)`, `hreflang` iterado en `BaseLayout` y `createRssFeed(lang, context)`; la salida EN/ES no cambia.
 
-## Siguiente — fase 5 (alemán y restos)
+## Hecho — fase 5 (`feat/de-locale`, pendiente de revisión humana de copy DE y merge)
 
-1. `/de`: `UI.de`, `copy` alemán en las 6 vistas, rutas `/de`, selector de 3 idiomas (fase 2 del ADR 0007).
-2. Traducción DE de los 5 artículos y 5 casos de estudio (~7.000 palabras), sitemap con locales DE, `llms.txt`, tests y LHCI (`de`) (fase 3 del ADR).
-3. SEO-11 diferido con recomendación: 20 tags únicos por idioma sobre 5 posts, todos con 1 solo post; crear 40 páginas de un post va contra "ship density, not empty shells". Retomar cuando algún tag tenga >= 3 posts.
-4. SEO-19 diferido con recomendación: OG por página con satori/resvg exige fuentes TTF/OTF (el repo solo tiene `.woff2`); requiere decidir dependencias o generación con navegador en build.
+- [x] `/de` (fases 2 y 3 del ADR 0007): `LANGUAGES` ampliado con `'de'`, `UI.de`, `FEED_COPY.de` (`de-de`), `knowsLanguage` / `knowsAbout` y `readingTime` en alemán, `copy` alemán en las 6 vistas, `SystemLoopDiagram`, `AnalyticsConsent`, `BaseLayout` (`og:locale:alternate` múltiple, `inLanguage`, scroll restoration `/de`) y `404.astro`.
+- [x] Rutas `/de`: `index`, `about`, `blog/index`, `blog/[slug]`, `work/index`, `work/[slug]` y `rss.xml.ts`.
+- [x] Selector de 3 idiomas (`EN` / `ES` / `DE`) en `SiteHeader.astro` basado en `<details>` nativo (funciona sin JS, `Escape` cierra y devuelve foco, `aria-current="true"`, objetivos táctiles `>= 44px`, sin desbordamiento a 320px).
+- [x] Traducción DE de los 5 artículos y 5 casos de estudio (~7.500 palabras origen), con `lang: 'de'`, `seoTitle` <= 42 chars y `description`/`summary` entre 140 y 155 chars; enlaces internos localizados (`/de/work/...`).
+- [x] Sitemap (`en`/`es`/`de` + `lastmod` maps), `llms.txt` (`## Artikel (DE)`, `## Ausgewählte Arbeiten (DE)`), `tests/site.spec.ts` (EN/ES/DE en axe + 320px + no-JS + cambio de idioma), `tests/analytics.spec.ts` (panel DE) y `lighthouserc.json` (10 URLs con artículo y caso DE).
+- Estado medido en `feat/de-locale`: `npm run lint` 0 errores · `npm run format:check` OK · `npm run check` 0 errores · `npm run build` 43 páginas + placeholder guard OK · `npm run check:links` 45 HTML OK · `npm test` 14/14.
+- Auditoría `dist/`: 42/42 páginas indexables con `description` en 140–155 chars; 0 títulos DE >60 chars; `sitemap-0.xml` 42 URLs (36 con `lastmod`, 42 con `hreflang="de"`); `de/rss.xml` 10 ítems (`de-de`).
+
+## Siguiente — restos diferidos
+
+1. SEO-11 diferido con recomendación: 20 tags únicos por idioma sobre 5 posts, todos con 1 solo post; crear 60 páginas de un post va contra "ship density, not empty shells". Retomar cuando algún tag tenga >= 3 posts.
+2. SEO-19 diferido con recomendación: OG por página con satori/resvg exige fuentes TTF/OTF (el repo solo tiene `.woff2`); requiere decidir dependencias o generación con navegador en build.
 
 ## Requiere aprobación de Daniel (decisión)
 
+- Revisión editorial nativa/humana de las traducciones alemanas (`UI.de`, 6 vistas, 5 artículos y 5 casos de estudio) antes de publicar en `master` (requisito de ADR 0007).
 - SEO-14 / CONT-01: 6 temas del backlog editorial en `CONTENT.md` (0 publicados; 5 artículos y 5 casos por idioma hoy).
 - OFF-01: dominio propio (decisión de marca; el dueño lo deja para otro día).
 - SEO-01/02/04 y OFF-08: indexación en GSC y alta en Bing Webmaster Tools (humano).
