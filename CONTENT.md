@@ -74,16 +74,20 @@ Daniel supplied the description of his Frontend Developer role at Precursive. It
 
 Daniel approved the bilingual content for deployment to GitHub Pages. The blog publication dates record the first Astro release on 2026-11-29.
 
-| Route (EN / ES)                    | Content                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| `/` · `/es`                        | Online CV with `#experience`, `#work`, `#perspective`, `#blog`, and `#about`               |
-| `/work/[slug]` · `/es/work/[slug]` | Five project write-ups per language, linked from the homepages                             |
-| `/blog` · `/es/blog`               | Three articles per language on SDD, building the site, and verification with coding agents |
-| `/rss.xml` · `/es/rss.xml`         | Localized feeds with the articles and project write-ups                                    |
+| Route (EN / ES)                    | Content                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `/` · `/es`                        | Online CV with `#experience`, `#work`, `#perspective`, `#blog`, and `#about`                            |
+| `/work/[slug]` · `/es/work/[slug]` | Five project write-ups per language, linked from the homepages                                          |
+| `/blog` · `/es/blog` · `/de/blog`  | Four articles per language on SDD, building the site, verification with coding agents, and agent-memory |
+| `/rss.xml` · `/es/rss.xml`         | Localized feeds with the articles and project write-ups                                                 |
 
 Selected work and its linked write-ups describe the problem, Daniel’s contribution and what was checked in plain language. Keep KPIs, percentages, scores, and other performance measurements out of the public project copy. Describe prototypes and proposals as such.
 
 ---
+
+### Published after launch
+
+- **agent-memory: shared memory for coding agents** (`/blog/agent-memory-local-first-shared-memory/`, plus `/es/` and `/de/` mirrors), published 2027-01-02. It describes Daniel's own private `agent-memory` project. All timings are measured medians from that repository (at least five runs each). It names no employer, no internal system, no host path, and no key material.
 
 ## 6. Vault Sync Log (`sync-toluria-vault` skill)
 
