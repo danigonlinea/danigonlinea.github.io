@@ -14,10 +14,14 @@ function analyze(file) {
   const isEs = file.includes('/es/');
   const avgLimit = isEs ? 20 : 18;
   const body = raw.replace(/^---[\s\S]*?---\n/, '').replace(/```[\s\S]*?```/g, '');
+  // Raw HTML blocks (inline SVG figures and their captions) are visuals, not prose.
   const paras = body
     .split(/\n\s*\n/)
     .map((p) => p.trim())
-    .filter((p) => p && !p.startsWith('#') && !p.startsWith('- ') && !/^\d+\./.test(p));
+    .filter(
+      (p) =>
+        p && !p.startsWith('#') && !p.startsWith('- ') && !/^\d+\./.test(p) && !p.startsWith('<'),
+    );
 
   const sentences = paras
     .flatMap((p) => p.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').split(/(?<=[.!?])\s+/))
