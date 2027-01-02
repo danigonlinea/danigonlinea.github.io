@@ -12,12 +12,22 @@
 //
 // Run `node scripts/figures/agent-memory.mjs [out.html]` to write a local
 // preview sheet with all figures in every language. Astro caches compiled
-// markdown in `.astro/`, so delete that folder after changing a figure and
-// before the next `npm run build`.
+// markdown in `node_modules/.astro`, so delete that folder after changing a
+// figure and before the next `npm run build`.
 
 import { linkHorizontal, linkVertical } from 'd3-shape';
 import { scaleLinear } from 'd3-scale';
-import { arrowMarker, esc, estimateTextWidth, figure, line, path, rect, text } from './svg.mjs';
+import {
+  arrowMarker,
+  collectWarnings,
+  esc,
+  estimateTextWidth,
+  figure,
+  line,
+  path,
+  rect,
+  text,
+} from './svg.mjs';
 
 const W = 560;
 
@@ -242,7 +252,7 @@ const COPY = {
       coldRest: 'ONNX Runtime · 105 ms',
       queryTitle: 'Consulta única: ~11,8 ms',
       queryInk: '11,7 ms · 99%',
-      queryPart: 'Embedding de consulta',
+      queryPart: 'Embedding',
       queryRest: 'Búsqueda léxica · 0,12 ms',
     },
   },
@@ -356,7 +366,7 @@ const COPY = {
       queryTitle: 'Einmalige Abfrage: ~11,8 ms',
       queryInk: '11,7 ms · 99%',
       queryPart: 'Query-Embedding',
-      queryRest: 'Lexikalische Suche · 0,12 ms',
+      queryRest: 'Suche · 0,12 ms',
     },
   },
 };
@@ -600,7 +610,7 @@ function architecture(c, lang) {
     parts.push(
       text({
         x: chipX + chipW / 2,
-        y: isLast ? 330 : 336,
+        y: isLast ? 328 : 336,
         s: chip,
         size: 24,
         weight: 600,
@@ -612,7 +622,7 @@ function architecture(c, lang) {
       parts.push(
         text({
           x: chipX + chipW / 2,
-          y: 354,
+          y: 351,
           s: c.chipSub,
           size: 24,
           fill: MUTED,
@@ -985,6 +995,11 @@ function coldStart(c) {
   const parts = [];
   const barH = 56;
   const swatch = 14;
+  // Headroom above the first title so ascenders stay inside the viewBox.
+  const padTop = 10;
+  // The estimator is measured against the shipped fonts and runs ~3% narrow;
+  // the right legend is anchored to the edge anyway, this only places its swatch.
+  const restScale = 1.04;
 
   const row = ({ top, title, ink, part, rest, split }) => {
     parts.push(text({ x: 0, y: top + 22, s: title, size: 26, weight: 600, maxWidth: W }));
@@ -1006,13 +1021,24 @@ function coldStart(c) {
       }),
     );
     // Legend row: one swatch per segment, so each label maps to its colour.
+    // The right label is end-anchored at the right edge so a long translation
+    // can never run past the viewBox; the left label gets the space that is
+    // left, and the estimator flags copy that does not fit.
     const labelY = y + barH + 30;
-    const restW = estimateTextWidth(rest, 24);
+    const restX = W - estimateTextWidth(rest, 24) * restScale;
     parts.push(
       rect({ x: 0, y: labelY - 13, w: swatch, h: swatch, fill: 'var(--accent)', stroke: BORDER }),
     );
-    parts.push(text({ x: swatch + 8, y: labelY, s: part, size: 24, fill: SUB, maxWidth: 260 }));
-    const restX = W - restW;
+    parts.push(
+      text({
+        x: swatch + 8,
+        y: labelY,
+        s: part,
+        size: 24,
+        fill: SUB,
+        maxWidth: restX - swatch - 8 - 20,
+      }),
+    );
     parts.push(
       rect({
         x: restX - swatch - 8,
@@ -1023,11 +1049,11 @@ function coldStart(c) {
         stroke: BORDER,
       }),
     );
-    parts.push(text({ x: restX, y: labelY, s: rest, size: 24, fill: MUTED }));
+    parts.push(text({ x: W, y: labelY, s: rest, size: 24, fill: MUTED, anchor: 'end' }));
   };
 
   row({
-    top: 0,
+    top: padTop,
     title: c.coldTitle,
     ink: c.coldInk,
     part: c.coldPart,
@@ -1035,7 +1061,7 @@ function coldStart(c) {
     split: 400 / 505,
   });
   row({
-    top: 152,
+    top: padTop + 152,
     title: c.queryTitle,
     ink: c.queryInk,
     part: c.queryPart,
@@ -1044,13 +1070,22 @@ function coldStart(c) {
   });
 
   parts.push(
-    text({ x: 0, y: 152 + 36 + barH + 44 + 26, s: c.axisNote, size: 24, fill: MUTED, maxWidth: W }),
+    text({
+      // 1 unit of left inset keeps the 'j' overhang of the German note inside
+      // the viewBox.
+      x: 1,
+      y: padTop + 152 + 36 + barH + 44 + 26,
+      s: c.axisNote,
+      size: 24,
+      fill: MUTED,
+      maxWidth: W - 1,
+    }),
   );
 
   return {
     id,
     width: W,
-    height: 152 + 36 + barH + 44 + 44,
+    height: padTop + 152 + 36 + barH + 44 + 44,
     title: c.title,
     desc: esc(c.desc),
     caption: c.caption,
@@ -1077,6 +1112,12 @@ export function renderFigure(figureId, lang) {
     throw new Error(`Unknown figure "${figureId}" for language "${lang}"`);
   }
   const spec = builder(copy, lang);
+  // Fail the build when a label no longer fits its box, instead of shipping a
+  // figure with clipped text.
+  const overflows = collectWarnings();
+  if (overflows.length > 0) {
+    throw new Error(`Figure "${figureId}" (${lang}) overflows:\n${overflows.join('\n')}`);
+  }
   return figure({
     id: spec.id,
     lang,
@@ -1095,7 +1136,6 @@ export function renderFigure(figureId, lang) {
 // ---------------------------------------------------------------------------
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { writeFileSync } = await import('node:fs');
-  const { collectWarnings } = await import('./svg.mjs');
   const out = process.argv[2] ?? 'figures-preview.html';
   const sections = [];
   for (const lang of LANGS) {
@@ -1103,7 +1143,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       sections.push(`<h2>${lang} · ${id}</h2><div class="fig">${renderFigure(id, lang)}</div>`);
     }
   }
-  for (const warning of collectWarnings()) console.warn('overflow', warning);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>agent-memory figures</title>
 <style>
 body{--bg:#f5f6f7;--bg-panel:#fff;--bg-subtle:#eceff2;--bg-hover:#e3e8ed;--fg:#101418;--fg-secondary:#2c353f;--fg-muted:#4b5662;--border:#d4dae0;--border-strong:#6d7a88;--accent:#945600;--accent-ink:#fff;--accent-tint:rgba(148,86,0,.08);--font-body:"Public Sans",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
