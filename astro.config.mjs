@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
+import agentFigures from './scripts/markdown-agent-figures.mjs';
 
 function buildBlogLastmodMap() {
   const map = new Map();
@@ -92,6 +94,7 @@ export default defineConfig({
     },
   },
   markdown: {
+    processor: satteri({ mdastPlugins: [agentFigures] }),
     shikiConfig: {
       themes: {
         light: 'github-light-high-contrast',

@@ -87,7 +87,7 @@ Selected work and its linked write-ups describe the problem, Daniel’s contribu
 
 ### Published after launch
 
-- **agent-memory: shared memory for coding agents** (`/blog/agent-memory-local-first-shared-memory/`, plus `/es/` and `/de/` mirrors), published 2027-01-02. It describes Daniel's own private `agent-memory` project. All timings are measured medians from that repository (at least five runs each). It names no employer, no internal system, no host path, and no key material.
+- **agent-memory: one shared memory for every AI assistant** (`/blog/agent-memory-local-first-shared-memory/`, plus `/es/` and `/de/` mirrors), published 2027-01-02 and rewritten in place the same day with a plain-language opening, six generated figures and shorter prose. It describes Daniel's own private `agent-memory` project. All timings are measured medians from that repository (at least five runs each), recorded in `scripts/figures/agent-memory.mjs` where the figures are generated at build time. It names no employer, no internal system, no host path, and no key material.
 
 ## 6. Vault Sync Log (`sync-toluria-vault` skill)
 
